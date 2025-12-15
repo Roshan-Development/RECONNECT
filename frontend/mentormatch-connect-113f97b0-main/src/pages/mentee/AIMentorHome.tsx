@@ -82,8 +82,8 @@ export default function AIMentorHome() {
                         </Badge>
                     </h1>
                     <p className="text-muted-foreground text-lg max-w-3xl">
-                        Supercharge your career with our suite of AI-powered tools. Take mock tests to sharpen your skills,
-                        analyze and build your resume for top tech roles, and generate a personalized career roadmap to guide your journey.
+                        Elevate your professional journey with our elite suite of AI-driven tools. Master technical assessments,
+                        craft a world-class resume, and navigate your career path with precision-engineered roadmaps designed for top-tier success.
                     </p>
                 </div>
 
@@ -92,7 +92,7 @@ export default function AIMentorHome() {
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900/20 to-blue-900/20 border border-purple-500/20 backdrop-blur-md p-8 flex items-center justify-between"
+                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100 dark:from-purple-900/20 dark:to-blue-900/20 dark:border-purple-500/20 backdrop-blur-md p-8 flex items-center justify-between"
                     >
                         <div className="relative z-10">
                             <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
@@ -100,7 +100,7 @@ export default function AIMentorHome() {
                                 Mock Test
                             </h2>
                             <p className="text-muted-foreground mt-2 max-w-xl">
-                                Take AI-powered tests and get personalized feedback to improve your skills.
+                                Challenge yourself with adaptive, AI-curated assessments. Receive granular, actionable feedback to refine your expertise and dominate technical interviews.
                             </p>
                             <Button
                                 onClick={() => navigate('/mentee/ai-mentor/setup')}
@@ -119,7 +119,7 @@ export default function AIMentorHome() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-900/20 to-teal-900/20 border border-emerald-500/20 backdrop-blur-md p-8 flex items-center justify-between"
+                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-100 dark:from-emerald-900/20 dark:to-teal-900/20 dark:border-emerald-500/20 backdrop-blur-md p-8 flex items-center justify-between"
                     >
                         <div className="relative z-10">
                             <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
@@ -127,7 +127,7 @@ export default function AIMentorHome() {
                                 Resume Analyzer
                             </h2>
                             <p className="text-muted-foreground mt-2 max-w-xl">
-                                Upload your resume and get instant, AI-powered feedback tailored to your target role. Improve your chances of landing your dream job.
+                                Unlock instant, high-impact insights for your resume. Our AI dissects your profile against industry standards to ensure you stand out to recruiters at leading tech firms.
                             </p>
                             <Button
                                 onClick={() => navigate('/mentee/ai-mentor/resume-analyzer')}
@@ -146,7 +146,7 @@ export default function AIMentorHome() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.15 }}
-                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-pink-900/20 to-rose-900/20 border border-pink-500/20 backdrop-blur-md p-8 flex items-center justify-between"
+                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-pink-50 to-rose-50 border border-pink-100 dark:from-pink-900/20 dark:to-rose-900/20 dark:border-pink-500/20 backdrop-blur-md p-8 flex items-center justify-between"
                     >
                         <div className="relative z-10">
                             <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
@@ -154,7 +154,7 @@ export default function AIMentorHome() {
                                 Resume Builder
                             </h2>
                             <p className="text-muted-foreground mt-2 max-w-xl">
-                                Build a professional, ATS-friendly resume from scratch or existing PDF. Use AI to rewrite content, fix grammar, and tailor it for top tech companies.
+                                Craft a compelling professional narrative. Leverage advanced AI to optimize content, perfect grammar, and structure your resume for maximum ATS compatibility and recruiter impact.
                             </p>
                             <Button
                                 onClick={() => navigate('/mentee/resume-builder-new')}
@@ -173,7 +173,7 @@ export default function AIMentorHome() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
-                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-900/20 to-violet-900/20 border border-indigo-500/20 backdrop-blur-md p-8 flex items-center justify-between"
+                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-50 to-violet-50 border border-indigo-100 dark:from-indigo-900/20 dark:to-violet-900/20 dark:border-indigo-500/20 backdrop-blur-md p-8 flex items-center justify-between"
                     >
                         <div className="relative z-10">
                             <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
@@ -181,7 +181,7 @@ export default function AIMentorHome() {
                                 Career Roadmap
                             </h2>
                             <p className="text-muted-foreground mt-2 max-w-xl">
-                                Get a personalized, step-by-step career path tailored to your goals. Our AI creates a detailed timeline with resources and milestones.
+                                Visualize your path to excellence. Generate a bespoke, milestone-driven career strategy complete with curated resources and timelines tailored to your ultimate professional ambitions.
                             </p>
                             <Button
                                 onClick={() => navigate('/mentee/ai-mentor/roadmap')}
@@ -198,7 +198,7 @@ export default function AIMentorHome() {
 
                 {/* Stats Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <Card className="border-border/5 bg-card/50 backdrop-blur-md">
+                    <Card className="border-slate-200 bg-white/80 dark:border-border/5 dark:bg-card/50 backdrop-blur-md">
                         <CardHeader className="pb-3">
                             <div className="flex items-center gap-3">
                                 <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20">
@@ -212,7 +212,7 @@ export default function AIMentorHome() {
                         </CardHeader>
                     </Card>
 
-                    <Card className="border-border/5 bg-card/50 backdrop-blur-md">
+                    <Card className="border-slate-200 bg-white/80 dark:border-border/5 dark:bg-card/50 backdrop-blur-md">
                         <CardHeader className="pb-3">
                             <div className="flex items-center gap-3">
                                 <div className="p-3 rounded-xl bg-green-500/10 border border-green-500/20">
@@ -226,7 +226,7 @@ export default function AIMentorHome() {
                         </CardHeader>
                     </Card>
 
-                    <Card className="border-border/5 bg-card/50 backdrop-blur-md">
+                    <Card className="border-slate-200 bg-white/80 dark:border-border/5 dark:bg-card/50 backdrop-blur-md">
                         <CardHeader className="pb-3">
                             <div className="flex items-center gap-3">
                                 <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/20">
@@ -242,7 +242,7 @@ export default function AIMentorHome() {
                 </div>
 
                 {/* Test History */}
-                <Card className="border-border/5 bg-card/50 backdrop-blur-md">
+                <Card className="border-slate-200 bg-white/80 dark:border-border/5 dark:bg-card/50 backdrop-blur-md">
                     <CardHeader>
                         <CardTitle className="text-2xl">Test History</CardTitle>
                         <CardDescription>Track your progress and review past tests</CardDescription>
@@ -274,7 +274,7 @@ export default function AIMentorHome() {
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: index * 0.1 }}
-                                        className="group rounded-2xl bg-card/50 border border-border/5 p-6 hover:bg-card/80 hover:border-border/10 transition-all cursor-pointer"
+                                        className="group rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 dark:bg-card/50 dark:border-border/5 dark:hover:bg-card/80 dark:hover:border-border/10 p-6 transition-all cursor-pointer"
                                         onClick={() => {
                                             if (test.isCompleted) {
                                                 navigate(`/mentee/ai-mentor/results/${test.testId}`);

@@ -43,6 +43,19 @@ public class GeminiAiService
             // Parse response
             var recommendations = ParseGeminiResponse(response);
 
+            // Validate: if empty or no valid mentor IDs, use fallback
+            if (recommendations == null || !recommendations.Any())
+            {
+                _logger.LogWarning("AI returned empty recommendations, using fallback");
+                return GetFallbackRecommendations(menteeProfile, mentors, topN);
+            }
+
+            // Validate and clamp match scores to 0-100
+            foreach (var rec in recommendations)
+            {
+                rec.MatchScore = Math.Clamp(rec.MatchScore, 0, 100);
+            }
+
             return recommendations.Take(topN).ToList();
         }
         catch (Exception ex)
@@ -118,6 +131,8 @@ public class GeminiAiService
         sb.AppendLine("- SENTIMENT ANALYSIS: If past feedback indicates a preference for certain teaching styles or topics, prioritize matching mentors.");
         sb.AppendLine("- SEARCH INTENT: If recent searches indicate a specific immediate need (e.g., 'interview prep', 'system design'), prioritize mentors with that expertise.");
         sb.AppendLine();
+        sb.AppendLine("CRITICAL RULE FOR REASON FIELD: In the 'reason' field, NEVER use mentor names. Always use 'This mentor', 'Their expertise', 'Their experience', etc. instead of any person's name.");
+        sb.AppendLine();
         sb.AppendLine("IMPORTANT: You must return ONLY a valid JSON array with NO markdown formatting, NO code blocks, NO backticks.");
         sb.AppendLine("Return exactly in this format:");
         sb.AppendLine("[");
@@ -125,7 +140,7 @@ public class GeminiAiService
         sb.AppendLine("    \"mentorId\": \"guid-here\",");
         sb.AppendLine("    \"mentorName\": \"Name of the mentor (for verification)\",");
         sb.AppendLine("    \"matchScore\": 95,");
-        sb.AppendLine("    \"reason\": \"Brief explanation why this mentor matches, referencing specific goals, searches, or feedback patterns if relevant.\"");
+        sb.AppendLine("    \"reason\": \"Brief explanation why THIS MENTOR matches (DO NOT use mentor names - use 'This mentor' or 'Their' instead).\"");
         sb.AppendLine("  }");
         sb.AppendLine("]");
         sb.AppendLine();
@@ -138,7 +153,7 @@ public class GeminiAiService
     private async Task<string> CallGeminiApi(string prompt)
     {
         // All gemini-2.5-flash models for consistency
-        var modelsToTry = new[] { _model, "gemini-2.5-flash", "gemini-2.0-flash" };
+        var modelsToTry = new[] { _model, "gemini-2.5-flash-lite", "gemini-2.0-flash-lite" };
         var maxRetries = 3;
         var baseDelay = 2000; // 2 seconds
 
@@ -287,25 +302,70 @@ public class GeminiAiService
         {
             var expertiseKeywords = ExtractKeywords(m.Expertise);
             var headlineKeywords = ExtractKeywords(m.Headline);
-            var companyMatch = m.Company.Equals(menteeProfile.TargetCompany, StringComparison.OrdinalIgnoreCase) ? 20 : 0;
+            var companyMatch = !string.IsNullOrEmpty(menteeProfile.TargetCompany) && 
+                               m.Company.Equals(menteeProfile.TargetCompany, StringComparison.OrdinalIgnoreCase);
+            var companyScore = companyMatch ? 20 : 0;
 
-            var score = goalKeywords.Intersect(expertiseKeywords, StringComparer.OrdinalIgnoreCase).Count() * 10
+            var goalMatches = goalKeywords.Intersect(expertiseKeywords, StringComparer.OrdinalIgnoreCase).ToList();
+            var targetMatches = targetKeywords.Intersect(expertiseKeywords, StringComparer.OrdinalIgnoreCase).ToList();
+
+            var score = goalMatches.Count * 10
                       + goalKeywords.Intersect(headlineKeywords, StringComparer.OrdinalIgnoreCase).Count() * 8
-                      + targetKeywords.Intersect(expertiseKeywords, StringComparer.OrdinalIgnoreCase).Count() * 5
-                      + companyMatch;
+                      + targetMatches.Count * 5
+                      + companyScore;
+
+            // Build a specific reason based on what matched
+            string reason;
+            var matchedSkills = goalMatches.Union(targetMatches).Take(3).ToList();
+            
+            if (companyMatch && matchedSkills.Any())
+            {
+                reason = $"This mentor has experience at your target company and expertise in {string.Join(", ", matchedSkills)}.";
+            }
+            else if (companyMatch)
+            {
+                reason = "This mentor has direct experience at your target company, providing valuable insider perspective.";
+            }
+            else if (matchedSkills.Count >= 2)
+            {
+                reason = $"Their expertise in {string.Join(", ", matchedSkills)} directly aligns with your career goals.";
+            }
+            else if (matchedSkills.Any())
+            {
+                reason = $"This mentor's background in {matchedSkills.First()} can help you advance toward your goals.";
+            }
+            else if (m.YearsExperience >= 5)
+            {
+                reason = $"This mentor brings {m.YearsExperience}+ years of industry experience to help guide your career path.";
+            }
+            else
+            {
+                reason = "This mentor's expertise and background can provide valuable guidance for your career journey.";
+            }
 
             return new GeminiRecommendationResponse
             {
                 MentorId = m.MentorId.ToString(),
-                MatchScore = Math.Min(score * 2, 100),
-                Reason = companyMatch > 0
-                    ? $"Has experience at {m.Company} and expertise in relevant areas."
-                    : "Expertise aligns with your goals and career aspirations."
+                MentorName = m.MentorName,
+                MatchScore = Math.Clamp(score * 2, 0, 100),
+                Reason = reason
             };
         })
         .OrderByDescending(x => x.MatchScore)
         .Take(topN)
         .ToList();
+
+        // Ensure we always return something, even if scores are 0
+        if (!scored.Any() && mentors.Any())
+        {
+            return mentors.Take(topN).Select(m => new GeminiRecommendationResponse
+            {
+                MentorId = m.MentorId.ToString(),
+                MentorName = m.MentorName,
+                MatchScore = 50,
+                Reason = "This mentor's professional experience can provide valuable guidance for your career development."
+            }).ToList();
+        }
 
         return scored;
     }

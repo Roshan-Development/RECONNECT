@@ -1,6 +1,6 @@
 // components/RecommendationCard.tsx
 import { Link } from 'react-router-dom';
-import { Sparkles, Building2, Briefcase, DollarSign, ArrowRight, Star } from 'lucide-react';
+import { Sparkles, Building2, Briefcase, DollarSign, ArrowRight, Star, IndianRupee } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MentorRecommendationDto } from '@/types/recommendation';
 import { motion } from 'framer-motion';
@@ -94,8 +94,8 @@ export function RecommendationCard({ mentor, index }: RecommendationCardProps) {
                             {mentor.yearsExperience} Yrs Exp
                         </div>
                         <div className="flex items-center gap-2 bg-card/5 px-3 py-1.5 rounded-lg">
-                            <DollarSign className="w-4 h-4 text-green-400" />
-                            ${mentor.pricePerSession}/hr
+                            <IndianRupee className="w-4 h-4 text-green-400" />
+                            ₹{mentor.pricePerSession}/hr
                         </div>
                     </div>
 

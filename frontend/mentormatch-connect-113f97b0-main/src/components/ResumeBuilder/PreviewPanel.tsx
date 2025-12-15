@@ -1,12 +1,41 @@
 // components/ResumeBuilder/PreviewPanel.tsx
 import { ResumeData } from '@/types/resumeBuilder';
+import { motion } from 'framer-motion';
 
 interface PreviewPanelProps {
     resumeData: ResumeData;
     resumeText?: string;
+    enhancedFieldId?: string | null;
 }
 
-export function PreviewPanel({ resumeData, resumeText }: PreviewPanelProps) {
+export function PreviewPanel({ resumeData, resumeText, enhancedFieldId }: PreviewPanelProps) {
+    // Professional elegant animation variants
+    const elegantHighlightVariants = {
+        initial: {
+            backgroundColor: "rgba(255, 255, 255, 0)",
+            scale: 1,
+            color: "#374151", // text-gray-700
+            boxShadow: "0 0 0 rgba(0,0,0,0)"
+        },
+        animate: {
+            backgroundColor: [
+                "rgba(255, 255, 255, 0)",
+                "rgba(147, 51, 234, 0.1)", // Subtle purple tint
+                "rgba(255, 255, 255, 0)"
+            ],
+            color: ["#374151", "#7e22ce", "#374151"], // Gray -> Purple -> Gray
+            scale: [1, 1.01, 1], // Very subtle breath
+            boxShadow: [
+                "0 0 0 rgba(0,0,0,0)",
+                "0 4px 12px rgba(147, 51, 234, 0.1)", // Soft glow
+                "0 0 0 rgba(0,0,0,0)"
+            ],
+            transition: {
+                duration: 2
+            }
+        }
+    };
+
     // If AI-generated text exists, show it
     if (resumeText) {
         return (
@@ -100,7 +129,15 @@ export function PreviewPanel({ resumeData, resumeText }: PreviewPanelProps) {
                             </div>
                             <ul className="list-disc list-inside ml-2 mt-1">
                                 {exp.bullets.filter(b => b.trim()).map((bullet, bidx) => (
-                                    <li key={bidx} className="text-gray-700">{bullet}</li>
+                                    <motion.li
+                                        key={bidx}
+                                        className="text-gray-700 rounded px-1"
+                                        variants={elegantHighlightVariants}
+                                        initial="initial"
+                                        animate={enhancedFieldId === `exp-${idx}-${bidx}` ? "animate" : "initial"}
+                                    >
+                                        {bullet}
+                                    </motion.li>
                                 ))}
                             </ul>
                         </div>
@@ -126,7 +163,15 @@ export function PreviewPanel({ resumeData, resumeText }: PreviewPanelProps) {
                             </div>
                             <ul className="list-disc list-inside ml-2 mt-1">
                                 {proj.bullets.filter(b => b.trim()).map((bullet, bidx) => (
-                                    <li key={bidx} className="text-gray-700">{bullet}</li>
+                                    <motion.li
+                                        key={bidx}
+                                        className="text-gray-700 rounded px-1"
+                                        variants={elegantHighlightVariants}
+                                        initial="initial"
+                                        animate={enhancedFieldId === `proj-${idx}-${bidx}` ? "animate" : "initial"}
+                                    >
+                                        {bullet}
+                                    </motion.li>
                                 ))}
                             </ul>
                         </div>
@@ -160,7 +205,15 @@ export function PreviewPanel({ resumeData, resumeText }: PreviewPanelProps) {
                     </h2>
                     <ul className="list-disc list-inside ml-2">
                         {resumeData.achievements.filter(a => a.trim()).map((achievement, idx) => (
-                            <li key={idx}>{achievement}</li>
+                            <motion.li
+                                key={idx}
+                                className="rounded px-1"
+                                variants={elegantHighlightVariants}
+                                initial="initial"
+                                animate={enhancedFieldId === `achievement-${idx}` ? "animate" : "initial"}
+                            >
+                                {achievement}
+                            </motion.li>
                         ))}
                     </ul>
                 </div>

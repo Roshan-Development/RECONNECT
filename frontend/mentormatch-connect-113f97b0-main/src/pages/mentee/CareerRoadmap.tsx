@@ -173,6 +173,69 @@ const MilestoneBadge = ({ icon: Icon, label, achieved = false }: { icon: React.E
     </motion.div>
 );
 
+// Helper function to format text into bullet points
+const formatTextToPoints = (text: string): string[] => {
+    if (!text) return [];
+
+    // Split by common patterns: numbered items (1. 2. etc), ** markers, or new lines
+    const patterns = [
+        /\d+\.\s*\*\*[^*]+\*\*:?\s*/g,  // "1. **Topic**:" pattern
+        /\*\*[^*]+\*\*:?\s*/g,           // "**Topic**:" pattern
+        /\d+\.\s+/g,                      // "1. " pattern
+    ];
+
+    // Try to extract meaningful sections
+    let points: string[] = [];
+
+    // First, try splitting by numbered items with bold headers
+    const numberedBoldPattern = /(\d+\.\s*\*\*[^*]+\*\*:?[^0-9]*?)(?=\d+\.\s*\*\*|$)/g;
+    const numberedBoldMatches = text.match(numberedBoldPattern);
+
+    if (numberedBoldMatches && numberedBoldMatches.length > 1) {
+        points = numberedBoldMatches.map(match => {
+            // Clean up the text
+            return match
+                .replace(/^\d+\.\s*/, '')                    // Remove leading number
+                .replace(/\*\*([^*]+)\*\*/g, '$1')           // Remove ** markers but keep text
+                .replace(/:\s*/, ': ')                        // Clean up colons
+                .trim();
+        }).filter(p => p.length > 10);                        // Filter out too short items
+    }
+
+    // If that didn't work, try splitting by just numbers
+    if (points.length < 2) {
+        const numberedPattern = /(\d+\.\s+[^0-9]+?)(?=\d+\.|$)/g;
+        const numberedMatches = text.match(numberedPattern);
+
+        if (numberedMatches && numberedMatches.length > 1) {
+            points = numberedMatches.map(match =>
+                match.replace(/^\d+\.\s*/, '').replace(/\*\*/g, '').trim()
+            ).filter(p => p.length > 10);
+        }
+    }
+
+    // If still no luck, split by sentences and group
+    if (points.length < 2) {
+        const sentences = text.split(/(?<=[.!?])\s+/).filter(s => s.length > 20);
+        if (sentences.length > 3) {
+            // Group every 2-3 sentences as a point
+            for (let i = 0; i < sentences.length; i += 2) {
+                const group = sentences.slice(i, Math.min(i + 2, sentences.length)).join(' ');
+                if (group.length > 20) {
+                    points.push(group.replace(/\*\*/g, '').trim());
+                }
+            }
+        }
+    }
+
+    // Fallback: return original text cleaned up
+    if (points.length < 2) {
+        return [text.replace(/\*\*/g, '').trim()];
+    }
+
+    return points.slice(0, 8); // Limit to 8 points max
+};
+
 const loadingMessages = [
     { text: "Analyzing market trends...", icon: TrendingUp },
     { text: "Mapping skill requirements...", icon: Brain },
@@ -742,21 +805,35 @@ const CareerRoadmap = () => {
 
                                 <div className="space-y-6">
                                     <GlowCard glowColor="cyan">
-                                        <div className="p-5">
-                                            <div className="flex items-center gap-2 text-cyan-400 mb-3">
+                                        <div className="p-5 max-h-80 overflow-y-auto">
+                                            <div className="flex items-center gap-2 text-cyan-400 mb-4">
                                                 <GraduationCap className="w-4 h-4" />
                                                 <span className="text-xs font-semibold uppercase tracking-wider">Interview Prep</span>
                                             </div>
-                                            <p className="text-sm text-gray-300">{roadmap.interviewPrep}</p>
+                                            <ul className="space-y-3">
+                                                {formatTextToPoints(roadmap.interviewPrep).map((point, idx) => (
+                                                    <li key={idx} className="flex items-start gap-3">
+                                                        <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+                                                        <span className="text-sm text-gray-300 leading-relaxed">{point}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
                                         </div>
                                     </GlowCard>
                                     <GlowCard glowColor="gold">
-                                        <div className="p-5">
-                                            <div className="flex items-center gap-2 text-amber-400 mb-3">
+                                        <div className="p-5 max-h-80 overflow-y-auto">
+                                            <div className="flex items-center gap-2 text-amber-400 mb-4">
                                                 <TrendingUp className="w-4 h-4" />
                                                 <span className="text-xs font-semibold uppercase tracking-wider">Salary Strategy</span>
                                             </div>
-                                            <p className="text-sm text-gray-300">{roadmap.salaryStrategy}</p>
+                                            <ul className="space-y-3">
+                                                {formatTextToPoints(roadmap.salaryStrategy).map((point, idx) => (
+                                                    <li key={idx} className="flex items-start gap-3">
+                                                        <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                                                        <span className="text-sm text-gray-300 leading-relaxed">{point}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
                                         </div>
                                     </GlowCard>
                                 </div>

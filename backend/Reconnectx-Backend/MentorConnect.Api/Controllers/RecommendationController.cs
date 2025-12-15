@@ -160,6 +160,59 @@ public class RecommendationController : ControllerBase
                     // but logging it helps debugging.
                 }
 
+                // Sanitize the AI-generated reason to remove ANY mentor name references
+                // This ensures the "Why this match?" text never shows wrong names
+                string sanitizedReason = aiRec.Reason ?? string.Empty;
+                if (!string.IsNullOrEmpty(sanitizedReason))
+                {
+                    // Replace AI-mentioned name with generic reference
+                    if (!string.IsNullOrEmpty(aiRec.MentorName))
+                    {
+                        // Handle full name
+                        sanitizedReason = sanitizedReason.Replace(aiRec.MentorName, "This mentor");
+                        
+                        // Handle first name with possessive
+                        var firstName = aiRec.MentorName.Split(' ').First();
+                        if (firstName.Length > 2)
+                        {
+                            sanitizedReason = System.Text.RegularExpressions.Regex.Replace(
+                                sanitizedReason, 
+                                $@"\b{System.Text.RegularExpressions.Regex.Escape(firstName)}'s\b", 
+                                "Their", 
+                                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                            sanitizedReason = System.Text.RegularExpressions.Regex.Replace(
+                                sanitizedReason, 
+                                $@"\b{System.Text.RegularExpressions.Regex.Escape(firstName)}\b", 
+                                "This mentor", 
+                                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                        }
+                    }
+
+                    // EXTRA SAFETY: Also check ALL mentor first names to catch hallucinated names
+                    foreach (var m in mentors)
+                    {
+                        var otherFirstName = m.MentorName.Split(' ').FirstOrDefault() ?? "";
+                        // Skip if this is the current mentor's name or too short
+                        if (otherFirstName.Length <= 2 || 
+                            mentor.FullName.Contains(otherFirstName, StringComparison.OrdinalIgnoreCase))
+                        {
+                            continue;
+                        }
+
+                        // Replace any other mentor's name found in the reason
+                        sanitizedReason = System.Text.RegularExpressions.Regex.Replace(
+                            sanitizedReason, 
+                            $@"\b{System.Text.RegularExpressions.Regex.Escape(otherFirstName)}'s\b", 
+                            "Their", 
+                            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                        sanitizedReason = System.Text.RegularExpressions.Regex.Replace(
+                            sanitizedReason, 
+                            $@"\b{System.Text.RegularExpressions.Regex.Escape(otherFirstName)}\b", 
+                            "This mentor", 
+                            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                    }
+                }
+
                 recommendations.Add(new MentorRecommendationDto
                 {
                     MentorId = mentor.Id,
@@ -170,8 +223,8 @@ public class RecommendationController : ControllerBase
                     ProfileImageUrl = mentor.ProfileImageUrl,
                     YearsExperience = mentor.MentorProfile.YearsExperience,
                     PricePerSession = mentor.MentorProfile.PricePerSession,
-                    MatchScore = aiRec.MatchScore,
-                    MatchReason = aiRec.Reason,
+                    MatchScore = Math.Clamp(aiRec.MatchScore, 0, 100),
+                    MatchReason = sanitizedReason,
                     Bio = mentor.MentorProfile.Bio
                 });
             }

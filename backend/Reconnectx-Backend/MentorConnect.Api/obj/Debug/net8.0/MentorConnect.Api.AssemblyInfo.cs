@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MentorConnect.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+42405612baa5ccb209d45cb98ae8dd4d01c2bbf5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0fb91df0aad9ab739f68b5a4ed7e3f99b09b6dfa")]
 [assembly: System.Reflection.AssemblyProductAttribute("MentorConnect.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MentorConnect.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
