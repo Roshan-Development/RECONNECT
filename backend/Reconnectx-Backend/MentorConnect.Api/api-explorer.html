@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MentorConnect API Explorer</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      background: #f9fafb;
+      color: #111827;
+    }
+    body {
+      margin: 0;
+      padding: 0 1.5rem 2rem;
+      background: #f1f5f9;
+    }
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 0 0.5rem;
+    }
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+    }
+    .global-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .global-inputs label {
+      font-size: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="datetime-local"],
+    select,
+    textarea {
+      padding: 0.35rem 0.5rem;
+      border-radius: 0.35rem;
+      border: 1px solid #cbd5f5;
+      min-width: 220px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    section {
+      background: #fff;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+    section h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.1rem;
+    }
+    section .note {
+      margin: 0 0 0.75rem;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+    .param-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .param-grid label {
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      font-size: 0.85rem;
+      gap: 0.25rem;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 0.45rem;
+      padding: 0.55rem 0.9rem;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    button.secondary {
+      background: #64748b;
+    }
+    .result-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      font-family: "SFMono-Regular", Consolas, Monaco, monospace;
+      font-size: 0.9rem;
+      min-height: 120px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .result-box.error {
+      background: #1f2937;
+      border: 1px solid #f87171;
+    }
+    .slots-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .slot-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+    .slot-row label {
+      min-width: 200px;
+    }
+    .slot-row button {
+      margin-left: auto;
+      background: #ef4444;
+    }
+    .endpoint-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    @media (max-width: 640px) {
+      .param-grid {
+        flex-direction: column;
+      }
+      .slot-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MentorConnect API Explorer</h1>
+    <p class="note">Adjust the base URL if the app runs on another port, then paste bearer tokens for protected routes.</p>
+    <div class="global-inputs">
+      <label>
+        Base URL
+        <input id="base-url" type="text" value="http://localhost:5000" />
+      </label>
+      <label>
+        Bearer token
+        <input id="auth-token" type="text" placeholder="Optional for public routes" />
+      </label>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Admin › Mentor approvals</h2>
+      <p class="note">Requires an admin token (role=Admin).</p>
+      <div class="param-grid">
+        <label>Mentor ID <input id="admin-mentor-approve-mentorId" type="text" placeholder="Required for approve/reject" /></label>
+        <label>Approve note <input id="admin-mentor-approve-note" type="text" placeholder="Optional" /></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="admin-mentor-approve">POST /api/admin/mentors/{mentorId}/approve</button>
+        <button data-endpoint="admin-mentor-reject">POST /api/admin/mentors/{mentorId}/reject</button>
+      </div>
+      <pre class="result-box" id="result-admin-mentor-approve"></pre>
+      <pre class="result-box" id="result-admin-mentor-reject"></pre>
+    </section>
+    <section>
+      <h2>Admin › Overview</h2>
+      <p class="note">Requires admin token.</p>
+      <div class="param-grid">
+        <label>Status filter <input id="admin-bookings-status" type="text" placeholder="Optional booking status" /></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="admin-mentors-pending">GET /api/admin/mentors/pending</button>
+        <button data-endpoint="admin-bookings">GET /api/admin/bookings</button>
+        <button data-endpoint="admin-feedback">GET /api/admin/feedback</button>
+        <button data-endpoint="admin-users">GET /api/admin/users</button>
+      </div>
+      <pre class="result-box" id="result-admin-mentors-pending"></pre>
+      <pre class="result-box" id="result-admin-bookings"></pre>
+      <pre class="result-box" id="result-admin-feedback"></pre>
+      <pre class="result-box" id="result-admin-users"></pre>
+    </section>
+    <section>
+      <h2>Auth</h2>
+      <div class="param-grid">
+        <label>Full name <input id="auth-register-mentee-fullName" type="text" /></label>
+        <label>Email <input id="auth-register-mentee-email" type="text" /></label>
+        <label>Password <input id="auth-register-mentee-password" type="text" /></label>
+        <label>Current role <input id="auth-register-mentee-currentRole" type="text" /></label>
+        <label>Target role <input id="auth-register-mentee-targetRole" type="text" /></label>
+        <label>Target company <input id="auth-register-mentee-targetCompany" type="text" /></label>
+        <label>Goals <textarea id="auth-register-mentee-goals"></textarea></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="auth-register-mentee">POST /api/auth/register/mentee</button>
+      </div>
+      <div class="param-grid">
+        <label>Full name <input id="auth-register-mentor-fullName" type="text" /></label>
+        <label>Email <input id="auth-register-mentor-email" type="text" /></label>
+        <label>Password <input id="auth-register-mentor-password" type="text" /></label>
+        <label>Headline <input id="auth-register-mentor-headline" type="text" /></label>
+        <label>Expertise <input id="auth-register-mentor-expertise" type="text" /></label>
+        <label>Company <input id="auth-register-mentor-company" type="text" /></label>
+        <label>Years experience <input id="auth-register-mentor-yearsExperience" type="number" min="0" /></label>
+        <label>Price per session <input id="auth-register-mentor-pricePerSession" type="number" step="0.01" min="0" /></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="auth-register-mentor">POST /api/auth/register/mentor</button>
+      </div>
+      <div class="param-grid">
+        <label>Email <input id="auth-login-email" type="text" /></label>
+        <label>Password <input id="auth-login-password" type="text" /></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="auth-login">POST /api/auth/login</button>
+        <button data-endpoint="auth-me">GET /api/auth/me</button>
+      </div>
+      <pre class="result-box" id="result-auth-register-mentee"></pre>
+      <pre class="result-box" id="result-auth-register-mentor"></pre>
+      <pre class="result-box" id="result-auth-login"></pre>
+      <pre class="result-box" id="result-auth-me"></pre>
+    </section>
+    <section>
+      <h2>Feedback</h2>
+      <div class="param-grid">
+        <label>Booking ID (mentee) <input id="feedback-mentee-bookingId" type="text" /></label>
+        <label>Rating <input id="feedback-mentee-rating" type="number" min="1" max="5" /></label>
+        <label>Comment <textarea id="feedback-mentee-comment"></textarea></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="feedback-mentee-to-mentor">POST /api/feedback/mentee-to-mentor</button>
+      </div>
+      <div class="param-grid">
+        <label>Booking ID (mentor) <input id="feedback-mentor-bookingId" type="text" /></label>
+        <label>Rating <input id="feedback-mentor-rating" type="number" min="1" max="5" /></label>
+        <label>Comment <textarea id="feedback-mentor-comment"></textarea></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="feedback-mentor-to-mentee">POST /api/feedback/mentor-to-mentee</button>
+      </div>
+      <div class="param-grid">
+        <label>Mentor ID <input id="feedback-mentor-mentorId" type="text" /></label>
+        <label>Mentee ID <input id="feedback-mentee-menteeId" type="text" /></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="feedback-mentor">GET /api/feedback/mentor/{mentorId}</button>
+        <button data-endpoint="feedback-mentee">GET /api/feedback/mentee/{menteeId}</button>
+      </div>
+      <pre class="result-box" id="result-feedback-mentee-to-mentor"></pre>
+      <pre class="result-box" id="result-feedback-mentor-to-mentee"></pre>
+      <pre class="result-box" id="result-feedback-mentor"></pre>
+      <pre class="result-box" id="result-feedback-mentee"></pre>
+    </section>
+    <section>
+      <h2>Mentee</h2>
+      <div class="endpoint-actions">
+        <button data-endpoint="mentee-me-profile-get">GET /api/mentees/me/profile</button>
+        <button data-endpoint="mentee-me-profile-put">PUT /api/mentees/me/profile</button>
+      </div>
+      <div class="param-grid">
+        <label>Current role <input id="mentee-me-profile-currentRole" type="text" /></label>
+        <label>Target role <input id="mentee-me-profile-targetRole" type="text" /></label>
+        <label>Target company <input id="mentee-me-profile-targetCompany" type="text" /></label>
+        <label>Goals <textarea id="mentee-me-profile-goals"></textarea></label>
+      </div>
+      <div class="param-grid">
+        <label>Skill filter <input id="mentee-mentors-skill" type="text" /></label>
+        <label>Mentor ID for slots/bookings <input id="mentee-mentors-slots-mentorId" type="text" /></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="mentee-mentors">GET /api/mentees/mentors</button>
+        <button data-endpoint="mentee-mentor-slots">GET /api/mentees/mentors/{mentorId}/slots</button>
+      </div>
+      <div class="param-grid">
+        <label>Booking mentor ID <input id="mentee-bookings-mentorId" type="text" /></label>
+        <label>Booking slot ID <input id="mentee-bookings-slotId" type="text" /></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="mentee-bookings">POST /api/mentees/bookings</button>
+        <button data-endpoint="mentee-bookings-upcoming">GET /api/mentees/bookings/upcoming</button>
+        <button data-endpoint="mentee-bookings-past">GET /api/mentees/bookings/past</button>
+      </div>
+      <pre class="result-box" id="result-mentee-me-profile-get"></pre>
+      <pre class="result-box" id="result-mentee-me-profile-put"></pre>
+      <pre class="result-box" id="result-mentee-mentors"></pre>
+      <pre class="result-box" id="result-mentee-mentor-slots"></pre>
+      <pre class="result-box" id="result-mentee-bookings"></pre>
+      <pre class="result-box" id="result-mentee-bookings-upcoming"></pre>
+      <pre class="result-box" id="result-mentee-bookings-past"></pre>
+    </section>
+    <section>
+      <h2>Mentor</h2>
+      <div class="endpoint-actions">
+        <button data-endpoint="mentor-me-profile-get">GET /api/mentors/me/profile</button>
+        <button data-endpoint="mentor-me-profile-put">PUT /api/mentors/me/profile</button>
+      </div>
+      <div class="param-grid">
+        <label>Headline <input id="mentor-me-profile-headline" type="text" /></label>
+        <label>Expertise <input id="mentor-me-profile-expertise" type="text" /></label>
+        <label>Company <input id="mentor-me-profile-company" type="text" /></label>
+        <label>Years experience <input id="mentor-me-profile-yearsExperience" type="number" min="0" /></label>
+        <label>Price per session <input id="mentor-me-profile-pricePerSession" type="number" step="0.01" min="0" /></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="mentor-me-slots-get">GET /api/mentors/me/slots</button>
+        <button data-endpoint="mentor-me-slots-post">POST /api/mentors/me/slots</button>
+        <button data-endpoint="mentor-bookings-upcoming">GET /api/mentors/me/bookings/upcoming</button>
+        <button data-endpoint="mentor-bookings-past">GET /api/mentors/me/bookings/past</button>
+      </div>
+      <div class="param-grid">
+        <label>Slot ID <input id="mentor-slot-delete-slotId" type="text" /></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="mentor-slot-delete">DELETE /api/mentors/me/slots/{slotId}</button>
+      </div>
+      <div class="note">Create slots by adding rows below. Start/end times use the browser&rsquo;s local value and will be sent as ISO strings.</div>
+      <div class="slots-container" id="mentor-me-slots-rows"></div>
+      <button type="button" class="secondary" id="mentor-me-slots-add">Add slot row</button>
+      <pre class="result-box" id="result-mentor-me-profile-get"></pre>
+      <pre class="result-box" id="result-mentor-me-profile-put"></pre>
+      <pre class="result-box" id="result-mentor-me-slots-get"></pre>
+      <pre class="result-box" id="result-mentor-me-slots-post"></pre>
+      <pre class="result-box" id="result-mentor-slot-delete"></pre>
+      <pre class="result-box" id="result-mentor-bookings-upcoming"></pre>
+      <pre class="result-box" id="result-mentor-bookings-past"></pre>
+    </section>
+    <section>
+      <h2>Notifications</h2>
+      <div class="param-grid">
+        <label>Unread only <select id="notifications-get-unreadOnly">
+            <option value="">All</option>
+            <option value="true">Unread only</option>
+          </select></label>
+        <label>Notification ID <input id="notification-mark-read-id" type="text" /></label>
+      </div>
+      <div class="endpoint-actions">
+        <button data-endpoint="notifications-get">GET /api/notifications</button>
+        <button data-endpoint="notification-mark-read">POST /api/notifications/{id}/read</button>
+        <button data-endpoint="notifications-read-all">POST /api/notifications/read-all</button>
+        <button data-endpoint="notifications-unread-count">GET /api/notifications/unread-count</button>
+      </div>
+      <pre class="result-box" id="result-notifications-get"></pre>
+      <pre class="result-box" id="result-notification-mark-read"></pre>
+      <pre class="result-box" id="result-notifications-read-all"></pre>
+      <pre class="result-box" id="result-notifications-unread-count"></pre>
+    </section>
+  </main>
+  <script>
+    const endpointConfigs = {
+      'admin-mentors-pending': { method: 'GET', path: '/api/admin/mentors/pending' },
+      'admin-mentor-approve': {
+        method: 'POST',
+        path: '/api/admin/mentors/{mentorId}/approve',
+        pathParams: ['mentorId'],
+        bodyFields: [{ name: 'Note', valueType: 'string' }]
+      },
+      'admin-mentor-reject': {
+        method: 'POST',
+        path: '/api/admin/mentors/{mentorId}/reject',
+        pathParams: ['mentorId'],
+        bodyFields: [{ name: 'Reason', valueType: 'string', required: true }]
+      },
+      'admin-bookings': {
+        method: 'GET',
+        path: '/api/admin/bookings',
+        queryParams: [{ name: 'status' }]
+      },
+      'admin-feedback': { method: 'GET', path: '/api/admin/feedback' },
+      'admin-users': { method: 'GET', path: '/api/admin/users' },
+      'auth-register-mentee': {
+        method: 'POST',
+        path: '/api/auth/register/mentee',
+        bodyFields: [
+          { name: 'FullName', valueType: 'string' },
+          { name: 'Email', valueType: 'string' },
+          { name: 'Password', valueType: 'string' },
+          { name: 'CurrentRole', valueType: 'string' },
+          { name: 'TargetRole', valueType: 'string' },
+          { name: 'TargetCompany', valueType: 'string' },
+          { name: 'Goals', valueType: 'string' }
+        ]
+      },
+      'auth-register-mentor': {
+        method: 'POST',
+        path: '/api/auth/register/mentor',
+        bodyFields: [
+          { name: 'FullName', valueType: 'string' },
+          { name: 'Email', valueType: 'string' },
+          { name: 'Password', valueType: 'string' },
+          { name: 'Headline', valueType: 'string' },
+          { name: 'Expertise', valueType: 'string' },
+          { name: 'Company', valueType: 'string' },
+          { name: 'YearsExperience', valueType: 'number' },
+          { name: 'PricePerSession', valueType: 'decimal' }
+        ]
+      },
+      'auth-login': {
+        method: 'POST',
+        path: '/api/auth/login',
+        bodyFields: [
+          { name: 'Email', valueType: 'string' },
+          { name: 'Password', valueType: 'string' }
+        ]
+      },
+      'auth-me': { method: 'GET', path: '/api/auth/me' },
+      'feedback-mentee-to-mentor': {
+        method: 'POST',
+        path: '/api/feedback/mentee-to-mentor',
+        bodyFields: [
+          { name: 'BookingId', valueType: 'string' },
+          { name: 'Rating', valueType: 'number' },
+          { name: 'Comment', valueType: 'string' }
+        ]
+      },
+      'feedback-mentor-to-mentee': {
+        method: 'POST',
+        path: '/api/feedback/mentor-to-mentee',
+        bodyFields: [
+          { name: 'BookingId', valueType: 'string' },
+          { name: 'Rating', valueType: 'number' },
+          { name: 'Comment', valueType: 'string' }
+        ]
+      },
+      'feedback-mentor': {
+        method: 'GET',
+        path: '/api/feedback/mentor/{mentorId}',
+        pathParams: ['mentorId']
+      },
+      'feedback-mentee': {
+        method: 'GET',
+        path: '/api/feedback/mentee/{menteeId}',
+        pathParams: ['menteeId']
+      },
+      'mentee-me-profile-get': { method: 'GET', path: '/api/mentees/me/profile' },
+      'mentee-me-profile-put': {
+        method: 'PUT',
+        path: '/api/mentees/me/profile',
+        bodyFields: [
+          { name: 'CurrentRole', valueType: 'string' },
+          { name: 'TargetRole', valueType: 'string' },
+          { name: 'TargetCompany', valueType: 'string' },
+          { name: 'Goals', valueType: 'string' }
+        ]
+      },
+      'mentee-mentors': {
+        method: 'GET',
+        path: '/api/mentees/mentors',
+        queryParams: [{ name: 'skill' }]
+      },
+      'mentee-mentor-slots': {
+        method: 'GET',
+        path: '/api/mentees/mentors/{mentorId}/slots',
+        pathParams: ['mentorId']
+      },
+      'mentee-bookings': {
+        method: 'POST',
+        path: '/api/mentees/bookings',
+        bodyFields: [
+          { name: 'MentorId', valueType: 'string' },
+          { name: 'SlotId', valueType: 'string' }
+        ]
+      },
+      'mentee-bookings-upcoming': {
+        method: 'GET',
+        path: '/api/mentees/bookings/upcoming'
+      },
+      'mentee-bookings-past': {
+        method: 'GET',
+        path: '/api/mentees/bookings/past'
+      },
+      'mentor-me-profile-get': { method: 'GET', path: '/api/mentors/me/profile' },
+      'mentor-me-profile-put': {
+        method: 'PUT',
+        path: '/api/mentors/me/profile',
+        bodyFields: [
+          { name: 'Headline', valueType: 'string' },
+          { name: 'Expertise', valueType: 'string' },
+          { name: 'Company', valueType: 'string' },
+          { name: 'YearsExperience', valueType: 'number' },
+          { name: 'PricePerSession', valueType: 'decimal' }
+        ]
+      },
+      'mentor-me-slots-get': { method: 'GET', path: '/api/mentors/me/slots' },
+      'mentor-me-slots-post': {
+        method: 'POST',
+        path: '/api/mentors/me/slots',
+        bodyRepeating: {
+          containerId: 'mentor-me-slots-rows',
+          startSelector: '.slot-start',
+          endSelector: '.slot-end'
+        }
+      },
+      'mentor-slot-delete': {
+        method: 'DELETE',
+        path: '/api/mentors/me/slots/{slotId}',
+        pathParams: ['slotId']
+      },
+      'mentor-bookings-upcoming': {
+        method: 'GET',
+        path: '/api/mentors/me/bookings/upcoming'
+      },
+      'mentor-bookings-past': {
+        method: 'GET',
+        path: '/api/mentors/me/bookings/past'
+      },
+      'notifications-get': {
+        method: 'GET',
+        path: '/api/notifications',
+        queryParams: [{ name: 'unreadOnly' }]
+      },
+      'notification-mark-read': {
+        method: 'POST',
+        path: '/api/notifications/{id}/read',
+        pathParams: ['id']
+      },
+      'notifications-read-all': {
+        method: 'POST',
+        path: '/api/notifications/read-all'
+      },
+      'notifications-unread-count': {
+        method: 'GET',
+        path: '/api/notifications/unread-count'
+      }
+    };
+
+    document.querySelectorAll('[data-endpoint]').forEach(button => {
+      button.addEventListener('click', () => handleRequest(button.dataset.endpoint));
+    });
+
+    function getInputValue(endpointKey, name) {
+      const el = document.getElementById(`${endpointKey}-${name}`);
+      return el ? el.value.trim() : '';
+    }
+
+    function extendResult(key, text, isError = false) {
+      const box = document.getElementById(`result-${key}`);
+      if (!box) return;
+      box.textContent = text;
+      box.classList.toggle('error', isError);
+    }
+
+    async function handleRequest(key) {
+      const config = endpointConfigs[key];
+      if (!config) return;
+
+      const baseUrl = (document.getElementById('base-url')?.value || '').replace(/\/+$/, '');
+      if (!baseUrl) {
+        extendResult(key, 'Base URL is required', true);
+        return;
+      }
+
+      let path = config.path;
+      if (config.pathParams) {
+        for (const param of config.pathParams) {
+          const value = getInputValue(key, param);
+          if (!value) {
+            extendResult(key, `Please provide ${param}`, true);
+            return;
+          }
+          path = path.replace(`{${param}}`, encodeURIComponent(value));
+        }
+      }
+
+      const queryParts = [];
+      if (config.queryParams) {
+        for (const query of config.queryParams) {
+          const value = getInputValue(key, query.name);
+          if (value) {
+            queryParts.push(`${encodeURIComponent(query.name)}=${encodeURIComponent(value)}`);
+          }
+        }
+      }
+
+      const url = `${baseUrl}${path}${queryParts.length ? `?${queryParts.join('&')}` : ''}`;
+      const options = { method: config.method, headers: {} };
+
+      const token = (document.getElementById('auth-token')?.value || '').trim();
+      if (token) {
+        options.headers['Authorization'] = `Bearer ${token}`;
+      }
+
+      let hasBody = false;
+      const payload = {};
+
+      if (config.bodyFields) {
+        for (const field of config.bodyFields) {
+          const value = getInputValue(key, field.name);
+          if (value || field.required) {
+            if (value === '' && field.required) {
+              extendResult(key, `${field.name} is required`, true);
+              return;
+            }
+            if (value !== '') {
+              if (field.valueType === 'number' || field.valueType === 'decimal') {
+                const num = Number(value);
+                if (!Number.isNaN(num)) {
+                  payload[field.name] = num;
+                } else {
+                  payload[field.name] = value;
+                }
+              } else {
+                payload[field.name] = value;
+              }
+              hasBody = true;
+            }
+          }
+        }
+      }
+
+      if (config.bodyRepeating) {
+        const container = document.getElementById(config.bodyRepeating.containerId);
+        if (!container) {
+          extendResult(key, 'Slot container missing', true);
+          return;
+        }
+        const rows = Array.from(container.querySelectorAll('.slot-row'));
+        const slots = rows
+          .map(row => {
+            const startInput = row.querySelector(config.bodyRepeating.startSelector);
+            const endInput = row.querySelector(config.bodyRepeating.endSelector);
+            const start = startInput?.value;
+            const end = endInput?.value;
+            if (start && end) {
+              return { startTime: new Date(start).toISOString(), endTime: new Date(end).toISOString() };
+            }
+            return null;
+          })
+          .filter(Boolean);
+
+        if (!slots.length) {
+          extendResult(key, 'Add at least one slot with both start and end values', true);
+          return;
+        }
+
+        options.body = JSON.stringify(slots);
+        hasBody = true;
+      }
+
+      if (hasBody && !options.body) {
+        options.body = JSON.stringify(payload);
+      } else if (hasBody) {
+        // if body already set (e.g. repeating), skip overriding
+      }
+
+      if (hasBody) {
+        options.headers['Content-Type'] = 'application/json';
+      }
+
+      extendResult(key, 'Loading...');
+
+      try {
+        const response = await fetch(url, options);
+        const contentType = response.headers.get('content-type') || '';
+        let bodyText = '';
+        if (contentType.includes('application/json')) {
+          const json = await response.json();
+          bodyText = JSON.stringify(json, null, 2);
+        } else {
+          bodyText = await response.text();
+        }
+        if (!response.ok) {
+          extendResult(key, `Status ${response.status}\n${bodyText}`, true);
+        } else {
+          extendResult(key, bodyText);
+        }
+      } catch (error) {
+        extendResult(key, error instanceof Error ? error.message : 'Request failed', true);
+      }
+    }
+
+    const slotContainer = document.getElementById('mentor-me-slots-rows');
+    function createSlotRow() {
+      const row = document.createElement('div');
+      row.className = 'slot-row';
+      row.innerHTML = `
+        <label>Start time<input type="datetime-local" class="slot-start" /></label>
+        <label>End time<input type="datetime-local" class="slot-end" /></label>
+        <button type="button" class="secondary remove-slot">Remove</button>
+      `;
+      row.querySelector('.remove-slot')?.addEventListener('click', () => row.remove());
+      return row;
+    }
+    document.getElementById('mentor-me-slots-add')?.addEventListener('click', () => {
+      slotContainer?.appendChild(createSlotRow());
+    });
+    if (slotContainer) {
+      slotContainer.appendChild(createSlotRow());
+    }
+  </script>
+</body>
+</html>

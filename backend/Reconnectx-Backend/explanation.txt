@@ -1,0 +1,94 @@
+# Codebase Architecture and Communication Flow
+
+This document explains how the backend of the MentorConnect application is structured and how its different components (Controllers, DTOs, Models) communicate with each other.
+
+## 1. High-Level Architecture
+
+The application is built using **ASP.NET Core Web API**. It follows a layered architecture where:
+-   **Controllers** handle HTTP requests and responses.
+-   **DTOs (Data Transfer Objects)** define the data structure for API input and output.
+-   **Models (Entities)** represent the database tables and business data.
+-   **Services** contain business logic and helper functions.
+-   **Data Layer (DbContext)** manages interactions with the PostgreSQL database.
+
+## 2. Component Details
+
+### A. Controllers (`MentorConnect.Api/Controllers`)
+-   **Role**: The entry point for the API. They receive HTTP requests (GET, POST, PUT, DELETE), validate input, and coordinate the work.
+-   **Communication**:
+    -   Receives data as **DTOs** from the client.
+    -   Uses **Services** and the **DbContext** to process data.
+    -   Maps **Models** back to **DTOs** to return to the client.
+-   **Example**: `AuthController.cs` handles user registration and login.
+
+### B. DTOs (`MentorConnect.Api/DTOs`)
+-   **Role**: strictly for transferring data between the client (frontend) and the server. They prevent exposing internal database structure (Models) directly to the public.
+-   **Communication**:
+    -   **Request DTOs**: Data coming *in* (e.g., `RegisterMenteeRequest`).
+    -   **Response DTOs**: Data going *out* (e.g., `LoginResponse`).
+-   **Example**: `RegisterMenteeRequest` contains `Email`, `Password`, `FullName`, etc., but not internal fields like `PasswordHash` or `Id`.
+
+### C. Models (`MentorConnect.Api/Models`)
+-   **Role**: The internal representation of data. These classes map directly to database tables using Entity Framework Core.
+-   **Communication**:
+    -   Used by the **DbContext** to query and save data.
+    -   Controllers convert **DTOs** into **Models** before saving to the database.
+    -   Controllers convert **Models** into **DTOs** before sending data back to the client.
+-   **Example**: `User` class maps to the `Users` table and contains `Id`, `PasswordHash`, `CreatedAt`, etc.
+
+### D. Data Layer (`MentorConnect.Api/Data/AppDbContext.cs`)
+-   **Role**: The bridge between the code and the database. It inherits from `DbContext`.
+-   **Communication**:
+    -   Controllers inject `AppDbContext` to access `DbSet<Model>` (e.g., `_context.Users`).
+    -   Handles transactions (e.g., `SaveChangesAsync()`).
+
+## 3. Detailed Communication Flow (Step-by-Step)
+
+Let's trace a **User Registration** flow to see how these components interact:
+
+**Scenario**: A new mentee signs up.
+
+1.  **Client Request (Frontend -> Controller)**
+    -   The frontend sends a `POST` request to `/api/auth/register/mentee`.
+    -   The body of the request matches the **DTO** `RegisterMenteeRequest` (JSON).
+
+2.  **Controller Processing (`AuthController.RegisterMentee`)**
+    -   The `AuthController` receives the `RegisterMenteeRequest` DTO.
+    -   **Validation**: Checks if `Email` or `Password` in the DTO are valid.
+    -   **Service Call**: Uses `_imageService` (Service) to save the profile image.
+    -   **Service Call**: Uses `_passwordHasher` (Service) to hash the plain-text password from the DTO.
+
+3.  **DTO to Model Mapping (Controller -> Model)**
+    -   The Controller creates a new instance of the `User` **Model**.
+    -   It populates the `User` model fields using data from the `RegisterMenteeRequest` **DTO**.
+    -   *Crucial Step*: The plain password from the DTO is converted to a `PasswordHash` in the Model.
+
+4.  **Database Interaction (Controller -> DbContext -> Database)**
+    -   The Controller adds the new `User` model to `_context.Users` (DbContext).
+    -   It also creates a `MenteeProfile` **Model** and adds it to `_context.MenteeProfiles`.
+    -   `_context.SaveChangesAsync()` is called to write these Models to the PostgreSQL database.
+
+5.  **Model to DTO Mapping (Model -> Controller -> DTO)**
+    -   After saving, the Controller needs to send a response.
+    -   It uses `_tokenService` to generate a JWT token.
+    -   It creates a `LoginResponse` **DTO**.
+    -   It populates the DTO with data from the saved `User` **Model** (e.g., `UserId`, `Email`, `Role`).
+
+6.  **Server Response (Controller -> Frontend)**
+    -   The Controller returns an `Ok(LoginResponse)` result.
+    -   The frontend receives the JSON data defined by the DTO.
+
+## 4. Why this separation?
+
+-   **Security**: You don't want to send the `PasswordHash` or internal flags to the client. DTOs ensure only safe data is sent.
+-   **Versioning**: You can change your Database Schema (Models) without breaking the API (DTOs) by just updating the mapping logic in the Controller.
+-   **Validation**: DTOs allow you to validate input (e.g., "Password is required") separately from database constraints.
+
+## 5. Dependency Injection (`Program.cs`)
+
+All these components are wired together in `Program.cs`:
+-   `builder.Services.AddDbContext<AppDbContext>(...)` registers the Database Context.
+-   `builder.Services.AddScoped<ITokenService, TokenService>()` registers Services.
+-   `builder.Services.AddControllers()` registers the Controllers.
+
+When `AuthController` is requested, ASP.NET Core automatically provides the configured `AppDbContext` and Services via the constructor.

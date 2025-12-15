@@ -1,0 +1,293 @@
+/* Shimmer effect for text and buttons */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  animation: shimmer 3s infinite;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%);
+  background-size: 1000px 100%;
+}
+
+/* Floating animation for icons and elements */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulsing glow effect */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Rotating gradient background */
+@keyframes rotate-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.rotate-gradient {
+  background-size: 200% 200%;
+  animation: rotate-gradient 8s ease infinite;
+}
+
+/* Ripple effect for buttons */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  animation: ripple 0.6s ease-out;
+}
+
+/* Spinning border gradient */
+@keyframes border-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.border-spin {
+  position: relative;
+}
+
+.border-spin::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg,
+      transparent,
+      rgba(139, 92, 246, 0.5),
+      transparent 90deg);
+  animation: border-spin 3s linear infinite;
+  z-index: -1;
+}
+
+/* Tilt 3D effect on hover */
+.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.tilt-3d:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(5deg) scale(1.02);
+}
+
+/* Glowing text */
+@keyframes glow-text {
+
+  0%,
+  100% {
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.5),
+      0 0 20px rgba(139, 92, 246, 0.3);
+  }
+
+  50% {
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.8),
+      0 0 30px rgba(139, 92, 246, 0.5),
+      0 0 40px rgba(139, 92, 246, 0.3);
+  }
+}
+
+.glow-text {
+  animation: glow-text 2s ease-in-out infinite;
+}
+
+/* Smooth scale on hover */
+.hover-scale {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Gradient border animation */
+@keyframes gradient-border {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-border {
+  position: relative;
+  background: linear-gradient(90deg, #8b5cf6, #6366f1, #ec4899, #f59e0b);
+  background-size: 400% 400%;
+  animation: gradient-border 8s ease infinite;
+}
+
+/* Icon pulse */
+@keyframes icon-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.icon-pulse:hover {
+  animation: icon-pulse 0.6s ease-in-out;
+}
+
+/* Magical glow for hero title */
+@keyframes magical-glow {
+
+  0%,
+  100% {
+    text-shadow:
+      0 0 20px rgba(255, 255, 255, 0.3),
+      0 0 40px rgba(139, 92, 246, 0.2),
+      0 0 60px rgba(99, 102, 241, 0.1);
+  }
+
+  50% {
+    text-shadow:
+      0 0 30px rgba(255, 255, 255, 0.5),
+      0 0 60px rgba(139, 92, 246, 0.4),
+      0 0 90px rgba(99, 102, 241, 0.2);
+  }
+}
+
+.magical-glow {
+  animation: magical-glow 3s ease-in-out infinite;
+}
+
+/* Magical purple glow for gradient text */
+@keyframes magical-glow-purple {
+
+  0%,
+  100% {
+    text-shadow:
+      0 0 20px rgba(139, 92, 246, 0.4),
+      0 0 40px rgba(99, 102, 241, 0.3),
+      0 0 60px rgba(236, 72, 153, 0.2);
+  }
+
+  50% {
+    text-shadow:
+      0 0 30px rgba(139, 92, 246, 0.6),
+      0 0 60px rgba(99, 102, 241, 0.5),
+      0 0 90px rgba(236, 72, 153, 0.3);
+  }
+}
+
+.magical-glow-purple {
+  animation: magical-glow-purple 3s ease-in-out infinite;
+}
+
+/* Button glow effect */
+@keyframes button-glow {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px rgba(255, 255, 255, 0.3),
+      0 0 40px rgba(255, 255, 255, 0.2),
+      0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 30px rgba(255, 255, 255, 0.5),
+      0 0 60px rgba(255, 255, 255, 0.3),
+      0 4px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.button-glow:hover {
+  animation: button-glow 2s ease-in-out infinite;
+}
+
+/* Outline button glow */
+@keyframes button-glow-outline {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 15px rgba(139, 92, 246, 0.2),
+      0 0 30px rgba(99, 102, 241, 0.1),
+      inset 0 0 20px rgba(139, 92, 246, 0.05);
+  }
+
+  50% {
+    box-shadow:
+      0 0 25px rgba(139, 92, 246, 0.4),
+      0 0 50px rgba(99, 102, 241, 0.2),
+      inset 0 0 30px rgba(139, 92, 246, 0.1);
+  }
+}
+
+.button-glow-outline:hover {
+  animation: button-glow-outline 2s ease-in-out infinite;
+}

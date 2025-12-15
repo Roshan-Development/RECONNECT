@@ -1,0 +1,380 @@
+# Ultimate Project Tutorial: MentorConnect
+
+This document is your "Bible" for the MentorConnect project. It explains every single part of the application in extreme detail, assuming you have zero prior knowledge. Use this to study for your presentation.
+
+---
+
+## A. Project Overview (The Big Picture)
+
+### 1. What is MentorConnect?
+**MentorConnect** is a professional web platform designed to bridge the gap between ambitious learners (**Mentees**) and experienced industry professionals (**Mentors**).
+
+Think of it like "Uber for Mentorship" or "Airbnb for Career Advice":
+*   **Mentees** come to the site to find guidance, book 1-on-1 video sessions, and follow structured learning paths.
+*   **Mentors** come to the site to share their expertise, earn money, and give back to the community.
+*   **Admins** oversee the platform to ensure quality and safety.
+
+### 2. Who is this for?
+The platform serves three distinct types of users:
+1.  **The Mentee (Learner):** Someone looking to switch careers, get a promotion, or learn a new skill. They need guidance, roadmaps, and feedback.
+2.  **The Mentor (Expert):** A senior professional (e.g., Senior Software Engineer, Product Manager) who wants to monetize their free time by teaching others.
+3.  **The Admin (Manager):** The platform owner who approves new mentors and monitors platform activity.
+
+### 3. Key Features
+*   **Authentication:** Secure Login and Signup for all user types.
+*   **Role-Based Dashboards:** A unique home screen for Mentees, Mentors, and Admins.
+*   **Mentor Discovery:** A search engine to find mentors by skill, company, or name.
+*   **Booking System:** Real-time scheduling of video sessions.
+*   **AI Career Roadmap:** An intelligent feature that generates a personalized learning path for mentees.
+*   **Gamification:** Mentors earn "XP" and "Levels" based on their activity.
+
+### 4. Technology Stack (The Tools We Used)
+
+#### Frontend (The "Face" of the website)
+*   **React:** The core library for building the user interface. Instead of writing one giant HTML file, we build small, reusable "components" (like a Lego brick) and assemble them.
+*   **TypeScript:** A "safer" version of JavaScript. It forces us to define what kind of data we are using (e.g., "This variable MUST be a number"). This prevents many common bugs.
+*   **Vite:** The build tool. It runs the local development server and bundles the code for production. It's extremely fast.
+*   **Tailwind CSS:** A utility-first CSS framework. Instead of writing a separate `.css` file with rules like `.my-button { color: red; }`, we write `<button className="text-red-500">`. It makes styling faster and more consistent.
+*   **Framer Motion:** A library for animations. It powers the smooth transitions, fading effects, and cool visual flourishes you see on the site.
+*   **Lucide React:** A library of beautiful, consistent icons (like the User icon, Calendar icon, etc.).
+
+#### Backend (The "Brain" of the website)
+*   **ASP.NET Core Web API (C#):** This is the server-side framework. It receives requests from the Frontend (e.g., "Log me in"), processes them, and sends back a response.
+*   **Entity Framework Core (EF Core):** An "Object-Relational Mapper" (ORM). It allows us to interact with the database using C# code instead of writing raw SQL queries.
+*   **PostgreSQL:** The database system. This is where all the data lives permanently—users, bookings, messages, etc.
+
+#### How they talk to each other
+1.  **The User** interacts with the **Frontend** (React).
+2.  The Frontend sends an **HTTP Request** (API Call) to the **Backend**.
+3.  The Backend processes the logic and asks the **Database** for data.
+4.  The Database returns the data to the Backend.
+5.  The Backend sends an **HTTP Response** (JSON) back to the Frontend.
+6.  The Frontend updates the screen.
+
+---
+
+## B. Folder & File Structure (The Map)
+
+Here is a detailed breakdown of every important folder and file in your project.
+
+### 1. Frontend Structure (`frontend/mentormatch-connect.../src`)
+
+*   **`src/`**: This is where ALL your code lives.
+    *   **`api/`**: Contains specific API client functions (e.g., `aiMentorApi.ts` for AI features).
+    *   **`components/`**: Reusable UI building blocks.
+        *   **`ui/`**: Basic elements like Buttons, Inputs, Cards (mostly from a library called shadcn/ui).
+        *   **`DashboardLayout.tsx`**: The frame that wraps every dashboard page (sidebar + top bar).
+        *   **`ProtectedRoute.tsx`**: A security guard component that prevents unauthorized access.
+        *   **`UserAvatar.tsx`**: Displays a user's profile picture or initials.
+    *   **`contexts/`**: Global state managers.
+        *   **`AuthContext.tsx`**: Keeps track of "Who is logged in?" across the entire app.
+        *   **`NotificationContext.tsx`**: Manages real-time alerts.
+    *   **`hooks/`**: Custom logic helpers.
+        *   **`use-toast.ts`**: Helper to show popup notifications.
+    *   **`lib/`**: Utilities and configuration.
+        *   **`api.ts`**: The central place where we configure how to talk to the backend (Base URL, Headers).
+        *   **`utils.ts`**: Small helper functions (like combining class names).
+    *   **`pages/`**: The actual screens of the application.
+        *   **`mentee/`**: All pages specific to Mentees (Dashboard, Browse, Roadmap).
+        *   **`mentor/`**: All pages specific to Mentors (Dashboard, Availability).
+        *   **`admin/`**: All pages specific to Admins.
+        *   **`Login.tsx`**: The login screen.
+        *   **`Landing.tsx`**: The very first page visitors see.
+    *   **`App.tsx`**: The "Router". It decides which Page to show based on the URL in the browser bar.
+    *   **`main.tsx`**: The entry point. It mounts the React app onto the HTML page.
+
+### 2. Backend Structure (`backend/.../MentorConnect.Api`)
+
+*   **`Controllers/`**: The "Receptionists". They define the API endpoints (URLs) that the frontend can call.
+    *   **`AuthController.cs`**: Handles Login, Register, GetCurrentUser.
+    *   **`MentorController.cs`**: Handles mentor profile updates, slots, dashboard stats.
+    *   **`MenteeController.cs`**: Handles mentee profile updates.
+*   **`Data/`**: Database configuration.
+    *   **`AppDbContext.cs`**: The bridge between C# code and the PostgreSQL database. It defines "DbSets" (Tables).
+*   **`DTOs/`** (Data Transfer Objects): Simple classes used to send data back and forth. They ensure we only send what's necessary (e.g., sending a User without their PasswordHash).
+*   **`Models/`**: The "Blueprints" for your data.
+    *   **`User.cs`**: Defines what a User looks like (Id, Name, Email, Role).
+    *   **`Booking.cs`**: Defines what a Booking looks like (Time, MentorId, MenteeId).
+*   **`Services/`**: The "Workers". They contain complex business logic.
+    *   **`TokenService.cs`**: Generates JWT security tokens.
+    *   **`ImageService.cs`**: Handles saving uploaded profile pictures.
+*   **`Program.cs`**: The "Startup Script". It configures the server, connects to the database, sets up security, and starts the app.
+
+---
+
+## C. Page-by-Page & Component-by-Component Explanations
+
+### 1. The Landing Page (`src/pages/Landing.tsx`)
+
+**What is this?**
+This is the homepage. It's the first thing anyone sees when they visit the root URL (`/`).
+
+**Why do we need it?**
+To sell the platform to new users. It explains what MentorConnect is and provides buttons to Sign Up or Log In.
+
+**Detailed Explanation:**
+*   **Visuals:** It uses `ParallaxLanding.tsx` (or similar components) to create a cool 3D scrolling effect.
+*   **Navigation:** It has a `Navbar` component at the top with links to "Features", "Mentors", and "Login".
+*   **Hero Section:** The big main section with the text "Master Your Craft with Expert Mentors".
+*   **Call to Action (CTA):** The big buttons saying "Get Started" or "Find a Mentor".
+    *   **User Action:** Clicking "Get Started" navigates the user to `/signup/mentee`.
+    *   **User Action:** Clicking "Login" navigates to `/login`.
+
+### 2. The Login Page (`src/pages/Login.tsx`)
+
+**What is this?**
+The secure gateway to the application.
+
+**Where is it used?**
+Route: `/login`
+
+**Detailed Internal Explanation:**
+*   **State Variables (`useState`):**
+    *   `email`: Stores whatever the user types in the email box.
+    *   `password`: Stores the password.
+    *   `loading`: A boolean (true/false). When `true`, the button shows a spinner.
+    *   `showWelcome`: Controls the "Welcome Back" animation after successful login.
+*   **Hooks:**
+    *   `useAuth()`: Gives us access to the `login` function from our global `AuthContext`.
+    *   `useNavigate()`: Allows us to change the URL programmatically (redirect the user).
+
+**User Actions & Logic Flow:**
+1.  **User types email & password:**
+    *   The `onChange` event fires on the `<Input>` fields.
+    *   `setEmail` and `setPassword` update the state variables.
+2.  **User clicks "Initialize Link" (Submit):**
+    *   The `handleSubmit` function is triggered.
+    *   **Validation:** It checks `if (!email || !password)`. If empty, it shows an error toast.
+    *   **API Call:** It calls `login(email, password)`.
+    *   **Loading State:** `setLoading(true)` makes the button spin so the user knows something is happening.
+    *   **Success:** If the backend says "OK", `setShowWelcome(true)` is set.
+    *   **Animation:** The `WelcomeAnimation` component appears.
+    *   **Redirect:** After the animation, `handleAnimationComplete` runs. It checks `user.role` and redirects:
+        *   Admins -> `/admin/dashboard`
+        *   Mentors -> `/mentor/dashboard`
+        *   Mentees -> `/mentee/dashboard`
+
+### 3. The Signup Pages (`src/pages/SignupMentee.tsx` & `SignupMentor.tsx`)
+
+**What are these?**
+Registration forms for new users. We have separate pages because Mentors need to provide more info (like expertise, years of experience) than Mentees.
+
+**Why do we need them?**
+To create new accounts in the database.
+
+**Key Differences:**
+*   **Mentee Signup:** Simple. Name, Email, Password, Current Role, Goals.
+*   **Mentor Signup:** Complex. Name, Email, Password, **Headline**, **Company**, **Expertise**, **Price per Session**.
+    *   *Note:* Mentors are created with `Status: Pending`. They cannot log in immediately; an Admin must approve them first.
+
+**User Actions:**
+*   **Submitting the form:**
+    *   Calls `api.post('/auth/register/mentee', data)` or `api.post('/auth/register/mentor', data)`.
+    *   If successful, it automatically logs them in (for Mentees) or shows a "Waiting for Approval" message (for Mentors).
+
+### 4. Mentee Dashboard (`src/pages/mentee/MenteeDashboard.tsx`)
+
+**What is this?**
+The main control center for a logged-in Mentee. It shows upcoming sessions, recommended mentors, and quick stats.
+
+**Where is it used?**
+Route: `/mentee/dashboard` (Protected Route)
+
+**Detailed Internal Explanation:**
+*   **`useEffect` Data Fetching:**
+    *   When the page loads, it calls multiple APIs in parallel:
+        *   `api.get('/mentees/me/stats')`: Gets total sessions, hours learned, etc.
+        *   `api.get('/mentees/me/bookings/upcoming')`: Gets the next scheduled meeting.
+        *   `api.get('/recommendation/mentors')`: Gets AI-suggested mentors.
+*   **Components Used:**
+    *   `DashboardLayout`: Provides the sidebar navigation.
+    *   `StatCard`: Displays numbers like "Total Sessions: 5".
+    *   `MentorCard`: Displays a summary of a recommended mentor.
+
+**User Actions:**
+*   **Clicking "Join Meeting":** If a session is starting soon, a button appears. Clicking it opens the video call link (Jitsi Meet).
+*   **Clicking a Mentor:** Navigates to `/mentee/mentors/:id` to see their full profile.
+
+### 5. Browse Mentors Page (`src/pages/mentee/BrowseMentors.tsx`)
+
+**What is this?**
+The search engine where mentees find mentors.
+
+**Why is it important?**
+It's the core marketplace feature. Without it, mentees can't find help.
+
+**Detailed Internal Explanation:**
+*   **State Variables:**
+    *   `mentors`: The full list of mentors fetched from the API.
+    *   `filteredMentors`: The list currently shown on screen (after searching).
+    *   `searchTerm`: What the user typed in the search box.
+    *   `activeTab`: Switches between "Mentors" and "Programs".
+*   **Filtering Logic (`useEffect`):**
+    *   Every time `searchTerm` changes, this code runs:
+        ```javascript
+        const filtered = mentors.filter(mentor =>
+          mentor.name.toLowerCase().includes(term) ||
+          mentor.headline.toLowerCase().includes(term) ||
+          mentor.skills.some(skill => skill.includes(term))
+        );
+        ```
+    *   This ensures that if you type "React", it finds mentors who have "React" in their name, headline, OR skills list.
+
+**User Actions:**
+*   **Typing in Search:** Instantly updates the list of mentors (Real-time filtering).
+*   **Switching Tabs:** Toggles between viewing individual Mentors and structured Mentorship Programs.
+*   **Clicking "View Profile":** Takes the user to the Mentor Detail page.
+
+### 6. Career Roadmap (`src/pages/mentee/CareerRoadmap.tsx`)
+
+**What is this?**
+An AI-powered feature that generates a step-by-step career plan.
+
+**How it works (The "Magic"):**
+1.  **Input Step:** The user enters their "Current Role" (e.g., Student) and "Target Role" (e.g., Senior Developer).
+2.  **Generation Step:**
+    *   The frontend calls `aiMentorApi.generateRoadmap(...)`.
+    *   The backend sends this prompt to Google Gemini (AI).
+    *   The AI returns a JSON structure with "Milestones" and "Steps".
+3.  **Display Step:** The frontend renders a beautiful timeline using the `framer-motion` library to animate the steps appearing one by one.
+
+**User Actions:**
+*   **Clicking "Generate":** Triggers the AI call.
+*   **Clicking "Save as PDF":** Uses a library (`html2canvas` + `jspdf`) to take a screenshot of the roadmap and download it.
+
+### 7. Mentor Dashboard (`src/pages/mentor/MentorDashboard.tsx`)
+
+**What is this?**
+The home screen for Mentors. It focuses on Earnings, Upcoming Sessions, and Profile Stats.
+
+**Detailed Internal Explanation:**
+*   **Gamification Stats:**
+    *   The dashboard displays "Level" and "XP".
+    *   These are calculated on the backend (`MentorController.cs`) based on hours mentored and earnings.
+    *   *Why?* To motivate mentors to be more active.
+*   **Earnings Chart:**
+    *   Uses a library called `recharts` to show a graph of money earned over time.
+
+**User Actions:**
+*   **Clicking "Set Availability":** Navigates to the Availability page.
+*   **Clicking "Complete Session":** Marks a session as done (if the time has passed).
+
+### 8. Mentor Availability (`src/pages/mentor/MentorAvailability.tsx`)
+
+**What is this?**
+A calendar interface where mentors define when they are free to take calls.
+
+**Why do we need it?**
+Mentees cannot book sessions unless mentors create "Slots".
+
+**Detailed Internal Explanation:**
+*   **Calendar Component:** We use `react-day-picker` to show a monthly calendar.
+*   **Slot Creation Logic:**
+    *   The mentor picks a date and a time range (e.g., 10:00 AM - 11:00 AM).
+    *   When they click "Add Slot", the frontend sends a POST request to `/api/mentors/me/slots`.
+    *   The backend checks for overlaps (e.g., you can't have two slots at 10:00 AM).
+
+---
+
+## D. Line-by-Line Explanation: Critical Logic
+
+### 1. The Login Logic (`backend/Controllers/AuthController.cs`)
+
+This is the most critical security function. Let's break down the `Login` method.
+
+```csharp
+[HttpPost("login")]
+public async Task<IActionResult> Login([FromBody] LoginRequest request)
+{
+    // 1. Validate Input
+    if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Password))
+    {
+        return BadRequest(new ErrorResponse { Error = "Email and password are required" });
+    }
+
+    // 2. Find User
+    var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == request.Email);
+
+    // 3. Verify Password
+    if (user == null || !_passwordHasher.VerifyPassword(request.Password, user.PasswordHash))
+    {
+        return Unauthorized(new ErrorResponse { Error = "Invalid email or password" });
+    }
+
+    // 4. Generate Token
+    var token = _tokenService.GenerateToken(user);
+
+    // 5. Return Success
+    return Ok(new LoginResponse { Token = token, ... });
+}
+```
+
+*   **Line 1:** `[HttpPost("login")]` tells the server this function handles POST requests to `/api/auth/login`.
+*   **Line 2:** `string.IsNullOrWhiteSpace` checks if the user sent an empty email or password. If so, we reject it immediately.
+*   **Line 3:** `_context.Users.FirstOrDefaultAsync` queries the database. It translates to SQL: `SELECT * FROM Users WHERE Email = '...' LIMIT 1`.
+*   **Line 4:** `_passwordHasher.VerifyPassword`. **Crucial:** We never store plain passwords (like "password123"). We store a "Hash" (like "a9d8f7..."). This function hashes the input password and compares it to the stored hash.
+*   **Line 5:** `_tokenService.GenerateToken`. If the password is correct, we create a **JWT (JSON Web Token)**. This is a digital ID card.
+*   **Line 6:** `return Ok(...)`. We send the token back to the frontend. The frontend will save this token and use it for all future requests.
+
+### 2. Protected Route Logic (`frontend/src/components/ProtectedRoute.tsx`)
+
+This component protects your pages from unauthorized access.
+
+```typescript
+export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return <Spinner />; // 1. Wait for check
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />; // 2. Not logged in? Go to login.
+  }
+
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    return <Navigate to="/" replace />; // 3. Wrong role? Go home.
+  }
+
+  return <>{children}</>; // 4. All good? Show the page.
+}
+```
+
+*   **Step 1:** While we are checking if the user is logged in (`loading` is true), show a spinner. Don't show the page yet.
+*   **Step 2:** If `loading` finishes and `user` is null, it means they are not logged in. Kick them to `/login`.
+*   **Step 3:** If they *are* logged in, but their role is wrong (e.g., a Mentee trying to access `/mentor/dashboard`), kick them to `/`.
+*   **Step 4:** If all checks pass, render the `children` (the actual page content).
+
+---
+
+## E. Concepts & Jargon (The Glossary)
+
+*   **API (Application Programming Interface):** A waiter in a restaurant. You (Frontend) ask the waiter for food (Data), and the waiter goes to the kitchen (Backend) to get it.
+*   **Component:** A reusable building block in React. Like a specific type of Lego brick (e.g., a Blue 2x4 brick) that you can use many times.
+*   **Props (Properties):** Information you pass *into* a component. Like telling a Button component "Be Red" or "Say 'Click Me'".
+*   **State:** Information a component remembers *inside* itself. Like a counter remembering the number "5". When state changes, the component updates (re-renders).
+*   **Hook:** Special functions in React that start with `use` (like `useState`, `useEffect`). They let you "hook into" React features like state or lifecycle events.
+*   **JWT (JSON Web Token):** A digital ID card. When you log in, the server gives you this card. You show it every time you ask for data so the server knows it's you.
+*   **Middleware:** Code that runs in the middle of a request. Like a security guard checking your ID card (JWT) before letting you talk to the Controller.
+*   **ORM (Object-Relational Mapper):** A tool (Entity Framework) that lets us talk to the database using C# objects instead of SQL code.
+
+---
+
+## F. How Everything Works Together (End-to-End Flow)
+
+**Scenario: A Mentee Books a Session**
+
+1.  **Discovery:** The Mentee goes to "Browse Mentors" (`BrowseMentors.tsx`). They type "Python" in the search bar. The list updates instantly.
+2.  **Selection:** They click on "Jane Doe". The app navigates to `/mentee/mentors/123`.
+3.  **Viewing:** `MentorDetail.tsx` fetches Jane's profile and her **Availability Slots**.
+4.  **Booking:** The Mentee clicks on a "10:00 AM" slot.
+5.  **API Call:** The frontend sends a POST request to `/api/bookings`.
+6.  **Backend Logic:**
+    *   The `BookingController` checks if the slot is still free.
+    *   It creates a new `Booking` record in the database.
+    *   It updates the `Slot` status to "Booked".
+    *   It sends a notification to Jane (the Mentor).
+7.  **Confirmation:** The backend returns "Success". The frontend shows a "Booking Confirmed!" confetti animation.
+8.  **Dashboard Update:** The Mentee is redirected to their Dashboard. The new session now appears in the "Upcoming Sessions" list.
+
+---

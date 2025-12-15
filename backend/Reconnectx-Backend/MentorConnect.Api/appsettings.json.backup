@@ -1,0 +1,16 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=mentorconnect.db"
+  },
+  "JwtSettings": {
+    "SecretKey": "YourSuperSecretKeyForMentorConnect2024!@#$",
+    "ExpirationDays": 7
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
