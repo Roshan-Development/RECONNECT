@@ -35,6 +35,7 @@ import TestScreen from "./pages/mentee/TestScreen";
 import TestResults from "./pages/mentee/TestResults";
 import ResumeAnalyzer from "./pages/mentee/ResumeAnalyzer";
 import ResumeBuilder from './pages/mentee/ResumeBuilder';
+import ResumeBuilderNew from './pages/mentee/ResumeBuilderNew';
 
 
 
@@ -206,6 +207,14 @@ const AppRoutes = () => {
           element={
             <ProtectedRoute allowedRoles={['Mentee']}>
               <ResumeBuilder />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/mentee/resume-builder-new"
+          element={
+            <ProtectedRoute allowedRoles={['Mentee']}>
+              <ResumeBuilderNew />
             </ProtectedRoute>
           }
         />

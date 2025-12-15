@@ -61,6 +61,13 @@ builder.Services.AddHttpClient<GeminiAiService>(client =>
 });
 builder.Services.AddScoped<GeminiAiService>();
 
+// Add Resume Builder Service (completely isolated from other AI features)
+builder.Services.AddHttpClient<ResumeBuilderService>(client =>
+{
+    client.Timeout = TimeSpan.FromMinutes(5);
+});
+builder.Services.AddScoped<ResumeBuilderService>();
+
 // Add Controllers
 builder.Services.AddControllers()
     .AddJsonOptions(options =>

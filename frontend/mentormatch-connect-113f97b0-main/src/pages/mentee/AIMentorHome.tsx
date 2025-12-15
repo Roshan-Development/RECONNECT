@@ -157,7 +157,7 @@ export default function AIMentorHome() {
                                 Build a professional, ATS-friendly resume from scratch or existing PDF. Use AI to rewrite content, fix grammar, and tailor it for top tech companies.
                             </p>
                             <Button
-                                onClick={() => navigate('/mentee/ai-mentor/resume-builder')}
+                                onClick={() => navigate('/mentee/resume-builder-new')}
                                 className="mt-6 bg-pink-600 hover:bg-pink-700 text-white border-0"
                             >
                                 Build My Resume

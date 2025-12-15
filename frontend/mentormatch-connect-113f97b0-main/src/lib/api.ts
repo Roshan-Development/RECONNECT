@@ -66,6 +66,20 @@ class ApiClient {
   async getRecommendedMentors(limit: number = 5): Promise<MentorRecommendationDto[]> {
     return this.get<MentorRecommendationDto[]>(`/Recommendation/mentors?limit=${limit}`);
   }
+
+  // Resume Builder
+  async generateResume(resumeData: any): Promise<{ resumeText: string }> {
+    return this.post<{ resumeText: string }>('/ResumeBuilder/generate', { resumeData });
+  }
+
+  async enhanceField(fieldText: string, targetRole: string): Promise<{ enhancedText: string }> {
+    const result = await this.post<{ enhancedText?: string; EnhancedText?: string }>('/ResumeBuilder/enhance-field', { fieldText, targetRole });
+    return { enhancedText: result.enhancedText || result.EnhancedText || fieldText };
+  }
+
+  async getResumeTemplate(): Promise<any> {
+    return this.get<any>('/ResumeBuilder/template');
+  }
 }
 
 export const api = new ApiClient();
