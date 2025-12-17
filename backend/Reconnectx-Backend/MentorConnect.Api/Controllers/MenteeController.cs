@@ -349,6 +349,26 @@ public class MenteeController : ControllerBase
 
             var nextMilestone = $"Reach {(level + 1) * 5} hours to level up!";
 
+            // Calculate Learning Activity (Last 6 months)
+            var learningActivity = new List<ActivityDataPoint>();
+            var today = DateTime.UtcNow;
+            for (int i = 5; i >= 0; i--)
+            {
+                var monthDate = today.AddMonths(-i);
+                var monthStart = new DateTime(monthDate.Year, monthDate.Month, 1);
+                var monthEnd = monthStart.AddMonths(1).AddTicks(-1);
+
+                var hoursInMonth = completedBookings
+                    .Where(b => b.Slot.StartTime >= monthStart && b.Slot.StartTime <= monthEnd)
+                    .Sum(b => (b.Slot.EndTime - b.Slot.StartTime).TotalHours);
+
+                learningActivity.Add(new ActivityDataPoint
+                {
+                    Month = monthDate.ToString("MMM"),
+                    Hours = Math.Round(hoursInMonth, 1)
+                });
+            }
+
             return Ok(new MenteeDashboardStatsDto
             {
                 TotalSessions = totalSessions,
@@ -357,7 +377,8 @@ public class MenteeController : ControllerBase
                 HoursLearned = Math.Round(hoursLearned, 1),
                 Level = level,
                 XP = xp,
-                NextMilestone = nextMilestone
+                NextMilestone = nextMilestone,
+                LearningActivity = learningActivity
             });
         }
         catch (Exception ex)

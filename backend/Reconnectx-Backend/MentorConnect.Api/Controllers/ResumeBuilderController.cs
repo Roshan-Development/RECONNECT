@@ -77,6 +77,44 @@ public class ResumeBuilderController : ControllerBase
     }
 
     /// <summary>
+    /// Fill/expand brief input (2+ words) into a complete, action-driven resume line.
+    /// Generates exactly 9-11 impactful words.
+    /// </summary>
+    [HttpPost("fill-field")]
+    public async Task<IActionResult> FillField([FromBody] EnhanceFieldRequest request)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(request.FieldText))
+            {
+                return BadRequest(new { error = "Field text is required" });
+            }
+
+            // Check minimum word count
+            var wordCount = request.FieldText.Trim().Split(new[] { ' ', '\t', '\n' }, StringSplitOptions.RemoveEmptyEntries).Length;
+            if (wordCount < 2)
+            {
+                return BadRequest(new { error = "Minimum 2 words required for fill" });
+            }
+
+            var filledText = await _resumeBuilderService.FillFieldAsync(
+                request.FieldText,
+                request.TargetRole
+            );
+            
+            return Ok(new EnhanceFieldResponse
+            {
+                EnhancedText = filledText
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error filling field");
+            return StatusCode(500, new { error = "Failed to fill field", details = ex.Message });
+        }
+    }
+
+    /// <summary>
     /// Get empty resume template with structure.
     /// Useful for initializing the editor.
     /// </summary>

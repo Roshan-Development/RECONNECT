@@ -33,4 +33,22 @@ public class UserStatsDto
     public int RejectedMentors { get; set; }
     public int TotalBookings { get; set; }
     public int CompletedBookings { get; set; }
+
+    // New Analytics Data
+    public List<UserGrowthDataPoint> UserGrowth { get; set; } = new();
+    public List<BookingTrendDataPoint> BookingTrends { get; set; } = new();
+}
+
+public class UserGrowthDataPoint
+{
+    public string Month { get; set; } = string.Empty;
+    public int Mentees { get; set; }
+    public int Mentors { get; set; }
+}
+
+public class BookingTrendDataPoint
+{
+    public string Month { get; set; } = string.Empty;
+    public int Completed { get; set; }
+    public int Cancelled { get; set; }
 }

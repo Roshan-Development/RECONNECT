@@ -71,6 +71,17 @@ export default function ResumeBuilderNew() {
     }
   };
 
+  const handleFillField = async (fieldText: string): Promise<string> => {
+    try {
+      const response = await api.fillField(fieldText, targetRole);
+      return response.enhancedText;
+    } catch (error) {
+      toast.error('Failed to fill field');
+      console.error(error);
+      return fieldText;
+    }
+  };
+
   // Clear AI-generated text when user edits (to show live preview instead)
   const handleResumeDataChange = (newData: ResumeData) => {
     setResumeData(newData);
@@ -447,6 +458,7 @@ export default function ResumeBuilderNew() {
               resumeData={resumeData}
               setResumeData={handleResumeDataChange}
               onEnhanceField={handleEnhanceField}
+              onFillField={handleFillField}
               targetRole={targetRole}
               setTargetRole={setTargetRole}
               enhancedFieldId={enhancedFieldId}

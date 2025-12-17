@@ -473,7 +473,13 @@ function AnimatedNumber({ value, suffix = '', isVisible }: { value: number; suff
       const elapsed = timestamp - startTime.current;
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 4);
-      setDisplay(Math.round(value * eased));
+
+      // Check if value is a float
+      if (value % 1 !== 0) {
+        setDisplay(Number((value * eased).toFixed(1)));
+      } else {
+        setDisplay(Math.round(value * eased));
+      }
 
       if (progress < 1) {
         animationRef.current = requestAnimationFrame(animate);
@@ -672,11 +678,39 @@ function StatsSection({ scrollX, sectionStart, isActive, theme }: SectionProps) 
   const mouse = useMousePosition(0.05);
   const offset = scrollX - sectionStart;
 
-  const stats = [
-    { value: 5000, suffix: '+', label: 'Expert Mentors', icon: Users },
-    { value: 98, suffix: '%', label: 'Success Rate', icon: TrendingUp },
-    { value: 50000, suffix: '+', label: 'Sessions', icon: Calendar },
-  ];
+  const [stats, setStats] = useState([
+    { value: 5, suffix: '+', label: 'Expert Mentors', icon: Users },
+    { value: 4.3, suffix: '+', label: 'Average Rating', icon: Star },
+    { value: 5, suffix: '+', label: 'Sessions', icon: Calendar },
+  ]);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        // In a real app, you might want to use a proper API client or React Query
+        // For now, simple fetch is fine for this landing page
+        const response = await fetch('http://localhost:5088/api/public/stats');
+        if (response.ok) {
+          const data = await response.json();
+          setStats([
+            { value: Math.max(data.activeMentors || 0, 5), suffix: '+', label: 'Expert Mentors', icon: Users },
+            { value: 4.3, suffix: '+', label: 'Average Rating', icon: Star }, // Hardcoded to 4.3+ as per request
+            { value: Math.max(data.totalSessions || 0, 5), suffix: '+', label: 'Sessions', icon: Calendar },
+          ]);
+        }
+      } catch (error) {
+        console.error('Failed to fetch stats:', error);
+        // Fallback to some defaults if fetch fails, or keep initial 0s
+        setStats([
+          { value: 5, suffix: '+', label: 'Expert Mentors', icon: Users },
+          { value: 4.3, suffix: '+', label: 'Average Rating', icon: Star },
+          { value: 5, suffix: '+', label: 'Sessions', icon: Calendar },
+        ]);
+      }
+    };
+
+    fetchStats();
+  }, []);
 
   return (
     <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-8 md:px-16 lg:px-24">

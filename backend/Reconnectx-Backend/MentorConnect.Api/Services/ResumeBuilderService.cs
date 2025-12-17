@@ -76,6 +76,38 @@ public class ResumeBuilderService
         }
     }
 
+    /// <summary>
+    /// Fill/expand a brief input (2+ words) into a complete, action-driven resume line.
+    /// Generates exactly 9-11 impactful words.
+    /// </summary>
+    public async Task<string> FillFieldAsync(string briefInput, string targetRole)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(briefInput))
+            {
+                return briefInput;
+            }
+
+            // Count words - require minimum 2 words
+            var wordCount = briefInput.Trim().Split(new[] { ' ', '\t', '\n' }, StringSplitOptions.RemoveEmptyEntries).Length;
+            if (wordCount < 2)
+            {
+                return briefInput;
+            }
+
+            var prompt = BuildFieldFillPrompt(briefInput, targetRole);
+            var response = await CallGeminiApi(prompt);
+            return CleanEnhancedField(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error filling field");
+            // Return original text on error to prevent data loss
+            return briefInput;
+        }
+    }
+
     #region Data Enrichment
 
     private void EnrichResumeData(ResumeData data)
@@ -210,6 +242,40 @@ public class ResumeBuilderService
         sb.AppendLine("9. Return ONLY the enhanced text");
         sb.AppendLine();
         sb.AppendLine("Return the enhanced version now:");
+
+        return sb.ToString();
+    }
+
+    private string BuildFieldFillPrompt(string briefInput, string targetRole)
+    {
+        var sb = new StringBuilder();
+
+        sb.AppendLine("You are a professional resume content generator.");
+        sb.AppendLine($"Target Role: {targetRole}");
+        sb.AppendLine();
+        sb.AppendLine("USER'S BRIEF INPUT:");
+        sb.AppendLine(briefInput);
+        sb.AppendLine();
+        sb.AppendLine("TASK: MODE 3 — FILL/EXPAND INPUT");
+        sb.AppendLine();
+        sb.AppendLine("Your job is to expand this brief input into a complete, impactful resume bullet point.");
+        sb.AppendLine();
+        sb.AppendLine("STRICT RULES:");
+        sb.AppendLine("1. Output EXACTLY 9-11 words (count carefully!)");
+        sb.AppendLine("2. Start with a strong ACTION VERB (Designed, Built, Developed, Implemented, Optimized, Led, Created, Automated, Deployed, Refactored)");
+        sb.AppendLine("3. Include WHAT was done + HOW/WITH WHAT + IMPACT if possible");
+        sb.AppendLine("4. Make it achievement-focused and quantifiable if context allows");
+        sb.AppendLine("5. Maintain the core meaning of the user's input");
+        sb.AppendLine("6. Use professional, concise language");
+        sb.AppendLine("7. NO markdown, NO quotes, NO explanations");
+        sb.AppendLine("8. Return ONLY the expanded bullet point");
+        sb.AppendLine();
+        sb.AppendLine("Example transformations:");
+        sb.AppendLine("'login feature' → 'Developed secure user authentication feature using JWT and OAuth2 protocols'");
+        sb.AppendLine("'database optimization' → 'Optimized database queries reducing API response time by 40% across endpoints'");
+        sb.AppendLine("'team lead' → 'Led cross-functional team of 5 developers delivering features ahead of schedule'");
+        sb.AppendLine();
+        sb.AppendLine("Now generate the expanded bullet point:");
 
         return sb.ToString();
     }

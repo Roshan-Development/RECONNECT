@@ -456,6 +456,58 @@ public class MentorController : ControllerBase
 
             var nextMilestone = $"Reach {(level + 1) * 10} hours to level up!";
 
+            // Calculate Earnings History (Last 6 months)
+            var earningsHistory = new List<EarningsDataPoint>();
+            var today = DateTime.UtcNow;
+            for (int i = 5; i >= 0; i--)
+            {
+                var monthDate = today.AddMonths(-i);
+                var monthStart = new DateTime(monthDate.Year, monthDate.Month, 1);
+                var monthEnd = monthStart.AddMonths(1).AddTicks(-1);
+
+                var earningsInMonth = completedBookings
+                    .Where(b => b.Slot.StartTime >= monthStart && b.Slot.StartTime <= monthEnd)
+                    .Count() * profile.PricePerSession;
+
+                earningsHistory.Add(new EarningsDataPoint
+                {
+                    Month = monthDate.ToString("MMM"),
+                    Amount = earningsInMonth
+                });
+            }
+
+            // Calculate Satisfaction Distribution
+            var feedbacks = await _context.Feedbacks
+                .Where(f => f.ToUserId == userId && f.RoleOfAuthor == FeedbackAuthorRole.Mentee && f.Rating.HasValue)
+                .ToListAsync();
+
+            var satisfactionDistribution = new List<SatisfactionDataPoint>();
+            var ratings = feedbacks.GroupBy(f => f.Rating!.Value).ToDictionary(g => g.Key, g => g.Count());
+            
+            // Helper to get color
+            string GetRatingColor(int rating) => rating switch
+            {
+                5 => "#10b981", // Emerald
+                4 => "#3b82f6", // Blue
+                3 => "#f59e0b", // Amber
+                2 => "#f97316", // Orange
+                1 => "#ef4444", // Red
+                _ => "#94a3b8"  // Slate
+            };
+
+            for (int i = 5; i >= 1; i--)
+            {
+                if (ratings.ContainsKey(i))
+                {
+                    satisfactionDistribution.Add(new SatisfactionDataPoint
+                    {
+                        Rating = $"{i} Stars",
+                        Count = ratings[i],
+                        Fill = GetRatingColor(i)
+                    });
+                }
+            }
+
             return Ok(new MentorDashboardStatsDto
             {
                 TotalEarnings = totalEarnings,
@@ -464,7 +516,9 @@ public class MentorController : ControllerBase
                 HoursMentored = Math.Round(hoursMentored, 1),
                 Level = level,
                 XP = xp,
-                NextMilestone = nextMilestone
+                NextMilestone = nextMilestone,
+                EarningsHistory = earningsHistory,
+                SatisfactionDistribution = satisfactionDistribution
             });
         }
         catch (Exception ex)

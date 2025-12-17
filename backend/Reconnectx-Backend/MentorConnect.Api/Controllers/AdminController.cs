@@ -225,6 +225,46 @@ public class AdminController : ControllerBase
         var totalBookings = await _context.Bookings.CountAsync();
         var completedBookings = await _context.Bookings.CountAsync(b => b.Status == BookingStatus.Completed);
 
+        // Calculate User Growth (Last 6 months)
+        var userGrowth = new List<UserGrowthDataPoint>();
+        var bookingTrends = new List<BookingTrendDataPoint>();
+        var today = DateTime.UtcNow;
+
+        for (int i = 5; i >= 0; i--)
+        {
+            var monthDate = today.AddMonths(-i);
+            var monthStart = new DateTime(monthDate.Year, monthDate.Month, 1);
+            var monthEnd = monthStart.AddMonths(1).AddTicks(-1);
+
+            // User Growth
+            var newMentees = await _context.Users
+                .CountAsync(u => u.Role == UserRole.Mentee && u.CreatedAt >= monthStart && u.CreatedAt <= monthEnd);
+            
+            var newMentors = await _context.Users
+                .CountAsync(u => u.Role == UserRole.Mentor && u.CreatedAt >= monthStart && u.CreatedAt <= monthEnd);
+
+            userGrowth.Add(new UserGrowthDataPoint
+            {
+                Month = monthDate.ToString("MMM"),
+                Mentees = newMentees,
+                Mentors = newMentors
+            });
+
+            // Booking Trends
+            var completed = await _context.Bookings
+                .CountAsync(b => b.Status == BookingStatus.Completed && b.Slot.StartTime >= monthStart && b.Slot.StartTime <= monthEnd);
+            
+            var cancelled = await _context.Bookings
+                .CountAsync(b => b.Status == BookingStatus.Cancelled && b.Slot.StartTime >= monthStart && b.Slot.StartTime <= monthEnd);
+
+            bookingTrends.Add(new BookingTrendDataPoint
+            {
+                Month = monthDate.ToString("MMM"),
+                Completed = completed,
+                Cancelled = cancelled
+            });
+        }
+
         var stats = new UserStatsDto
         {
             TotalMentees = totalMentees,
@@ -233,7 +273,9 @@ public class AdminController : ControllerBase
             PendingMentors = pendingMentors,
             RejectedMentors = rejectedMentors,
             TotalBookings = totalBookings,
-            CompletedBookings = completedBookings
+            CompletedBookings = completedBookings,
+            UserGrowth = userGrowth,
+            BookingTrends = bookingTrends
         };
 
         return Ok(stats);

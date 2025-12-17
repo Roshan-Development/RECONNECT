@@ -16,6 +16,22 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\0a095aea-1b4f-4fb5-85c9-ced7b10b0ae5_e54b92b9-eca3-4c76-bf2b-9178d3f13ca4.jpg))</OriginalItemSpec>
     </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\14912687-db54-4b67-9b66-7226b31731b5_861396ea-df28-4daf-be61-fb34731b5b9e.jpg))">
+      <SourceType>Package</SourceType>
+      <SourceId>MentorConnect.Api</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/MentorConnect.Api</BasePath>
+      <RelativePath>uploads/profiles/14912687-db54-4b67-9b66-7226b31731b5_861396ea-df28-4daf-be61-fb34731b5b9e.jpg</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\14912687-db54-4b67-9b66-7226b31731b5_861396ea-df28-4daf-be61-fb34731b5b9e.jpg))</OriginalItemSpec>
+    </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\14a25f40-814b-4407-b1e9-77fe5eb81154_798b95ac-03e0-4fc9-b976-ce0b18695700.jpg))">
       <SourceType>Package</SourceType>
       <SourceId>MentorConnect.Api</SourceId>
@@ -416,6 +432,22 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\c455d2c1-b452-45ca-999e-2bd2cbb432ea_0803ab0d-be54-4407-9c6a-2a20226820e2.jpg))</OriginalItemSpec>
     </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\c5337132-141c-4dff-a6ff-a4ed62536b62_25723fbf-07e8-4e7d-9ed9-b856937b6a9e.jpg))">
+      <SourceType>Package</SourceType>
+      <SourceId>MentorConnect.Api</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/MentorConnect.Api</BasePath>
+      <RelativePath>uploads/profiles/c5337132-141c-4dff-a6ff-a4ed62536b62_25723fbf-07e8-4e7d-9ed9-b856937b6a9e.jpg</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\c5337132-141c-4dff-a6ff-a4ed62536b62_25723fbf-07e8-4e7d-9ed9-b856937b6a9e.jpg))</OriginalItemSpec>
+    </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\c59f70fc-eb43-4850-a047-95fc640575f2_99eb4005-b8c5-4470-85cb-2e43a8834930.jpg))">
       <SourceType>Package</SourceType>
       <SourceId>MentorConnect.Api</SourceId>
@@ -543,6 +575,22 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\ecd1643f-66c4-45cb-be3a-bb6fb8ff27cb_ee4d0988-e875-49db-bce1-3b815c360569.jpg))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\f3f274b4-6b90-459f-92f4-0ace46091f33_630f9d20-9f41-4395-8c23-0cfbac0f6d19.jpg))">
+      <SourceType>Package</SourceType>
+      <SourceId>MentorConnect.Api</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/MentorConnect.Api</BasePath>
+      <RelativePath>uploads/profiles/f3f274b4-6b90-459f-92f4-0ace46091f33_630f9d20-9f41-4395-8c23-0cfbac0f6d19.jpg</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\f3f274b4-6b90-459f-92f4-0ace46091f33_630f9d20-9f41-4395-8c23-0cfbac0f6d19.jpg))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\uploads\profiles\f5717d13-d393-4906-a947-98e34a9a2ae9_9fc49dab-9402-465c-aee3-92f8e1c05583.jpg))">
       <SourceType>Package</SourceType>

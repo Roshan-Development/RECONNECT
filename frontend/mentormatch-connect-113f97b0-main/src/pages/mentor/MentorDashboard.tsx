@@ -1,7 +1,7 @@
 import { useAuth } from '@/contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calendar, Clock, Users, DollarSign, ArrowRight, Trophy, Star, TrendingUp, Target, BarChart3, Video } from 'lucide-react';
+import { Calendar, Clock, Users, DollarSign, ArrowRight, Trophy, Star, TrendingUp, Target, BarChart3, Video, Briefcase, Award, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FadeIn, StaggerChildren, StaggerItem } from '@/components/ui/motion';
 import { useQuery } from '@tanstack/react-query';
@@ -11,6 +11,7 @@ import { Progress } from '@/components/ui/progress';
 import { UserAvatar } from '@/components/UserAvatar';
 import { motion } from 'framer-motion';
 import DashboardLayout from '@/components/DashboardLayout';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadialBarChart, RadialBar, Legend } from 'recharts';
 
 interface DashboardStats {
   totalEarnings: number;
@@ -20,6 +21,8 @@ interface DashboardStats {
   level: number;
   xp: number;
   nextMilestone: string;
+  earningsHistory: { month: string; amount: number }[];
+  satisfactionDistribution: { rating: string; count: number; fill: string }[];
 }
 
 interface Booking {
@@ -55,14 +58,15 @@ export default function MentorDashboard() {
   if (statsLoading || bookingsLoading) {
     return (
       <DashboardLayout>
-        <div className="min-h-screen bg-background">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-            <div className="flex items-center justify-center min-h-[60vh]">
-              <div className="text-center space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-muted animate-pulse mx-auto" />
-                <p className="text-sm text-muted-foreground">Loading your dashboard...</p>
+        <div className="min-h-screen bg-background flex items-center justify-center">
+          <div className="flex flex-col items-center gap-4">
+            <div className="relative">
+              <div className="h-16 w-16 rounded-full border-4 border-primary/20 border-t-primary animate-spin" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Briefcase className="h-6 w-6 text-primary animate-pulse" />
               </div>
             </div>
+            <p className="text-muted-foreground font-medium animate-pulse">Loading mentor dashboard...</p>
           </div>
         </div>
       </DashboardLayout>
@@ -75,28 +79,36 @@ export default function MentorDashboard() {
       value: `₹${stats?.totalEarnings?.toLocaleString() || 0}`,
       icon: DollarSign,
       color: 'text-emerald-500',
-      bgColor: 'bg-emerald-500/8',
+      bgColor: 'bg-emerald-500/10',
+      borderColor: 'border-emerald-500/20',
+      trend: '+15% vs last month'
     },
     {
       title: 'Active Mentees',
       value: stats?.activeMentees || 0,
       icon: Users,
       color: 'text-blue-500',
-      bgColor: 'bg-blue-500/8',
+      bgColor: 'bg-blue-500/10',
+      borderColor: 'border-blue-500/20',
+      trend: '3 pending requests'
     },
     {
       title: 'Upcoming Sessions',
       value: stats?.upcomingSessionsCount || 0,
       icon: Calendar,
       color: 'text-purple-500',
-      bgColor: 'bg-purple-500/8',
+      bgColor: 'bg-purple-500/10',
+      borderColor: 'border-purple-500/20',
+      trend: 'Next: Today, 2PM'
     },
     {
       title: 'Hours Mentored',
       value: stats?.hoursMentored || 0,
       icon: Clock,
       color: 'text-orange-500',
-      bgColor: 'bg-orange-500/8',
+      bgColor: 'bg-orange-500/10',
+      borderColor: 'border-orange-500/20',
+      trend: 'Top 5% on platform'
     },
   ];
 
@@ -105,60 +117,75 @@ export default function MentorDashboard() {
   const quickActions = [
     {
       title: 'Update Availability',
-      description: 'Open new slots',
+      description: 'Manage your calendar slots',
       icon: Calendar,
       href: '/mentor/availability',
       color: 'text-emerald-500',
-      bgColor: 'bg-emerald-500/8',
+      bgColor: 'bg-emerald-500/10',
     },
     {
       title: 'Edit Profile',
-      description: 'Update expertise',
+      description: 'Update skills & bio',
       icon: Target,
       href: '/mentor/profile',
       color: 'text-blue-500',
-      bgColor: 'bg-blue-500/8',
+      bgColor: 'bg-blue-500/10',
     },
     {
       title: 'View Analytics',
-      description: 'Track impact',
+      description: 'Detailed performance insights',
       icon: BarChart3,
       href: '/mentor/analytics',
       color: 'text-purple-500',
-      bgColor: 'bg-purple-500/8',
+      bgColor: 'bg-purple-500/10',
     },
     {
       title: 'Earnings',
-      description: 'Payment details',
+      description: 'Payout history & settings',
       icon: DollarSign,
       href: '/mentor/earnings',
       color: 'text-amber-500',
-      bgColor: 'bg-amber-500/8',
+      bgColor: 'bg-amber-500/10',
     },
   ];
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-8 lg:py-12">
-          <FadeIn className="space-y-8 lg:space-y-10">
+      <div className="min-h-screen bg-background/50">
+        {/* Decorative Background */}
+        <div className="fixed inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
+        </div>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-8 lg:py-10 relative">
+          <FadeIn className="space-y-8">
 
             {/* Header Section */}
-            <header className="space-y-6">
+            <header className="relative z-10">
               <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-                <div className="space-y-1">
-                  <p className="text-muted-foreground text-sm font-medium tracking-wide">
+                <div className="space-y-2">
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="flex items-center gap-2 text-muted-foreground font-medium"
+                  >
+                    <span className="h-px w-8 bg-primary/50" />
                     {greeting}
-                  </p>
-                  <h1 className="text-3xl lg:text-4xl font-semibold tracking-tight text-foreground">
+                  </motion.div>
+                  <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
                     {user?.fullName?.split(' ')[0]}
                   </h1>
+                  <p className="text-muted-foreground max-w-md">
+                    You're making a difference! You have <span className="text-foreground font-semibold">{stats?.activeMentees || 0} active mentees</span> looking up to you.
+                  </p>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <Button
                     asChild
-                    className="bg-purple-600 hover:bg-purple-700 shadow-sm"
+                    size="lg"
+                    className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 shadow-lg shadow-purple-500/20 transition-all duration-300 hover:scale-105"
                   >
                     <Link to="/mentor/availability">
                       <Calendar className="mr-2 h-4 w-4" />
@@ -168,7 +195,8 @@ export default function MentorDashboard() {
                   <Button
                     asChild
                     variant="outline"
-                    className="border-border/50"
+                    size="lg"
+                    className="border-border/50 bg-background/50 backdrop-blur-sm hover:bg-background/80 transition-all duration-300"
                   >
                     <Link to="/mentor/sessions">
                       <Clock className="mr-2 h-4 w-4" />
@@ -179,63 +207,82 @@ export default function MentorDashboard() {
               </div>
             </header>
 
-            {/* Mentor Status Card */}
+            {/* Mentor Status Card - "Membership Card" Style */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <Card className="border-border/40 bg-card/50 backdrop-blur-sm overflow-hidden">
-                <CardContent className="p-6 lg:p-8">
-                  <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10">
-                    {/* Rank Badge */}
-                    <div className="flex items-center gap-4">
+              <Card className="border-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden relative shadow-2xl shadow-slate-900/20">
+                {/* Metallic Shine Effect */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-white/5 via-transparent to-transparent opacity-50 pointer-events-none" />
+                <div className="absolute -right-20 -top-20 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
+
+                <CardContent className="p-6 lg:p-8 relative z-10">
+                  <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
+
+                    {/* Rank & Badge */}
+                    <div className="flex items-center gap-5">
                       <div className="relative shrink-0">
-                        <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-amber-500/10 to-orange-500/10 flex items-center justify-center border border-border/30">
-                          <Trophy className="h-7 w-7 text-amber-500" />
+                        <div className="h-20 w-20 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 border border-white/10">
+                          <Trophy className="h-10 w-10 text-white drop-shadow-md" />
                         </div>
-                        <span className="absolute -top-1.5 -right-1.5 h-6 w-6 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 flex items-center justify-center text-[10px] font-bold text-white shadow-sm">
-                          {stats?.level || 1}
-                        </span>
+                        <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-slate-900 border border-slate-700 px-2 py-0.5 rounded-full text-[10px] font-bold text-amber-400 uppercase tracking-wider shadow-sm whitespace-nowrap">
+                          Level {stats?.level || 1}
+                        </div>
                       </div>
                       <div>
-                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Rank</p>
-                        <h3 className="text-lg font-semibold text-foreground mt-0.5">Expert Mentor</h3>
-                        <div className="flex items-center gap-1.5 mt-1">
-                          <div className="flex">
+                        <p className="text-xs font-medium text-slate-400 uppercase tracking-widest mb-1">Current Rank</p>
+                        <h3 className="text-2xl font-bold text-white tracking-tight">Expert Mentor</h3>
+                        <div className="flex items-center gap-2 mt-2">
+                          <div className="flex bg-slate-800/50 rounded-lg p-1">
                             {[...Array(5)].map((_, i) => (
                               <Star
                                 key={i}
-                                className={`h-3 w-3 ${i < 4 ? 'text-amber-500 fill-amber-500' : 'text-muted-foreground/30'}`}
+                                className={`h-3.5 w-3.5 ${i < 4 ? 'text-amber-400 fill-amber-400' : 'text-slate-600'}`}
                               />
                             ))}
                           </div>
-                          <span className="text-xs text-muted-foreground">4.9</span>
+                          <span className="text-sm font-medium text-amber-400">4.9 Rating</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Divider */}
-                    <div className="hidden lg:block w-px h-12 bg-border/50" />
+                    <div className="hidden lg:block w-px h-20 bg-gradient-to-b from-transparent via-slate-600 to-transparent" />
 
-                    {/* Progress Bar */}
-                    <div className="flex-1 space-y-3">
-                      <div className="flex items-center justify-between text-sm">
-                        <span className="text-muted-foreground">Progress to Master</span>
-                        <span className="font-medium text-foreground">{stats?.xp || 0} / 1,000 XP</span>
+                    {/* Progress Stats */}
+                    <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-slate-300 font-medium">Progress to Master</span>
+                          <span className="font-bold text-white">{stats?.xp || 0} <span className="text-slate-500 font-normal">/ 1,000 XP</span></span>
+                        </div>
+                        <div className="h-2.5 bg-slate-700/50 rounded-full overflow-hidden">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            animate={{ width: `${xpProgress}%` }}
+                            transition={{ duration: 1, ease: "easeOut" }}
+                            className="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full shadow-[0_0_10px_rgba(245,158,11,0.5)]"
+                          />
+                        </div>
+                        <p className="text-xs text-slate-400">
+                          Next milestone: <span className="text-white font-medium">{stats?.nextMilestone || 'Master Mentor'}</span>
+                        </p>
                       </div>
-                      <Progress value={xpProgress} className="h-2 bg-muted/50" />
-                      <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1.5">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                          Active this month
-                        </span>
-                        <span className="flex items-center gap-1.5">
-                          <TrendingUp className="h-3 w-3 text-emerald-500" />
-                          Top 10% mentor
-                        </span>
+
+                      <div className="flex items-center justify-between md:justify-end gap-8">
+                        <div className="text-center">
+                          <p className="text-2xl font-bold text-white">{stats?.hoursMentored || 0}h</p>
+                          <p className="text-xs text-slate-400 mt-1">Total Hours</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-2xl font-bold text-emerald-400">Top 10%</p>
+                          <p className="text-xs text-slate-400 mt-1">Performance</p>
+                        </div>
                       </div>
                     </div>
+
                   </div>
                 </CardContent>
               </Card>
@@ -243,183 +290,278 @@ export default function MentorDashboard() {
 
             {/* Stats Grid */}
             <StaggerChildren
-              className="grid grid-cols-2 lg:grid-cols-4 gap-4"
-              staggerDelay={0.05}
-              viewport={{ once: true }}
-              whileInView="visible"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+              staggerDelay={0.1}
             >
               {statsData.map((stat, index) => (
                 <StaggerItem key={index}>
-                  <Card className="border-border/40 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-colors">
-                    <CardContent className="p-5">
-                      <div className={`inline-flex p-2.5 rounded-xl ${stat.bgColor} mb-3`}>
-                        <stat.icon className={`h-5 w-5 ${stat.color}`} />
-                      </div>
-                      <p className="text-2xl font-semibold text-foreground">{stat.value}</p>
-                      <p className="text-sm text-muted-foreground mt-0.5">{stat.title}</p>
-                    </CardContent>
-                  </Card>
+                  <motion.div
+                    whileHover={{ y: -5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <Card className={`border-border/50 bg-card/40 backdrop-blur-md hover:bg-card/60 transition-colors overflow-hidden relative group`}>
+                      <div className={`absolute inset-0 bg-gradient-to-br ${stat.bgColor} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+                      <CardContent className="p-6 relative">
+                        <div className="flex justify-between items-start mb-4">
+                          <div className={`p-3 rounded-2xl ${stat.bgColor} ${stat.color} ring-1 ring-inset ${stat.borderColor}`}>
+                            <stat.icon className="h-6 w-6" />
+                          </div>
+                          {index === 0 && (
+                            <div className="flex items-center text-xs font-medium text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded-full">
+                              <TrendingUp className="h-3 w-3 mr-1" />
+                              +15%
+                            </div>
+                          )}
+                        </div>
+                        <div>
+                          <p className="text-3xl font-bold text-foreground tracking-tight">{stat.value}</p>
+                          <p className="text-sm text-muted-foreground font-medium mt-1">{stat.title}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
                 </StaggerItem>
               ))}
             </StaggerChildren>
 
             {/* Main Content Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-              {/* Upcoming Sessions */}
-              <Card className="lg:col-span-3 border-border/40 bg-card/50 backdrop-blur-sm">
-                <CardHeader className="pb-4">
+              {/* Left Column (8 cols) */}
+              <div className="lg:col-span-8 space-y-8">
+
+                {/* Earnings Chart */}
+                <Card className="border-border/50 bg-card/40 backdrop-blur-md overflow-hidden">
+                  <CardHeader className="flex flex-row items-center justify-between pb-2">
+                    <div>
+                      <CardTitle className="text-lg font-semibold">Earnings Overview</CardTitle>
+                      <p className="text-sm text-muted-foreground">Monthly revenue for the last 6 months</p>
+                    </div>
+                    <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
+                      <DollarSign className="h-5 w-5" />
+                    </Button>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="h-[300px] w-full mt-4">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={stats?.earningsHistory || []}>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.1)" />
+                          <XAxis
+                            dataKey="month"
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{ fill: '#9ca3af', fontSize: 12 }}
+                            dy={10}
+                          />
+                          <YAxis
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{ fill: '#9ca3af', fontSize: 12 }}
+                            tickFormatter={(value) => `₹${value / 1000}k`}
+                          />
+                          <Tooltip
+                            contentStyle={{ backgroundColor: '#1f2937', borderColor: '#374151', borderRadius: '8px', color: '#fff' }}
+                            itemStyle={{ color: '#fff' }}
+                            cursor={{ stroke: '#10b981', strokeWidth: 1 }}
+                            formatter={(value: number) => [`₹${value.toLocaleString()}`, 'Earnings']}
+                          />
+                          <Line
+                            type="monotone"
+                            dataKey="amount"
+                            stroke="#10b981"
+                            strokeWidth={3}
+                            dot={{ fill: '#10b981', strokeWidth: 2, r: 4, stroke: '#fff' }}
+                            activeDot={{ r: 6, strokeWidth: 0 }}
+                          />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Upcoming Sessions */}
+                <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg font-semibold">Upcoming Sessions</CardTitle>
-                    <Button variant="ghost" size="sm" asChild className="text-muted-foreground hover:text-foreground -mr-2">
-                      <Link to="/mentor/sessions">
-                        View all
-                        <ArrowRight className="ml-1 h-4 w-4" />
+                    <h2 className="text-xl font-semibold tracking-tight">Upcoming Sessions</h2>
+                    <Button variant="link" asChild className="text-primary hover:text-primary/80 p-0 h-auto font-medium">
+                      <Link to="/mentor/sessions" className="flex items-center">
+                        View all <ArrowRight className="ml-1 h-4 w-4" />
                       </Link>
                     </Button>
                   </div>
-                </CardHeader>
-                <CardContent className="pt-0">
+
                   {upcomingBookings && upcomingBookings.length > 0 ? (
-                    <div className="space-y-3">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {upcomingBookings.map((booking, index) => (
                         <motion.div
                           key={booking.id}
-                          initial={{ opacity: 0, y: 10 }}
+                          initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: index * 0.05 }}
-                          className="group flex items-center gap-4 p-4 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors"
+                          transition={{ delay: index * 0.1 }}
                         >
-                          <div className="relative shrink-0">
-                            <UserAvatar
-                              src={booking.menteeProfileImage}
-                              alt={booking.menteeName}
-                              size="lg"
-                            />
-                            <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-emerald-500 border-2 border-background" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h4 className="font-medium text-foreground truncate">
-                              {booking.menteeName}
-                            </h4>
-                            <div className="flex items-center gap-3 mt-1 text-sm text-muted-foreground">
-                              <span className="flex items-center gap-1">
-                                <Calendar className="h-3.5 w-3.5" />
-                                {format(new Date(booking.startTime), 'MMM d')}
-                              </span>
-                              <span className="flex items-center gap-1">
-                                <Clock className="h-3.5 w-3.5" />
-                                {format(new Date(booking.startTime), 'h:mm a')}
-                              </span>
-                            </div>
-                          </div>
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                            asChild
-                          >
-                            <Link to="/mentor/sessions">
-                              <Video className="h-4 w-4 mr-1.5" />
-                              Start
-                            </Link>
-                          </Button>
+                          <Card className="border-border/50 bg-card/40 backdrop-blur-sm hover:bg-card/60 transition-all duration-300 group cursor-pointer hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1">
+                            <CardContent className="p-5">
+                              <div className="flex items-start justify-between mb-4">
+                                <div className="flex items-center gap-3">
+                                  <div className="relative">
+                                    <UserAvatar
+                                      src={booking.menteeProfileImage}
+                                      alt={booking.menteeName}
+                                      size="md"
+                                      className="ring-2 ring-background"
+                                    />
+                                    <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-background animate-pulse" />
+                                  </div>
+                                  <div>
+                                    <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors">
+                                      {booking.menteeName}
+                                    </h4>
+                                    <p className="text-xs text-muted-foreground">Mentorship Session</p>
+                                  </div>
+                                </div>
+                                <div className="bg-primary/10 text-primary text-xs font-medium px-2.5 py-1 rounded-full">
+                                  Confirmed
+                                </div>
+                              </div>
+
+                              <div className="space-y-2 mb-4">
+                                <div className="flex items-center text-sm text-muted-foreground bg-muted/30 p-2 rounded-lg">
+                                  <Calendar className="h-4 w-4 mr-2 text-primary/70" />
+                                  {format(new Date(booking.startTime), 'EEEE, MMMM d')}
+                                </div>
+                                <div className="flex items-center text-sm text-muted-foreground bg-muted/30 p-2 rounded-lg">
+                                  <Clock className="h-4 w-4 mr-2 text-primary/70" />
+                                  {format(new Date(booking.startTime), 'h:mm a')} - {format(new Date(booking.endTime), 'h:mm a')}
+                                </div>
+                              </div>
+
+                              <Button className="w-full bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground transition-colors group-hover:shadow-md" asChild>
+                                <Link to="/mentor/sessions">
+                                  <Video className="h-4 w-4 mr-2" />
+                                  Start Meeting
+                                </Link>
+                              </Button>
+                            </CardContent>
+                          </Card>
                         </motion.div>
                       ))}
                     </div>
                   ) : (
-                    <div className="text-center py-12">
-                      <div className="w-12 h-12 rounded-xl bg-muted/50 flex items-center justify-center mx-auto mb-3">
-                        <Calendar className="h-6 w-6 text-muted-foreground/60" />
-                      </div>
-                      <p className="text-sm font-medium text-foreground mb-1">No sessions scheduled</p>
-                      <p className="text-sm text-muted-foreground mb-4">Add availability to start accepting bookings</p>
-                      <Button size="sm" asChild>
-                        <Link to="/mentor/availability">
-                          Add Availability
-                        </Link>
-                      </Button>
-                    </div>
+                    <Card className="border-dashed border-2 border-muted bg-muted/5">
+                      <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+                        <div className="h-16 w-16 rounded-full bg-muted/50 flex items-center justify-center mb-4">
+                          <Calendar className="h-8 w-8 text-muted-foreground/50" />
+                        </div>
+                        <h3 className="text-lg font-medium text-foreground">No sessions scheduled</h3>
+                        <p className="text-muted-foreground max-w-xs mt-1 mb-6">
+                          Add availability to your calendar to start accepting bookings.
+                        </p>
+                        <Button asChild>
+                          <Link to="/mentor/availability">Add Availability</Link>
+                        </Button>
+                      </CardContent>
+                    </Card>
                   )}
-                </CardContent>
-              </Card>
+                </div>
+              </div>
 
-              {/* Quick Actions */}
-              <Card className="lg:col-span-2 border-border/40 bg-card/50 backdrop-blur-sm">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-lg font-semibold">Quick Actions</CardTitle>
-                </CardHeader>
-                <CardContent className="pt-0 space-y-2">
-                  {quickActions.map((action, index) => (
-                    <motion.div
-                      key={action.title}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                    >
-                      <Link
-                        to={action.href}
-                        className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted/40 transition-colors"
+              {/* Right Column (4 cols) */}
+              <div className="lg:col-span-4 space-y-8">
+
+                {/* Quick Actions */}
+                <Card className="border-border/50 bg-card/40 backdrop-blur-md">
+                  <CardHeader className="pb-4">
+                    <CardTitle className="text-lg font-semibold">Quick Actions</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-0 space-y-3">
+                    {quickActions.map((action, index) => (
+                      <motion.div
+                        key={action.title}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.05 }}
                       >
-                        <div className={`h-10 w-10 rounded-xl ${action.bgColor} flex items-center justify-center shrink-0`}>
-                          <action.icon className={`h-5 w-5 ${action.color}`} />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h4 className="font-medium text-foreground text-sm group-hover:text-primary transition-colors">
-                            {action.title}
-                          </h4>
-                          <p className="text-xs text-muted-foreground mt-0.5">
-                            {action.description}
-                          </p>
-                        </div>
-                        <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                      </Link>
-                    </motion.div>
-                  ))}
-                </CardContent>
-              </Card>
-            </div>
+                        <Link
+                          to={action.href}
+                          className="group flex items-center gap-4 p-3 rounded-xl hover:bg-muted/50 transition-all duration-200 border border-transparent hover:border-border/50"
+                        >
+                          <div className={`h-12 w-12 rounded-xl ${action.bgColor} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300`}>
+                            <action.icon className={`h-6 w-6 ${action.color}`} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-medium text-foreground text-sm group-hover:text-primary transition-colors">
+                              {action.title}
+                            </h4>
+                            <p className="text-xs text-muted-foreground mt-0.5">
+                              {action.description}
+                            </p>
+                          </div>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-2 group-hover:translate-x-0" />
+                        </Link>
+                      </motion.div>
+                    ))}
+                  </CardContent>
+                </Card>
 
-            {/* Performance Summary */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <Card className="border-border/40 bg-card/50 backdrop-blur-sm">
-                <CardContent className="p-6 lg:p-8">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                    <h3 className="text-lg font-semibold text-foreground">Performance Summary</h3>
-                    <Button variant="ghost" size="sm" asChild className="text-muted-foreground hover:text-foreground w-fit">
-                      <Link to="/mentor/analytics">
-                        View Details
-                        <ArrowRight className="ml-1 h-4 w-4" />
-                      </Link>
-                    </Button>
-                  </div>
-                  <div className="grid grid-cols-3 gap-6 lg:gap-8">
-                    <div className="text-center">
-                      <p className="text-3xl lg:text-4xl font-semibold text-foreground">
-                        {stats?.activeMentees || 0}
-                      </p>
-                      <p className="text-sm text-muted-foreground mt-1">Active Mentees</p>
+                {/* Satisfaction Chart */}
+                <Card className="border-border/50 bg-card/40 backdrop-blur-md overflow-hidden">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-semibold">Satisfaction Score</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="h-[200px] w-full relative">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <RadialBarChart
+                          innerRadius="30%"
+                          outerRadius="100%"
+                          data={stats?.satisfactionDistribution || []}
+                          startAngle={180}
+                          endAngle={0}
+                        >
+                          <RadialBar
+                            label={{ position: 'insideStart', fill: '#fff' }}
+                            background
+                            dataKey="count"
+                          />
+                          <Legend
+                            iconSize={10}
+                            layout="vertical"
+                            verticalAlign="middle"
+                            wrapperStyle={{
+                              top: '50%',
+                              right: 0,
+                              transform: 'translate(0, -50%)',
+                              lineHeight: '24px'
+                            }}
+                          />
+                          <Tooltip />
+                        </RadialBarChart>
+                      </ResponsiveContainer>
+                      <div className="absolute bottom-0 left-0 w-full text-center pb-4">
+                        <div className="text-3xl font-bold text-foreground">4.9</div>
+                        <div className="text-xs text-muted-foreground">Average Rating</div>
+                      </div>
                     </div>
-                    <div className="text-center border-x border-border/40">
-                      <p className="text-3xl lg:text-4xl font-semibold text-foreground">
-                        {stats?.hoursMentored || 0}h
-                      </p>
-                      <p className="text-sm text-muted-foreground mt-1">Hours Mentored</p>
+                  </CardContent>
+                </Card>
+
+                {/* Pro Tip */}
+                <Card className="bg-gradient-to-br from-amber-500/10 to-orange-500/10 border-amber-500/20">
+                  <CardContent className="p-5 flex gap-4">
+                    <div className="shrink-0 p-2 bg-amber-500/20 rounded-lg h-fit">
+                      <Zap className="h-5 w-5 text-amber-600 dark:text-amber-400" />
                     </div>
-                    <div className="text-center">
-                      <p className="text-3xl lg:text-4xl font-semibold text-foreground">
-                        98%
+                    <div>
+                      <h4 className="font-semibold text-amber-700 dark:text-amber-300 text-sm mb-1">Boost Your Reach</h4>
+                      <p className="text-xs text-amber-600/80 dark:text-amber-400/80 leading-relaxed">
+                        Mentors who update their availability weekly get 3x more booking requests.
                       </p>
-                      <p className="text-sm text-muted-foreground mt-1">Satisfaction</p>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+                  </CardContent>
+                </Card>
+
+              </div>
+            </div>
 
           </FadeIn>
         </div>

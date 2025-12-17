@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "Mnb3y0ux+Z54BihIeV29Bd7nV59aV7IASZWDx7lQ8V4=",
+  "Hash": "2o6kePR8gPIqkkO5PRKWNKKiXWmFuzPbjX9sKkK2BR8=",
   "Source": "MentorConnect.Api",
   "BasePath": "_content/MentorConnect.Api",
   "Mode": "Default",
@@ -34,6 +34,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot/uploads/profiles/0a095aea-1b4f-4fb5-85c9-ced7b10b0ae5_e54b92b9-eca3-4c76-bf2b-9178d3f13ca4.jpg"
+    },
+    {
+      "Identity": "/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/wwwroot/uploads/profiles/14912687-db54-4b67-9b66-7226b31731b5_861396ea-df28-4daf-be61-fb34731b5b9e.jpg",
+      "SourceId": "MentorConnect.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/wwwroot/",
+      "BasePath": "_content/MentorConnect.Api",
+      "RelativePath": "uploads/profiles/14912687-db54-4b67-9b66-7226b31731b5_861396ea-df28-4daf-be61-fb34731b5b9e.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/uploads/profiles/14912687-db54-4b67-9b66-7226b31731b5_861396ea-df28-4daf-be61-fb34731b5b9e.jpg"
     },
     {
       "Identity": "/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/wwwroot/uploads/profiles/14a25f40-814b-4407-b1e9-77fe5eb81154_798b95ac-03e0-4fc9-b976-ce0b18695700.jpg",
@@ -511,6 +530,25 @@
       "OriginalItemSpec": "wwwroot/uploads/profiles/c455d2c1-b452-45ca-999e-2bd2cbb432ea_0803ab0d-be54-4407-9c6a-2a20226820e2.jpg"
     },
     {
+      "Identity": "/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/wwwroot/uploads/profiles/c5337132-141c-4dff-a6ff-a4ed62536b62_25723fbf-07e8-4e7d-9ed9-b856937b6a9e.jpg",
+      "SourceId": "MentorConnect.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/wwwroot/",
+      "BasePath": "_content/MentorConnect.Api",
+      "RelativePath": "uploads/profiles/c5337132-141c-4dff-a6ff-a4ed62536b62_25723fbf-07e8-4e7d-9ed9-b856937b6a9e.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/uploads/profiles/c5337132-141c-4dff-a6ff-a4ed62536b62_25723fbf-07e8-4e7d-9ed9-b856937b6a9e.jpg"
+    },
+    {
       "Identity": "/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/wwwroot/uploads/profiles/c59f70fc-eb43-4850-a047-95fc640575f2_99eb4005-b8c5-4470-85cb-2e43a8834930.jpg",
       "SourceId": "MentorConnect.Api",
       "SourceType": "Discovered",
@@ -661,6 +699,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot/uploads/profiles/ecd1643f-66c4-45cb-be3a-bb6fb8ff27cb_ee4d0988-e875-49db-bce1-3b815c360569.jpg"
+    },
+    {
+      "Identity": "/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/wwwroot/uploads/profiles/f3f274b4-6b90-459f-92f4-0ace46091f33_630f9d20-9f41-4395-8c23-0cfbac0f6d19.jpg",
+      "SourceId": "MentorConnect.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/wwwroot/",
+      "BasePath": "_content/MentorConnect.Api",
+      "RelativePath": "uploads/profiles/f3f274b4-6b90-459f-92f4-0ace46091f33_630f9d20-9f41-4395-8c23-0cfbac0f6d19.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/uploads/profiles/f3f274b4-6b90-459f-92f4-0ace46091f33_630f9d20-9f41-4395-8c23-0cfbac0f6d19.jpg"
     },
     {
       "Identity": "/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/wwwroot/uploads/profiles/f5717d13-d393-4906-a947-98e34a9a2ae9_9fc49dab-9402-465c-aee3-92f8e1c05583.jpg",

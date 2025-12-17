@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import DashboardLayout from '@/components/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { api } from '@/lib/api';
-import { Booking, PlatformStats } from '@/types';
+import { Booking } from '@/types';
 import {
   CheckCircle,
   Clock,
@@ -11,13 +11,17 @@ import {
   TrendingUp,
   ArrowUpRight,
   ArrowRight,
-  AlertCircle
+  AlertCircle,
+  Activity,
+  Calendar,
+  BarChart3
 } from 'lucide-react';
 import { LoadingSpinner } from '@/components/LoadingSpinner';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { FadeIn, SlideUp, StaggerChildren, StaggerItem } from '@/components/ui/motion';
+import { motion } from 'framer-motion';
 import {
   AreaChart,
   Area,
@@ -26,27 +30,32 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
+  BarChart,
+  Bar,
   Legend
 } from 'recharts';
-import { format, subDays, isSameDay } from 'date-fns';
+
+interface PlatformStats {
+  totalMentees: number;
+  totalMentors: number;
+  activeMentors: number;
+  pendingMentors: number;
+  rejectedMentors: number;
+  totalBookings: number;
+  completedBookings: number;
+  userGrowth: { month: string; mentees: number; mentors: number }[];
+  bookingTrends: { month: string; completed: number; cancelled: number }[];
+}
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState<PlatformStats | null>(null);
-  const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [statsData, bookingsData] = await Promise.all([
-          api.get<PlatformStats>('/admin/users'),
-          api.get<Booking[]>('/admin/bookings')
-        ]);
+        const statsData = await api.get<PlatformStats>('/admin/users');
         setStats(statsData);
-        setBookings(bookingsData);
       } catch (error) {
         if (error instanceof Error) {
           toast.error(error.message);
@@ -60,348 +69,329 @@ export default function AdminDashboard() {
     fetchData();
   }, []);
 
-  // Process data for charts
-  const processBookingTrends = () => {
-    const last7Days = Array.from({ length: 7 }, (_, i) => {
-      const date = subDays(new Date(), 6 - i);
-      return {
-        date: format(date, 'MMM dd'),
-        fullDate: date,
-        count: 0
-      };
-    });
-
-    bookings.forEach(booking => {
-      const bookingDate = new Date(booking.createdAt);
-      const dayStat = last7Days.find(day => isSameDay(day.fullDate, bookingDate));
-      if (dayStat) {
-        dayStat.count++;
-      }
-    });
-
-    return last7Days;
-  };
-
-  const processBookingStatus = () => {
-    const statusCounts = {
-      Completed: 0,
-      Upcoming: 0,
-      Cancelled: 0
-    };
-
-    bookings.forEach(booking => {
-      if (booking.status === 'Completed') statusCounts.Completed++;
-      else if (booking.status === 'Upcoming') statusCounts.Upcoming++;
-      else if (booking.status === 'Cancelled') statusCounts.Cancelled++;
-    });
-
-    return [
-      { name: 'Completed', value: statusCounts.Completed, color: '#22c55e' }, // green-500
-      { name: 'Upcoming', value: statusCounts.Upcoming, color: '#3b82f6' }, // blue-500
-      { name: 'Cancelled', value: statusCounts.Cancelled, color: '#ef4444' }  // red-500
-    ];
-  };
-
-  const trendData = processBookingTrends();
-  const statusData = processBookingStatus();
-
   if (loading) {
     return (
       <DashboardLayout>
-        <div className="flex items-center justify-center py-12">
-          <LoadingSpinner size="lg" />
+        <div className="min-h-screen bg-background flex items-center justify-center">
+          <div className="flex flex-col items-center gap-4">
+            <div className="relative">
+              <div className="h-16 w-16 rounded-full border-4 border-primary/20 border-t-primary animate-spin" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Activity className="h-6 w-6 text-primary animate-pulse" />
+              </div>
+            </div>
+            <p className="text-muted-foreground font-medium animate-pulse">Loading admin dashboard...</p>
+          </div>
         </div>
       </DashboardLayout>
     );
   }
 
+  const statsCards = [
+    {
+      title: 'Total Users',
+      value: (stats?.totalMentees || 0) + (stats?.totalMentors || 0),
+      subValue: `${stats?.totalMentees} mentees, ${stats?.totalMentors} mentors`,
+      icon: Users,
+      color: 'text-blue-500',
+      bgColor: 'bg-blue-500/10',
+      borderColor: 'border-blue-500/20',
+    },
+    {
+      title: 'Active Mentors',
+      value: stats?.activeMentors || 0,
+      subValue: `${stats?.pendingMentors} pending approval`,
+      icon: Shield,
+      color: 'text-emerald-500',
+      bgColor: 'bg-emerald-500/10',
+      borderColor: 'border-emerald-500/20',
+    },
+    {
+      title: 'Total Bookings',
+      value: stats?.totalBookings || 0,
+      subValue: `${stats?.completedBookings} completed sessions`,
+      icon: Calendar,
+      color: 'text-purple-500',
+      bgColor: 'bg-purple-500/10',
+      borderColor: 'border-purple-500/20',
+    },
+    {
+      title: 'Completion Rate',
+      value: `${stats?.totalBookings ? Math.round((stats.completedBookings / stats.totalBookings) * 100) : 0}%`,
+      subValue: 'Session success rate',
+      icon: CheckCircle,
+      color: 'text-orange-500',
+      bgColor: 'bg-orange-500/10',
+      borderColor: 'border-orange-500/20',
+    },
+  ];
+
   return (
     <DashboardLayout>
-      <FadeIn className="space-y-8">
-        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">Admin Overview</h1>
-            <p className="text-muted-foreground">Monitor platform health and manage requests.</p>
-          </div>
-          <div className="flex gap-2">
-            <Button asChild variant="outline" className="rounded-full">
-              <Link to="/admin/users">
-                <Users className="mr-2 h-4 w-4" />
-                Manage Users
-              </Link>
-            </Button>
-            <Button asChild className="rounded-full shadow-lg shadow-primary/20">
-              <Link to="/admin/pending-mentors">
-                <Clock className="mr-2 h-4 w-4" />
-                Pending Approvals
-              </Link>
-            </Button>
-          </div>
+      <div className="min-h-screen bg-background/50">
+        {/* Decorative Background */}
+        <div className="fixed inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl" />
         </div>
 
-        <StaggerChildren className="grid gap-4 md:grid-cols-2 lg:grid-cols-4" staggerDelay={0.1}>
-          <StaggerItem>
-            <Card className="hover:bg-accent/50 transition-colors">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Mentees</CardTitle>
-                <Users className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{stats?.totalMentees}</div>
-                <p className="text-xs text-muted-foreground flex items-center mt-1">
-                  <TrendingUp className="mr-1 h-3 w-3 text-green-500" />
-                  Active learners
-                </p>
-              </CardContent>
-            </Card>
-          </StaggerItem>
-          <StaggerItem>
-            <Card className="hover:bg-accent/50 transition-colors">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Mentors</CardTitle>
-                <Shield className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{stats?.totalMentors}</div>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {stats?.activeMentors} active, {stats?.pendingMentors} pending
-                </p>
-              </CardContent>
-            </Card>
-          </StaggerItem>
-          <StaggerItem>
-            <Card className="hover:bg-accent/50 transition-colors">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Bookings</CardTitle>
-                <Clock className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{stats?.totalBookings}</div>
-                <p className="text-xs text-muted-foreground mt-1">
-                  All time sessions
-                </p>
-              </CardContent>
-            </Card>
-          </StaggerItem>
-          <StaggerItem>
-            <Card className="hover:bg-accent/50 transition-colors">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Completion Rate</CardTitle>
-                <CheckCircle className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">
-                  {stats?.totalBookings ? Math.round((stats.completedBookings / stats.totalBookings) * 100) : 0}%
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-8 lg:py-10 relative">
+          <FadeIn className="space-y-8">
+
+            {/* Header Section */}
+            <header className="relative z-10">
+              <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+                <div className="space-y-2">
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="flex items-center gap-2 text-muted-foreground font-medium"
+                  >
+                    <span className="h-px w-8 bg-primary/50" />
+                    Admin Portal
+                  </motion.div>
+                  <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+                    Platform Overview
+                  </h1>
+                  <p className="text-muted-foreground max-w-md">
+                    Monitor system health, manage users, and track growth metrics in real-time.
+                  </p>
                 </div>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {stats?.completedBookings} completed sessions
-                </p>
-              </CardContent>
-            </Card>
-          </StaggerItem>
-        </StaggerChildren>
 
-        {/* Analytics Section */}
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-          {/* Trend Chart */}
-          <Card className="col-span-4 lg:col-span-4">
-            <CardHeader>
-              <CardTitle>Booking Trends</CardTitle>
-              <CardDescription>
-                Number of new bookings over the last 7 days.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[300px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={trendData}>
-                    <defs>
-                      <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#8884d8" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#8884d8" stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#333" vertical={false} />
-                    <XAxis
-                      dataKey="date"
-                      stroke="#888"
-                      fontSize={12}
-                      tickLine={false}
-                      axisLine={false}
-                    />
-                    <YAxis
-                      stroke="#888"
-                      fontSize={12}
-                      tickLine={false}
-                      axisLine={false}
-                      allowDecimals={false}
-                    />
-                    <Tooltip
-                      contentStyle={{ backgroundColor: '#1f2937', border: 'none', borderRadius: '8px' }}
-                      itemStyle={{ color: '#fff' }}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="count"
-                      stroke="#8884d8"
-                      strokeWidth={2}
-                      fillOpacity={1}
-                      fill="url(#colorCount)"
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Status Distribution */}
-          <Card className="col-span-3 lg:col-span-3">
-            <CardHeader>
-              <CardTitle>Session Status</CardTitle>
-              <CardDescription>
-                Distribution of booking statuses.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[300px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={statusData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={60}
-                      outerRadius={80}
-                      paddingAngle={5}
-                      dataKey="value"
-                    >
-                      {statusData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip
-                      contentStyle={{ backgroundColor: '#1f2937', border: 'none', borderRadius: '8px' }}
-                      itemStyle={{ color: '#fff' }}
-                    />
-                    <Legend verticalAlign="bottom" height={36} />
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-          <Card className="col-span-4">
-            <CardHeader>
-              <CardTitle>Platform Health</CardTitle>
-              <CardDescription>
-                Key performance indicators and system status.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-8">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Mentor Approval Rate</span>
-                  <span className="font-medium">
-                    {stats?.totalMentors ? Math.round((stats.activeMentors / stats.totalMentors) * 100) : 0}%
-                  </span>
-                </div>
-                <div className="h-2 rounded-full bg-secondary overflow-hidden">
-                  <div
-                    className="h-full bg-primary transition-all duration-500 ease-out"
-                    style={{ width: `${stats?.totalMentors ? (stats.activeMentors / stats.totalMentors) * 100 : 0}%` }}
-                  />
+                <div className="flex items-center gap-3">
+                  <Button
+                    asChild
+                    size="lg"
+                    className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-105"
+                  >
+                    <Link to="/admin/pending-mentors">
+                      <Clock className="mr-2 h-4 w-4" />
+                      Pending Approvals
+                      {stats && stats.pendingMentors > 0 && (
+                        <span className="ml-2 bg-white/20 text-white text-xs px-2 py-0.5 rounded-full">
+                          {stats.pendingMentors}
+                        </span>
+                      )}
+                    </Link>
+                  </Button>
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="lg"
+                    className="border-border/50 bg-background/50 backdrop-blur-sm hover:bg-background/80 transition-all duration-300"
+                  >
+                    <Link to="/admin/users">
+                      <Users className="mr-2 h-4 w-4" />
+                      Manage Users
+                    </Link>
+                  </Button>
                 </div>
               </div>
+            </header>
 
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Session Completion Rate</span>
-                  <span className="font-medium">
-                    {stats?.totalBookings ? Math.round((stats.completedBookings / stats.totalBookings) * 100) : 0}%
-                  </span>
-                </div>
-                <div className="h-2 rounded-full bg-secondary overflow-hidden">
-                  <div
-                    className="h-full bg-green-500 transition-all duration-500 ease-out"
-                    style={{ width: `${stats?.totalBookings ? (stats.completedBookings / stats.totalBookings) * 100 : 0}%` }}
-                  />
-                </div>
-              </div>
+            {/* Stats Grid */}
+            <StaggerChildren
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+              staggerDelay={0.1}
+            >
+              {statsCards.map((stat, index) => (
+                <StaggerItem key={index}>
+                  <motion.div
+                    whileHover={{ y: -5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <Card className={`border-border/50 bg-card/40 backdrop-blur-md hover:bg-card/60 transition-colors overflow-hidden relative group`}>
+                      <div className={`absolute inset-0 bg-gradient-to-br ${stat.bgColor} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+                      <CardContent className="p-6 relative">
+                        <div className="flex justify-between items-start mb-4">
+                          <div className={`p-3 rounded-2xl ${stat.bgColor} ${stat.color} ring-1 ring-inset ${stat.borderColor}`}>
+                            <stat.icon className="h-6 w-6" />
+                          </div>
+                        </div>
+                        <div>
+                          <p className="text-3xl font-bold text-foreground tracking-tight">{stat.value}</p>
+                          <p className="text-sm text-muted-foreground font-medium mt-1">{stat.title}</p>
+                          <p className="text-xs text-muted-foreground/70 mt-2">{stat.subValue}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                </StaggerItem>
+              ))}
+            </StaggerChildren>
 
-              <div className="grid grid-cols-2 gap-4 pt-4">
-                <div className="rounded-xl bg-secondary/50 p-4 border border-border/50">
-                  <div className="text-sm font-medium text-muted-foreground mb-2">System Status</div>
-                  <div className="flex items-center text-green-500 font-medium">
-                    <CheckCircle className="mr-2 h-4 w-4" />
-                    Operational
+            {/* Analytics Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+              {/* User Growth Chart */}
+              <Card className="border-border/50 bg-card/40 backdrop-blur-md overflow-hidden">
+                <CardHeader>
+                  <CardTitle className="text-lg font-semibold flex items-center gap-2">
+                    <TrendingUp className="h-5 w-5 text-primary" />
+                    User Growth
+                  </CardTitle>
+                  <CardDescription>New mentees and mentors over the last 6 months</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-[300px] w-full mt-4">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={stats?.userGrowth || []}>
+                        <defs>
+                          <linearGradient id="colorMentees" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
+                            <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                          </linearGradient>
+                          <linearGradient id="colorMentors" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
+                            <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.1)" />
+                        <XAxis
+                          dataKey="month"
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{ fill: '#9ca3af', fontSize: 12 }}
+                          dy={10}
+                        />
+                        <YAxis
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{ fill: '#9ca3af', fontSize: 12 }}
+                        />
+                        <Tooltip
+                          contentStyle={{ backgroundColor: '#1f2937', borderColor: '#374151', borderRadius: '8px', color: '#fff' }}
+                          itemStyle={{ color: '#fff' }}
+                        />
+                        <Legend />
+                        <Area
+                          type="monotone"
+                          dataKey="mentees"
+                          name="New Mentees"
+                          stroke="#3b82f6"
+                          strokeWidth={3}
+                          fillOpacity={1}
+                          fill="url(#colorMentees)"
+                        />
+                        <Area
+                          type="monotone"
+                          dataKey="mentors"
+                          name="New Mentors"
+                          stroke="#10b981"
+                          strokeWidth={3}
+                          fillOpacity={1}
+                          fill="url(#colorMentors)"
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
                   </div>
-                </div>
-                <div className="rounded-xl bg-secondary/50 p-4 border border-border/50">
-                  <div className="text-sm font-medium text-muted-foreground mb-2">Last Backup</div>
-                  <div className="flex items-center text-muted-foreground">
-                    <Clock className="mr-2 h-4 w-4" />
-                    2 hours ago
+                </CardContent>
+              </Card>
+
+              {/* Booking Trends Chart */}
+              <Card className="border-border/50 bg-card/40 backdrop-blur-md overflow-hidden">
+                <CardHeader>
+                  <CardTitle className="text-lg font-semibold flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-primary" />
+                    Booking Trends
+                  </CardTitle>
+                  <CardDescription>Completed vs Cancelled sessions</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-[300px] w-full mt-4">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={stats?.bookingTrends || []}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.1)" />
+                        <XAxis
+                          dataKey="month"
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{ fill: '#9ca3af', fontSize: 12 }}
+                          dy={10}
+                        />
+                        <YAxis
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{ fill: '#9ca3af', fontSize: 12 }}
+                        />
+                        <Tooltip
+                          contentStyle={{ backgroundColor: '#1f2937', borderColor: '#374151', borderRadius: '8px', color: '#fff' }}
+                          itemStyle={{ color: '#fff' }}
+                          cursor={{ fill: 'rgba(255,255,255,0.05)' }}
+                        />
+                        <Legend />
+                        <Bar dataKey="completed" name="Completed" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="cancelled" name="Cancelled" fill="#ef4444" radius={[4, 4, 0, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
                   </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+                </CardContent>
+              </Card>
 
-          <div className="col-span-3 space-y-4">
-            {stats && stats.pendingMentors > 0 && (
-              <SlideUp delay={0.2}>
-                <Card className="border-orange-500/20 bg-orange-500/5 backdrop-blur-xl">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="flex items-center gap-2 text-orange-500">
-                      <AlertCircle className="h-5 w-5" />
-                      Action Required
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground mb-4">
-                      You have <span className="font-bold text-foreground">{stats.pendingMentors}</span> mentor application{stats.pendingMentors !== 1 ? 's' : ''} waiting for review.
-                    </p>
-                    <Button asChild className="w-full rounded-full bg-orange-500 hover:bg-orange-600 text-white border-0">
-                      <Link to="/admin/pending-mentors">
-                        Review Applications
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              </SlideUp>
-            )}
+            </div>
 
-            <Card>
-              <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <Button variant="ghost" className="w-full justify-between rounded-xl hover:bg-accent h-auto py-4" asChild>
-                  <Link to="/admin/bookings">
-                    <span className="flex items-center">
-                      <Clock className="mr-3 h-4 w-4 text-muted-foreground" />
-                      View All Bookings
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-                  </Link>
-                </Button>
-                <Button variant="ghost" className="w-full justify-between rounded-xl hover:bg-accent h-auto py-4" asChild>
-                  <Link to="/admin/feedback">
-                    <span className="flex items-center">
-                      <TrendingUp className="mr-3 h-4 w-4 text-muted-foreground" />
-                      View Feedback
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+            {/* Quick Actions & Alerts */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+              {/* Pending Approvals Alert */}
+              {stats && stats.pendingMentors > 0 && (
+                <SlideUp delay={0.2} className="lg:col-span-2">
+                  <Card className="border-orange-500/20 bg-orange-500/5 backdrop-blur-xl relative overflow-hidden">
+                    <div className="absolute top-0 right-0 p-32 bg-orange-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+                    <CardHeader className="pb-2 relative z-10">
+                      <CardTitle className="flex items-center gap-2 text-orange-500">
+                        <AlertCircle className="h-5 w-5" />
+                        Action Required
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="relative z-10">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <p className="text-muted-foreground">
+                          You have <span className="font-bold text-foreground">{stats.pendingMentors}</span> mentor application{stats.pendingMentors !== 1 ? 's' : ''} waiting for review.
+                        </p>
+                        <Button asChild className="rounded-full bg-orange-500 hover:bg-orange-600 text-white border-0 shadow-lg shadow-orange-500/20">
+                          <Link to="/admin/pending-mentors">
+                            Review Applications
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                          </Link>
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </SlideUp>
+              )}
+
+              {/* Quick Links */}
+              <Card className="border-border/50 bg-card/40 backdrop-blur-md lg:col-span-1">
+                <CardHeader>
+                  <CardTitle className="text-lg font-semibold">Quick Links</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-2">
+                  <Button variant="ghost" className="w-full justify-between rounded-xl hover:bg-accent h-auto py-3" asChild>
+                    <Link to="/admin/bookings">
+                      <span className="flex items-center">
+                        <Clock className="mr-3 h-4 w-4 text-muted-foreground" />
+                        All Bookings
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                    </Link>
+                  </Button>
+                  <Button variant="ghost" className="w-full justify-between rounded-xl hover:bg-accent h-auto py-3" asChild>
+                    <Link to="/admin/feedback">
+                      <span className="flex items-center">
+                        <TrendingUp className="mr-3 h-4 w-4 text-muted-foreground" />
+                        Feedback
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+
+            </div>
+          </FadeIn>
         </div>
-      </FadeIn>
+      </div>
     </DashboardLayout>
   );
 }

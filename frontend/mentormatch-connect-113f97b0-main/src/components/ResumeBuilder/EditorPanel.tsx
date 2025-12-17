@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2, Sparkles, Loader2 } from 'lucide-react';
+import { Plus, Trash2, Sparkles, Loader2, Wand2 } from 'lucide-react';
 import { ResumeData, ExperienceEntry, ProjectEntry } from '@/types/resumeBuilder';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -12,6 +12,7 @@ interface EditorPanelProps {
     resumeData: ResumeData;
     setResumeData: (data: ResumeData) => void;
     onEnhanceField: (text: string) => Promise<string>;
+    onFillField: (text: string) => Promise<string>;
     targetRole: string;
     setTargetRole: (role: string) => void;
     enhancedFieldId: string | null;
@@ -22,6 +23,7 @@ export function EditorPanel({
     resumeData,
     setResumeData,
     onEnhanceField,
+    onFillField,
     targetRole,
     setTargetRole,
     enhancedFieldId,
@@ -29,6 +31,11 @@ export function EditorPanel({
 }: EditorPanelProps) {
     // Track which field is being enhanced
     const [enhancingField, setEnhancingField] = useState<string | null>(null);
+    // Track which field is being filled
+    const [fillingField, setFillingField] = useState<string | null>(null);
+
+    // Helper to count words
+    const countWords = (text: string) => text.trim().split(/\s+/).filter(w => w.length > 0).length;
 
     // Local state for enhancedFieldId removed in favor of prop
 
@@ -99,6 +106,20 @@ export function EditorPanel({
             setEnhancedFieldId(fieldId);
         } finally {
             setEnhancingField(null);
+        }
+    };
+
+    // Fill field handler (for expanding 2+ words into 9-11 action words)
+    const handleFill = async (fieldId: string, currentText: string, onUpdate: (newText: string) => void) => {
+        if (countWords(currentText) < 2) return;
+
+        setFillingField(fieldId);
+        try {
+            const filled = await onFillField(currentText);
+            onUpdate(filled);
+            setEnhancedFieldId(fieldId);
+        } finally {
+            setFillingField(null);
         }
     };
 
@@ -322,6 +343,27 @@ export function EditorPanel({
                                         <Sparkles className="w-4 h-4" />
                                     )}
                                 </Button>
+                                <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    disabled={fillingField === `exp-${idx}-${bidx}` || countWords(bullet) < 2}
+                                    onClick={() => handleFill(
+                                        `exp-${idx}-${bidx}`,
+                                        bullet,
+                                        (newText) => {
+                                            const updated = [...exp.bullets];
+                                            updated[bidx] = newText;
+                                            updateExperience(idx, 'bullets', updated);
+                                        }
+                                    )}
+                                    title="Fill to 9-11 words (min 2 words required)"
+                                >
+                                    {fillingField === `exp-${idx}-${bidx}` ? (
+                                        <Loader2 className="w-4 h-4 animate-spin" />
+                                    ) : (
+                                        <Wand2 className="w-4 h-4" />
+                                    )}
+                                </Button>
                             </div>
                         ))}
                         <Button
@@ -416,6 +458,27 @@ export function EditorPanel({
                                         <Loader2 className="w-4 h-4 animate-spin" />
                                     ) : (
                                         <Sparkles className="w-4 h-4" />
+                                    )}
+                                </Button>
+                                <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    disabled={fillingField === `proj-${idx}-${bidx}` || countWords(bullet) < 2}
+                                    onClick={() => handleFill(
+                                        `proj-${idx}-${bidx}`,
+                                        bullet,
+                                        (newText) => {
+                                            const updated = [...proj.bullets];
+                                            updated[bidx] = newText;
+                                            updateProject(idx, 'bullets', updated);
+                                        }
+                                    )}
+                                    title="Fill to 9-11 words (min 2 words required)"
+                                >
+                                    {fillingField === `proj-${idx}-${bidx}` ? (
+                                        <Loader2 className="w-4 h-4 animate-spin" />
+                                    ) : (
+                                        <Wand2 className="w-4 h-4" />
                                     )}
                                 </Button>
                             </div>
@@ -580,6 +643,27 @@ export function EditorPanel({
                                     <Loader2 className="w-4 h-4 animate-spin" />
                                 ) : (
                                     <Sparkles className="w-4 h-4" />
+                                )}
+                            </Button>
+                            <Button
+                                size="sm"
+                                variant="ghost"
+                                disabled={fillingField === `achievement-${idx}` || countWords(achievement) < 2}
+                                onClick={() => handleFill(
+                                    `achievement-${idx}`,
+                                    achievement,
+                                    (newText) => {
+                                        const updated = [...resumeData.achievements];
+                                        updated[idx] = newText;
+                                        setResumeData({ ...resumeData, achievements: updated });
+                                    }
+                                )}
+                                title="Fill to 9-11 words (min 2 words required)"
+                            >
+                                {fillingField === `achievement-${idx}` ? (
+                                    <Loader2 className="w-4 h-4 animate-spin" />
+                                ) : (
+                                    <Wand2 className="w-4 h-4" />
                                 )}
                             </Button>
                             <Button

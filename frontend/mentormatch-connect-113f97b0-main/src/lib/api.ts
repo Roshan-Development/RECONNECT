@@ -77,6 +77,11 @@ class ApiClient {
     return { enhancedText: result.enhancedText || result.EnhancedText || fieldText };
   }
 
+  async fillField(fieldText: string, targetRole: string): Promise<{ enhancedText: string }> {
+    const result = await this.post<{ enhancedText?: string; EnhancedText?: string }>('/ResumeBuilder/fill-field', { fieldText, targetRole });
+    return { enhancedText: result.enhancedText || result.EnhancedText || fieldText };
+  }
+
   async getResumeTemplate(): Promise<any> {
     return this.get<any>('/ResumeBuilder/template');
   }
