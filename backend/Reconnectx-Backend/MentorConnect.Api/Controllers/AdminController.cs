@@ -233,7 +233,7 @@ public class AdminController : ControllerBase
         for (int i = 5; i >= 0; i--)
         {
             var monthDate = today.AddMonths(-i);
-            var monthStart = new DateTime(monthDate.Year, monthDate.Month, 1);
+            var monthStart = DateTime.SpecifyKind(new DateTime(monthDate.Year, monthDate.Month, 1), DateTimeKind.Utc);
             var monthEnd = monthStart.AddMonths(1).AddTicks(-1);
 
             // User Growth

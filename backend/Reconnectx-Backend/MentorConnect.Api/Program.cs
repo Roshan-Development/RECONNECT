@@ -9,6 +9,9 @@ using MentorConnect.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Enable legacy timestamp behavior for Npgsql to handle DateTimeKind.Unspecified
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 // Add DbContext with PostgreSQL
 builder.Services.AddDbContext<AppDbContext>(options =>
 {

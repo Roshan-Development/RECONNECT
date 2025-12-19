@@ -20,13 +20,28 @@ class ApiClient {
       throw new Error('Unauthorized');
     }
 
-    const data = await response.json();
+    const contentType = response.headers.get('content-type');
+    const isJson = contentType && contentType.includes('application/json');
 
-    if (!response.ok) {
-      throw new Error(data.error || 'Something went wrong');
+    if (isJson) {
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || data.message || 'Something went wrong');
+      }
+
+      return data;
+    } else {
+      const text = await response.text();
+
+      if (!response.ok) {
+        console.error('API Error (Non-JSON):', response.status, text);
+        throw new Error(`${response.status} ${response.statusText}: ${text.substring(0, 100)}${text.length > 100 ? '...' : ''}`);
+      }
+
+      // Fallback for non-JSON successful responses
+      return text as unknown as T;
     }
-
-    return data;
   }
 
   async get<T>(endpoint: string): Promise<T> {
