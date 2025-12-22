@@ -119,6 +119,16 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         </div>
         <div className="flex items-center gap-1">
           <ModeToggle />
+          {/* Mobile Logout Button */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-9 w-9 text-destructive hover:text-destructive hover:bg-destructive/10"
+            onClick={handleLogout}
+            title="Logout"
+          >
+            <LogOut className="h-5 w-5" />
+          </Button>
           <Button
             variant="ghost"
             size="icon"
