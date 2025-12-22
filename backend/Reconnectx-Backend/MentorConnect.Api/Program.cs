@@ -9,17 +9,43 @@ using MentorConnect.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Configure Kestrel to listen on port 5000 for Elastic Beanstalk
+builder.WebHost.UseUrls("http://0.0.0.0:5000");
+
 // Enable legacy timestamp behavior for Npgsql to handle DateTimeKind.Unspecified
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
+// Build connection string from Elastic Beanstalk RDS environment variables or appsettings.json
+string connectionString;
+var rdsHostname = Environment.GetEnvironmentVariable("RDS_HOSTNAME");
+
+if (!string.IsNullOrEmpty(rdsHostname))
+{
+    // Use Elastic Beanstalk RDS environment variables
+    var rdsPort = Environment.GetEnvironmentVariable("RDS_PORT") ?? "5432";
+    var rdsDbName = Environment.GetEnvironmentVariable("RDS_DB_NAME") ?? "ebdb";
+    var rdsUsername = Environment.GetEnvironmentVariable("RDS_USERNAME");
+    var rdsPassword = Environment.GetEnvironmentVariable("RDS_PASSWORD");
+    
+    connectionString = $"Host={rdsHostname};Port={rdsPort};Database={rdsDbName};Username={rdsUsername};Password={rdsPassword}";
+    Console.WriteLine($"[AWS RDS] Connected to: {rdsHostname}/{rdsDbName}");
+}
+else
+{
+    // Fallback to appsettings.json for local development
+    connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
+        ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+    Console.WriteLine("[LOCAL] Using appsettings.json connection");
+}
 
 // Add DbContext with PostgreSQL
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
     options.UseNpgsql(connectionString, npgsqlOptions =>
         npgsqlOptions.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null)
     );
 });
+
 
 // Add JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
@@ -239,11 +265,9 @@ using (var scope = app.Services.CreateScope())
 }
 
 // Configure the HTTP request pipeline
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// Enable Swagger in all environments for API testing
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseCors("AllowAll");
 
