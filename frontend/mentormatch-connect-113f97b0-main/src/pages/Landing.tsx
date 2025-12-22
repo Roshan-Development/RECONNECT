@@ -552,7 +552,7 @@ function HeroSection({ scrollX, sectionStart, isActive, theme, onShowTutorial }:
   }, []);
 
   return (
-    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-8 md:px-16 lg:px-24">
+    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-4 md:px-16 lg:px-24">
       <div className="max-w-5xl w-full relative">
         {/* Badge */}
         <div
@@ -589,7 +589,7 @@ function HeroSection({ scrollX, sectionStart, isActive, theme, onShowTutorial }:
             }}
           >
             <span
-              className="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-extralight tracking-tight leading-[0.95] transition-colors duration-500"
+              className="block text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-extralight tracking-tight leading-[0.95] transition-colors duration-500"
               style={{ color: theme.textMuted }}
             >
               Find Your
@@ -603,7 +603,7 @@ function HeroSection({ scrollX, sectionStart, isActive, theme, onShowTutorial }:
             }}
           >
             <span
-              className="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-[0.95] transition-colors duration-500"
+              className="block text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-[0.95] transition-colors duration-500"
               style={{ color: theme.text }}
             >
               Perfect Mentor
@@ -627,7 +627,7 @@ function HeroSection({ scrollX, sectionStart, isActive, theme, onShowTutorial }:
 
         {/* CTAs */}
         <div
-          className="flex flex-wrap gap-4"
+          className="flex flex-col sm:flex-row gap-4"
           style={{
             opacity: loaded ? 1 : 0,
             transform: loaded ? `translate3d(${-offset * 0.06}px, 0, 0)` : 'translate3d(-50px, 0, 0)',
@@ -714,7 +714,7 @@ function StatsSection({ scrollX, sectionStart, isActive, theme }: SectionProps) 
   }, []);
 
   return (
-    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-8 md:px-16 lg:px-24">
+    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-4 md:px-16 lg:px-24">
       <div className="max-w-6xl w-full">
         <div
           className="mb-16"
@@ -785,7 +785,7 @@ function MissionSection({ scrollX, sectionStart, isActive, theme }: SectionProps
   ];
 
   return (
-    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-8 md:px-16 lg:px-24">
+    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-4 md:px-16 lg:px-24">
       <div className="max-w-6xl w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div
@@ -866,7 +866,7 @@ function FeaturesSection({ scrollX, sectionStart, isActive, theme }: SectionProp
   ];
 
   return (
-    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-8 md:px-16 lg:px-24">
+    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-4 md:px-16 lg:px-24">
       <div className="max-w-6xl w-full">
         <div
           className="mb-12 md:mb-16 text-center"
@@ -937,7 +937,7 @@ function HowItWorksSection({ scrollX, sectionStart, isActive, theme }: SectionPr
   ];
 
   return (
-    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-8 md:px-16 lg:px-24">
+    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-4 md:px-16 lg:px-24">
       <div className="max-w-6xl w-full">
         <div
           className="mb-12 md:mb-16"
@@ -1001,7 +1001,7 @@ function ChoiceSection({ scrollX, sectionStart, isActive, theme }: SectionProps)
   const offset = scrollX - sectionStart;
 
   return (
-    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-8 md:px-16 lg:px-24">
+    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-4 md:px-16 lg:px-24">
       <div className="max-w-5xl w-full">
         <div
           className="text-center mb-12 md:mb-16"
@@ -1139,7 +1139,7 @@ function CTASection({ scrollX, sectionStart, isActive, theme }: SectionProps) {
   const offset = scrollX - sectionStart;
 
   return (
-    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-8 md:px-16 lg:px-24">
+    <section className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative px-6 md:px-16 lg:px-24">
       <div
         className="max-w-3xl text-center relative"
         style={{
