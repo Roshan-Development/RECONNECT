@@ -577,3 +577,10 @@
 /home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/bin/Debug/net8.0/wwwroot/uploads/profiles/f3f274b4-6b90-459f-92f4-0ace46091f33_630f9d20-9f41-4395-8c23-0cfbac0f6d19.jpg
 /home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/bin/Debug/net8.0/wwwroot/uploads/profiles/14912687-db54-4b67-9b66-7226b31731b5_861396ea-df28-4daf-be61-fb34731b5b9e.jpg
 /home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/bin/Debug/net8.0/wwwroot/uploads/profiles/c5337132-141c-4dff-a6ff-a4ed62536b62_25723fbf-07e8-4e7d-9ed9-b856937b6a9e.jpg
+/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/bin/Debug/net8.0/publish/appsettings.Development.json
+/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/bin/Debug/net8.0/publish/appsettings.json
+/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/bin/Debug/net8.0/publish/Data/MCQBank.json
+/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/bin/Debug/net8.0/publish/Data/ProblemBank.json
+/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/bin/Debug/net8.0/publish/MentorConnect.Api.deps.json
+/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/bin/Debug/net8.0/publish/MentorConnect.Api.runtimeconfig.json
+/home/roshan/Desktop/UPS-main/backend/Reconnectx-Backend/MentorConnect.Api/bin/Debug/net8.0/publish/models.json

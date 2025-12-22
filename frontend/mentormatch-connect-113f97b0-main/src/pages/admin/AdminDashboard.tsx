@@ -150,7 +150,7 @@ export default function AdminDashboard() {
                     <span className="h-px w-8 bg-primary/50" />
                     Admin Portal
                   </motion.div>
-                  <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+                  <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
                     Platform Overview
                   </h1>
                   <p className="text-muted-foreground max-w-md">
@@ -158,11 +158,11 @@ export default function AdminDashboard() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3">
                   <Button
                     asChild
-                    size="lg"
-                    className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-105"
+                    size="default"
+                    className="text-xs md:text-sm bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-105"
                   >
                     <Link to="/admin/pending-mentors">
                       <Clock className="mr-2 h-4 w-4" />
@@ -177,8 +177,8 @@ export default function AdminDashboard() {
                   <Button
                     asChild
                     variant="outline"
-                    size="lg"
-                    className="border-border/50 bg-background/50 backdrop-blur-sm hover:bg-background/80 transition-all duration-300"
+                    size="default"
+                    className="text-xs md:text-sm border-border/50 bg-background/50 backdrop-blur-sm hover:bg-background/80 transition-all duration-300"
                   >
                     <Link to="/admin/users">
                       <Users className="mr-2 h-4 w-4" />
@@ -191,7 +191,7 @@ export default function AdminDashboard() {
 
             {/* Stats Grid */}
             <StaggerChildren
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4"
               staggerDelay={0.1}
             >
               {statsCards.map((stat, index) => (

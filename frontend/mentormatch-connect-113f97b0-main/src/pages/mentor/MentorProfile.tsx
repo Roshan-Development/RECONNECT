@@ -100,7 +100,7 @@ export default function MentorProfile() {
             size="xl"
           />
           <div>
-            <h1 className="text-3xl font-bold">{user?.fullName}</h1>
+            <h1 className="text-2xl md:text-3xl font-bold">{user?.fullName}</h1>
             <p className="text-muted-foreground">Manage your mentor profile and expertise</p>
           </div>
         </div>

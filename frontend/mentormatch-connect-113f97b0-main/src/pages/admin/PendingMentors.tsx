@@ -107,8 +107,8 @@ export default function PendingMentors() {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold">Pending Mentor Applications</h1>
-          <p className="text-muted-foreground">Review and approve or reject mentor applications</p>
+          <h1 className="text-2xl md:text-3xl font-bold">Pending Mentor Applications</h1>
+          <p className="text-sm md:text-base text-muted-foreground">Review and approve or reject mentor applications</p>
         </div>
 
         {mentors.length === 0 ? (
@@ -135,7 +135,7 @@ export default function PendingMentors() {
                 <CardContent className="space-y-4">
                   <div>
                     <p className="text-lg font-medium mb-2">{mentor.headline}</p>
-                    <div className="grid gap-4 md:grid-cols-3 text-sm">
+                    <div className="grid gap-3 grid-cols-2 md:grid-cols-3 text-sm">
                       <div>
                         <p className="text-muted-foreground">Company</p>
                         <p className="font-medium">{mentor.company}</p>

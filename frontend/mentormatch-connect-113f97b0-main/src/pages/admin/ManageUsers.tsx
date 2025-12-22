@@ -101,8 +101,8 @@ export default function ManageUsers() {
     <DashboardLayout>
       <div className="space-y-6 animate-fade-in">
         <div>
-          <h1 className="text-3xl font-bold">Manage Users</h1>
-          <p className="text-muted-foreground">View and manage all platform users</p>
+          <h1 className="text-2xl md:text-3xl font-bold">Manage Users</h1>
+          <p className="text-sm md:text-base text-muted-foreground">View and manage all platform users</p>
         </div>
 
         <Card className="transition-all duration-300 hover:shadow-lg">
@@ -114,7 +114,7 @@ export default function ManageUsers() {
               {users.map((user) => (
                 <div
                   key={user.userId}
-                  className="flex items-center justify-between p-4 border rounded-lg transition-all duration-200 hover:bg-muted/50 hover:scale-[1.01]"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border rounded-lg transition-all duration-200 hover:bg-muted/50"
                 >
                   <div className="flex items-center gap-4">
                     <UserAvatar src={user.profileImageUrl} alt={user.fullName} size="md" />
@@ -131,10 +131,10 @@ export default function ManageUsers() {
                     variant="destructive"
                     size="sm"
                     onClick={() => setDeleteUserId(user.userId)}
-                    className="transition-all duration-200 hover:scale-105"
+                    className="self-start sm:self-center transition-all duration-200"
                   >
-                    <Trash2 className="h-4 w-4 mr-2" />
-                    Delete
+                    <Trash2 className="h-4 w-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Delete</span>
                   </Button>
                 </div>
               ))}

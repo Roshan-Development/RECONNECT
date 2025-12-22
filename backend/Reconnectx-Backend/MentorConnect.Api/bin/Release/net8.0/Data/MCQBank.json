@@ -1,0 +1,786 @@
+[
+    {
+        "id": "cn-easy-1",
+        "subject": "CN",
+        "difficulty": "Easy",
+        "questionText": "What does HTTP stand for?",
+        "options": [
+            "HyperText Transfer Protocol",
+            "High Transfer Text Protocol",
+            "HyperText Transmission Protocol",
+            "High Text Transfer Protocol"
+        ],
+        "correctOption": "HyperText Transfer Protocol",
+        "explanation": "HTTP stands for HyperText Transfer Protocol, which is the foundation of data communication on the World Wide Web."
+    },
+    {
+        "id": "cn-easy-2",
+        "subject": "CN",
+        "difficulty": "Easy",
+        "questionText": "Which layer of the OSI model is responsible for routing?",
+        "options": [
+            "Network Layer",
+            "Transport Layer",
+            "Data Link Layer",
+            "Physical Layer"
+        ],
+        "correctOption": "Network Layer",
+        "explanation": "The Network Layer (Layer 3) is responsible for routing packets across different networks using IP addresses."
+    },
+    {
+        "id": "cn-easy-3",
+        "subject": "CN",
+        "difficulty": "Easy",
+        "questionText": "What is the standard port number for HTTP?",
+        "options": [
+            "80",
+            "443",
+            "21",
+            "25"
+        ],
+        "correctOption": "80",
+        "explanation": "HTTP uses port 80 by default, while HTTPS uses port 443."
+    },
+    {
+        "id": "cn-easy-4",
+        "subject": "CN",
+        "difficulty": "Easy",
+        "questionText": "What does IP stand for?",
+        "options": [
+            "Internet Protocol",
+            "Internal Protocol",
+            "Interface Protocol",
+            "Input Protocol"
+        ],
+        "correctOption": "Internet Protocol",
+        "explanation": "IP stands for Internet Protocol, which is responsible for addressing and routing packets."
+    },
+    {
+        "id": "cn-easy-5",
+        "subject": "CN",
+        "difficulty": "Easy",
+        "questionText": "Which device connects different networks together?",
+        "options": [
+            "Router",
+            "Hub",
+            "Switch",
+            "Repeater"
+        ],
+        "correctOption": "Router",
+        "explanation": "A router connects different networks and directs traffic between them using IP addresses."
+    },
+    {
+        "id": "cn-easy-6",
+        "subject": "CN",
+        "difficulty": "Easy",
+        "questionText": "What is the maximum number of hosts in a Class C network?",
+        "options": [
+            "254",
+            "256",
+            "65534",
+            "16777214"
+        ],
+        "correctOption": "254",
+        "explanation": "Class C allows 8 bits for hosts (256 addresses), but 2 are reserved (network and broadcast), leaving 254 usable."
+    },
+    {
+        "id": "cn-easy-7",
+        "subject": "CN",
+        "difficulty": "Easy",
+        "questionText": "What protocol is used to send email?",
+        "options": [
+            "SMTP",
+            "POP3",
+            "IMAP",
+            "FTP"
+        ],
+        "correctOption": "SMTP",
+        "explanation": "SMTP (Simple Mail Transfer Protocol) is used to send emails, while POP3 and IMAP are used to receive them."
+    },
+    {
+        "id": "cn-easy-8",
+        "subject": "CN",
+        "difficulty": "Easy",
+        "questionText": "How many layers does the OSI model have?",
+        "options": [
+            "7",
+            "4",
+            "5",
+            "6"
+        ],
+        "correctOption": "7",
+        "explanation": "The OSI model has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application."
+    },
+    {
+        "id": "cn-medium-1",
+        "subject": "CN",
+        "difficulty": "Medium",
+        "questionText": "What is the purpose of the three-way handshake in TCP?",
+        "options": [
+            "To establish a reliable connection",
+            "To encrypt data",
+            "To compress data",
+            "To route packets"
+        ],
+        "correctOption": "To establish a reliable connection",
+        "explanation": "The three-way handshake (SYN, SYN-ACK, ACK) establishes a reliable, ordered connection between client and server."
+    },
+    {
+        "id": "cn-medium-2",
+        "subject": "CN",
+        "difficulty": "Medium",
+        "questionText": "What is the difference between TCP and UDP?",
+        "options": [
+            "TCP is connection-oriented, UDP is connectionless",
+            "UDP is connection-oriented, TCP is connectionless",
+            "Both are connection-oriented",
+            "Both are connectionless"
+        ],
+        "correctOption": "TCP is connection-oriented, UDP is connectionless",
+        "explanation": "TCP provides reliable, ordered delivery with connection setup, while UDP is faster but doesn't guarantee delivery."
+    },
+    {
+        "id": "cn-medium-3",
+        "subject": "CN",
+        "difficulty": "Medium",
+        "questionText": "What is CIDR notation used for?",
+        "options": [
+            "Specifying IP address ranges with subnet masks",
+            "Encrypting network traffic",
+            "Measuring bandwidth",
+            "Routing table compression"
+        ],
+        "correctOption": "Specifying IP address ranges with subnet masks",
+        "explanation": "CIDR (Classless Inter-Domain Routing) notation like /24 specifies how many bits are used for the network portion."
+    },
+    {
+        "id": "cn-medium-4",
+        "subject": "CN",
+        "difficulty": "Medium",
+        "questionText": "What is ARP used for?",
+        "options": [
+            "Mapping IP addresses to MAC addresses",
+            "Mapping MAC addresses to IP addresses",
+            "Routing packets",
+            "Encrypting data"
+        ],
+        "correctOption": "Mapping IP addresses to MAC addresses",
+        "explanation": "ARP (Address Resolution Protocol) translates IP addresses to MAC addresses for local network communication."
+    },
+    {
+        "id": "cn-hard-1",
+        "subject": "CN",
+        "difficulty": "Hard",
+        "questionText": "In BGP, what is the purpose of the AS_PATH attribute?",
+        "options": [
+            "Loop detection and path selection",
+            "Load balancing",
+            "Encryption",
+            "Quality of Service"
+        ],
+        "correctOption": "Loop detection and path selection",
+        "explanation": "AS_PATH lists autonomous systems a route has traversed, preventing loops and helping select shorter paths."
+    },
+    {
+        "id": "cn-hard-2",
+        "subject": "CN",
+        "difficulty": "Hard",
+        "questionText": "What is the sliding window protocol used for in TCP?",
+        "options": [
+            "Flow control and efficient transmission",
+            "Encryption",
+            "Error correction",
+            "Routing optimization"
+        ],
+        "correctOption": "Flow control and efficient transmission",
+        "explanation": "Sliding window allows multiple packets to be in transit, improving efficiency while managing flow control."
+    },
+    {
+        "id": "os-easy-1",
+        "subject": "OS",
+        "difficulty": "Easy",
+        "questionText": "What is the main function of an operating system?",
+        "options": [
+            "Managing hardware and software resources",
+            "Creating documents",
+            "Browsing the internet",
+            "Playing games"
+        ],
+        "correctOption": "Managing hardware and software resources",
+        "explanation": "The OS manages system resources, provides user interface, and coordinates program execution."
+    },
+    {
+        "id": "os-easy-2",
+        "subject": "OS",
+        "difficulty": "Easy",
+        "questionText": "What is a process in operating systems?",
+        "options": [
+            "A program in execution",
+            "A stored file",
+            "A hardware component",
+            "A network connection"
+        ],
+        "correctOption": "A program in execution",
+        "explanation": "A process is an instance of a program being executed, with its own memory space and resources."
+    },
+    {
+        "id": "os-easy-3",
+        "subject": "OS",
+        "difficulty": "Easy",
+        "questionText": "What is RAM?",
+        "options": [
+            "Random Access Memory - volatile storage",
+            "Read Any Memory - permanent storage",
+            "Run All Machines - processing unit",
+            "Remote Access Module - network device"
+        ],
+        "correctOption": "Random Access Memory - volatile storage",
+        "explanation": "RAM is temporary memory that stores data and programs currently in use; it's cleared when power is off."
+    },
+    {
+        "id": "os-easy-4",
+        "subject": "OS",
+        "difficulty": "Easy",
+        "questionText": "What is the kernel?",
+        "options": [
+            "Core component of the OS",
+            "A type of file",
+            "An application program",
+            "A hardware device"
+        ],
+        "correctOption": "Core component of the OS",
+        "explanation": "The kernel is the core of the OS that manages memory, processes, and hardware communication."
+    },
+    {
+        "id": "os-easy-5",
+        "subject": "OS",
+        "difficulty": "Easy",
+        "questionText": "What is virtual memory?",
+        "options": [
+            "Disk space used as an extension of RAM",
+            "Cloud storage",
+            "Network memory",
+            "ROM memory"
+        ],
+        "correctOption": "Disk space used as an extension of RAM",
+        "explanation": "Virtual memory allows the OS to use disk space to extend available RAM for running programs."
+    },
+    {
+        "id": "os-easy-6",
+        "subject": "OS",
+        "difficulty": "Easy",
+        "questionText": "What is a thread?",
+        "options": [
+            "A lightweight unit of execution within a process",
+            "A type of cable",
+            "A database query",
+            "A network protocol"
+        ],
+        "correctOption": "A lightweight unit of execution within a process",
+        "explanation": "Threads are smaller execution units that share a process's resources but can run independently."
+    },
+    {
+        "id": "os-easy-7",
+        "subject": "OS",
+        "difficulty": "Easy",
+        "questionText": "What does FIFO stand for in scheduling?",
+        "options": [
+            "First In First Out",
+            "Fast In Fast Out",
+            "First In Final Out",
+            "Fast Input Fast Output"
+        ],
+        "correctOption": "First In First Out",
+        "explanation": "FIFO scheduling serves processes in the order they arrive, like a queue."
+    },
+    {
+        "id": "os-easy-8",
+        "subject": "OS",
+        "difficulty": "Easy",
+        "questionText": "What is a deadlock?",
+        "options": [
+            "A situation where processes wait indefinitely for resources",
+            "A type of virus",
+            "A memory leak",
+            "A network failure"
+        ],
+        "correctOption": "A situation where processes wait indefinitely for resources",
+        "explanation": "Deadlock occurs when multiple processes are waiting for resources held by each other, causing a standstill."
+    },
+    {
+        "id": "os-medium-1",
+        "subject": "OS",
+        "difficulty": "Medium",
+        "questionText": "What are the four conditions required for a deadlock to occur?",
+        "options": [
+            "Mutual exclusion, hold and wait, no preemption, circular wait",
+            "Memory allocation, CPU scheduling, I/O management, file handling",
+            "Process creation, termination, suspension, resumption",
+            "User mode, kernel mode, interrupt handling, system calls"
+        ],
+        "correctOption": "Mutual exclusion, hold and wait, no preemption, circular wait",
+        "explanation": "All four Coffman conditions must be present simultaneously for a deadlock to occur."
+    },
+    {
+        "id": "os-medium-2",
+        "subject": "OS",
+        "difficulty": "Medium",
+        "questionText": "What is the difference between a mutex and a semaphore?",
+        "options": [
+            "Mutex is binary and owned, semaphore can have count > 1",
+            "Mutex can have count > 1, semaphore is binary",
+            "They are identical",
+            "Mutex is for threads, semaphore is for processes only"
+        ],
+        "correctOption": "Mutex is binary and owned, semaphore can have count > 1",
+        "explanation": "Mutex provides mutual exclusion with ownership, while counting semaphores can allow multiple accesses."
+    },
+    {
+        "id": "os-medium-3",
+        "subject": "OS",
+        "difficulty": "Medium",
+        "questionText": "What is page replacement in virtual memory?",
+        "options": [
+            "Selecting which page to remove when memory is full",
+            "Adding new pages to a document",
+            "Replacing damaged memory chips",
+            "Formatting a disk"
+        ],
+        "correctOption": "Selecting which page to remove when memory is full",
+        "explanation": "Page replacement algorithms (LRU, FIFO, etc.) decide which page to swap out when RAM is full."
+    },
+    {
+        "id": "os-medium-4",
+        "subject": "OS",
+        "difficulty": "Medium",
+        "questionText": "What is context switching?",
+        "options": [
+            "Saving and restoring process state when switching between processes",
+            "Changing display resolution",
+            "Switching between networks",
+            "Changing file permissions"
+        ],
+        "correctOption": "Saving and restoring process state when switching between processes",
+        "explanation": "Context switching stores the current process's state and loads another process's state for execution."
+    },
+    {
+        "id": "os-hard-1",
+        "subject": "OS",
+        "difficulty": "Hard",
+        "questionText": "What is Belady's Anomaly?",
+        "options": [
+            "More frames can cause more page faults in FIFO",
+            "Pages always fault in LRU",
+            "Memory always runs out",
+            "Deadlocks are inevitable"
+        ],
+        "correctOption": "More frames can cause more page faults in FIFO",
+        "explanation": "In FIFO page replacement, increasing the number of page frames can paradoxically increase page faults."
+    },
+    {
+        "id": "os-hard-2",
+        "subject": "OS",
+        "difficulty": "Hard",
+        "questionText": "What is the Banker's Algorithm used for?",
+        "options": [
+            "Deadlock avoidance by checking safe states",
+            "Memory allocation optimization",
+            "CPU scheduling",
+            "File system management"
+        ],
+        "correctOption": "Deadlock avoidance by checking safe states",
+        "explanation": "Banker's Algorithm determines if granting a resource request will leave the system in a safe state."
+    },
+    {
+        "id": "dbms-easy-1",
+        "subject": "DBMS",
+        "difficulty": "Easy",
+        "questionText": "What does SQL stand for?",
+        "options": [
+            "Structured Query Language",
+            "Simple Query Language",
+            "Standard Query Language",
+            "Sequential Query Language"
+        ],
+        "correctOption": "Structured Query Language",
+        "explanation": "SQL is Structured Query Language, used for managing and querying relational databases."
+    },
+    {
+        "id": "dbms-easy-2",
+        "subject": "DBMS",
+        "difficulty": "Easy",
+        "questionText": "What is a primary key?",
+        "options": [
+            "A unique identifier for each record in a table",
+            "The first column in a table",
+            "A password for the database",
+            "A type of index"
+        ],
+        "correctOption": "A unique identifier for each record in a table",
+        "explanation": "A primary key uniquely identifies each row in a table and cannot contain NULL values."
+    },
+    {
+        "id": "dbms-easy-3",
+        "subject": "DBMS",
+        "difficulty": "Easy",
+        "questionText": "What is a foreign key?",
+        "options": [
+            "A field that references the primary key of another table",
+            "A key from another country",
+            "The main key of a table",
+            "An encrypted key"
+        ],
+        "correctOption": "A field that references the primary key of another table",
+        "explanation": "A foreign key establishes a relationship between two tables by referencing another table's primary key."
+    },
+    {
+        "id": "dbms-easy-4",
+        "subject": "DBMS",
+        "difficulty": "Easy",
+        "questionText": "Which SQL command is used to retrieve data?",
+        "options": [
+            "SELECT",
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+        ],
+        "correctOption": "SELECT",
+        "explanation": "SELECT is used to query and retrieve data from one or more tables."
+    },
+    {
+        "id": "dbms-easy-5",
+        "subject": "DBMS",
+        "difficulty": "Easy",
+        "questionText": "What is a table in a database?",
+        "options": [
+            "A collection of related data in rows and columns",
+            "A piece of furniture",
+            "A calculation tool",
+            "A graphical chart"
+        ],
+        "correctOption": "A collection of related data in rows and columns",
+        "explanation": "A table organizes data into rows (records) and columns (fields) in a structured format."
+    },
+    {
+        "id": "dbms-easy-6",
+        "subject": "DBMS",
+        "difficulty": "Easy",
+        "questionText": "Which command is used to add new data to a table?",
+        "options": [
+            "INSERT",
+            "ADD",
+            "CREATE",
+            "APPEND"
+        ],
+        "correctOption": "INSERT",
+        "explanation": "INSERT INTO is used to add new rows of data to a table."
+    },
+    {
+        "id": "dbms-easy-7",
+        "subject": "DBMS",
+        "difficulty": "Easy",
+        "questionText": "What does DBMS stand for?",
+        "options": [
+            "Database Management System",
+            "Data Backup Management Service",
+            "Digital Base Management System",
+            "Document Based Management System"
+        ],
+        "correctOption": "Database Management System",
+        "explanation": "DBMS is software for creating, managing, and interacting with databases."
+    },
+    {
+        "id": "dbms-easy-8",
+        "subject": "DBMS",
+        "difficulty": "Easy",
+        "questionText": "What is a NULL value in SQL?",
+        "options": [
+            "An unknown or missing value",
+            "Zero",
+            "An empty string",
+            "A false boolean"
+        ],
+        "correctOption": "An unknown or missing value",
+        "explanation": "NULL represents the absence of a value and is different from zero or an empty string."
+    },
+    {
+        "id": "dbms-medium-1",
+        "subject": "DBMS",
+        "difficulty": "Medium",
+        "questionText": "What is normalization in databases?",
+        "options": [
+            "Organizing data to reduce redundancy",
+            "Making data larger",
+            "Encrypting data",
+            "Compressing data"
+        ],
+        "correctOption": "Organizing data to reduce redundancy",
+        "explanation": "Normalization structures data into multiple tables to eliminate redundancy and dependency issues."
+    },
+    {
+        "id": "dbms-medium-2",
+        "subject": "DBMS",
+        "difficulty": "Medium",
+        "questionText": "What is the difference between HAVING and WHERE?",
+        "options": [
+            "WHERE filters rows before grouping, HAVING filters after",
+            "HAVING filters rows before grouping, WHERE filters after",
+            "They are identical",
+            "WHERE is for numbers, HAVING is for text"
+        ],
+        "correctOption": "WHERE filters rows before grouping, HAVING filters after",
+        "explanation": "WHERE applies before GROUP BY, while HAVING filters grouped results (often used with aggregate functions)."
+    },
+    {
+        "id": "dbms-medium-3",
+        "subject": "DBMS",
+        "difficulty": "Medium",
+        "questionText": "What is an index in a database?",
+        "options": [
+            "A data structure that improves query speed",
+            "The first row of a table",
+            "A type of key",
+            "A backup copy"
+        ],
+        "correctOption": "A data structure that improves query speed",
+        "explanation": "Indexes are auxiliary data structures that allow faster data retrieval at the cost of extra storage."
+    },
+    {
+        "id": "dbms-medium-4",
+        "subject": "DBMS",
+        "difficulty": "Medium",
+        "questionText": "What are ACID properties?",
+        "options": [
+            "Atomicity, Consistency, Isolation, Durability",
+            "Access, Control, Identity, Data",
+            "Add, Create, Insert, Delete",
+            "Automatic, Concurrent, Immediate, Delayed"
+        ],
+        "correctOption": "Atomicity, Consistency, Isolation, Durability",
+        "explanation": "ACID properties ensure reliable transaction processing in databases."
+    },
+    {
+        "id": "dbms-hard-1",
+        "subject": "DBMS",
+        "difficulty": "Hard",
+        "questionText": "What is the difference between 3NF and BCNF?",
+        "options": [
+            "BCNF is stricter - every determinant must be a candidate key",
+            "3NF is stricter than BCNF",
+            "They are identical",
+            "BCNF allows more redundancy"
+        ],
+        "correctOption": "BCNF is stricter - every determinant must be a candidate key",
+        "explanation": "BCNF requires that for every functional dependency X→Y, X must be a superkey."
+    },
+    {
+        "id": "dbms-hard-2",
+        "subject": "DBMS",
+        "difficulty": "Hard",
+        "questionText": "What is a phantom read in transaction isolation?",
+        "options": [
+            "New rows appearing in a repeated query due to another transaction",
+            "Reading deleted data",
+            "Memory corruption",
+            "Network timeout"
+        ],
+        "correctOption": "New rows appearing in a repeated query due to another transaction",
+        "explanation": "Phantom reads occur when new rows are inserted by another transaction between two reads in the same transaction."
+    },
+    {
+        "id": "oops-easy-1",
+        "subject": "OOPS",
+        "difficulty": "Easy",
+        "questionText": "What does OOP stand for?",
+        "options": [
+            "Object-Oriented Programming",
+            "Open Operating Protocol",
+            "Original Object Programming",
+            "Optimal Operation Process"
+        ],
+        "correctOption": "Object-Oriented Programming",
+        "explanation": "OOP is a programming paradigm based on objects containing data and methods."
+    },
+    {
+        "id": "oops-easy-2",
+        "subject": "OOPS",
+        "difficulty": "Easy",
+        "questionText": "What is a class in OOP?",
+        "options": [
+            "A blueprint for creating objects",
+            "A group of students",
+            "A type of variable",
+            "A function"
+        ],
+        "correctOption": "A blueprint for creating objects",
+        "explanation": "A class defines the structure and behavior that its instances (objects) will have."
+    },
+    {
+        "id": "oops-easy-3",
+        "subject": "OOPS",
+        "difficulty": "Easy",
+        "questionText": "What is an object in OOP?",
+        "options": [
+            "An instance of a class",
+            "A file on disk",
+            "A network connection",
+            "A database table"
+        ],
+        "correctOption": "An instance of a class",
+        "explanation": "An object is a concrete instance of a class with its own state and behavior."
+    },
+    {
+        "id": "oops-easy-4",
+        "subject": "OOPS",
+        "difficulty": "Easy",
+        "questionText": "What is inheritance in OOP?",
+        "options": [
+            "A class acquiring properties of another class",
+            "Copying files",
+            "Sharing memory",
+            "Network inheritance"
+        ],
+        "correctOption": "A class acquiring properties of another class",
+        "explanation": "Inheritance allows a child class to inherit attributes and methods from a parent class."
+    },
+    {
+        "id": "oops-easy-5",
+        "subject": "OOPS",
+        "difficulty": "Easy",
+        "questionText": "What is encapsulation?",
+        "options": [
+            "Hiding internal details and exposing only necessary interface",
+            "Wrapping gifts",
+            "Creating capsules",
+            "Data compression"
+        ],
+        "correctOption": "Hiding internal details and exposing only necessary interface",
+        "explanation": "Encapsulation bundles data with methods and restricts direct access to internal state."
+    },
+    {
+        "id": "oops-easy-6",
+        "subject": "OOPS",
+        "difficulty": "Easy",
+        "questionText": "What is a constructor?",
+        "options": [
+            "A special method called when an object is created",
+            "A building worker",
+            "A file creator",
+            "A memory allocator"
+        ],
+        "correctOption": "A special method called when an object is created",
+        "explanation": "Constructors initialize object state when a new instance is created."
+    },
+    {
+        "id": "oops-easy-7",
+        "subject": "OOPS",
+        "difficulty": "Easy",
+        "questionText": "What is polymorphism?",
+        "options": [
+            "The ability to take many forms",
+            "A type of virus",
+            "Memory management",
+            "File handling"
+        ],
+        "correctOption": "The ability to take many forms",
+        "explanation": "Polymorphism allows objects to be treated as instances of their parent class while behaving differently."
+    },
+    {
+        "id": "oops-easy-8",
+        "subject": "OOPS",
+        "difficulty": "Easy",
+        "questionText": "What is abstraction in OOP?",
+        "options": [
+            "Hiding complex implementation details",
+            "Creating abstract art",
+            "Memory allocation",
+            "File abstraction"
+        ],
+        "correctOption": "Hiding complex implementation details",
+        "explanation": "Abstraction exposes only relevant features while hiding the underlying complexity."
+    },
+    {
+        "id": "oops-medium-1",
+        "subject": "OOPS",
+        "difficulty": "Medium",
+        "questionText": "What is the difference between method overloading and overriding?",
+        "options": [
+            "Overloading is same name different parameters, overriding is redefining parent method",
+            "Overriding is same name different parameters, overloading is redefining parent method",
+            "They are identical",
+            "Overloading is for variables, overriding is for methods"
+        ],
+        "correctOption": "Overloading is same name different parameters, overriding is redefining parent method",
+        "explanation": "Overloading provides multiple methods with same name but different signatures; overriding replaces inherited method."
+    },
+    {
+        "id": "oops-medium-2",
+        "subject": "OOPS",
+        "difficulty": "Medium",
+        "questionText": "What is the difference between an interface and an abstract class?",
+        "options": [
+            "Interface has no implementation, abstract class can have some",
+            "Abstract class has no implementation, interface can have some",
+            "They are identical",
+            "Interface is for data, abstract class is for methods"
+        ],
+        "correctOption": "Interface has no implementation, abstract class can have some",
+        "explanation": "Interfaces define contracts with no implementation; abstract classes can have both abstract and concrete methods."
+    },
+    {
+        "id": "oops-medium-3",
+        "subject": "OOPS",
+        "difficulty": "Medium",
+        "questionText": "What is the SOLID principle 'S' stand for?",
+        "options": [
+            "Single Responsibility Principle",
+            "Simple Object Principle",
+            "Structured Logic Principle",
+            "System Level Principle"
+        ],
+        "correctOption": "Single Responsibility Principle",
+        "explanation": "SRP states that a class should have only one reason to change, focusing on a single responsibility."
+    },
+    {
+        "id": "oops-medium-4",
+        "subject": "OOPS",
+        "difficulty": "Medium",
+        "questionText": "What is composition in OOP?",
+        "options": [
+            "Building complex objects from simpler ones (has-a relationship)",
+            "Combining music",
+            "Adding files together",
+            "Network composition"
+        ],
+        "correctOption": "Building complex objects from simpler ones (has-a relationship)",
+        "explanation": "Composition creates complex objects by including instances of other classes as members."
+    },
+    {
+        "id": "oops-hard-1",
+        "subject": "OOPS",
+        "difficulty": "Hard",
+        "questionText": "What is the Liskov Substitution Principle?",
+        "options": [
+            "Objects of superclass should be replaceable with subclass objects",
+            "Variables should be substitutable",
+            "Methods should be interchangeable",
+            "Classes should be renamed"
+        ],
+        "correctOption": "Objects of superclass should be replaceable with subclass objects",
+        "explanation": "LSP ensures derived classes can be used wherever base classes are expected without breaking behavior."
+    },
+    {
+        "id": "oops-hard-2",
+        "subject": "OOPS",
+        "difficulty": "Hard",
+        "questionText": "What is the diamond problem in multiple inheritance?",
+        "options": [
+            "Ambiguity when a class inherits from two classes with common ancestor",
+            "Creating diamond shapes",
+            "Memory in diamond pattern",
+            "Network topology issue"
+        ],
+        "correctOption": "Ambiguity when a class inherits from two classes with common ancestor",
+        "explanation": "Diamond problem causes ambiguity about which inherited method to use when two parent classes have the same method from a common ancestor."
+    }
+]

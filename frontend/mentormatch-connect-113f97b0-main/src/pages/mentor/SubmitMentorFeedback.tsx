@@ -104,7 +104,7 @@ export default function SubmitMentorFeedback() {
     <DashboardLayout>
       <div className="max-w-2xl mx-auto space-y-6 animate-fade-in">
         <div>
-          <h1 className="text-3xl font-bold">Submit Feedback</h1>
+          <h1 className="text-2xl md:text-3xl font-bold">Submit Feedback</h1>
           <p className="text-muted-foreground">
             Share your feedback about {booking.menteeName}
           </p>

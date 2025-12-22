@@ -336,7 +336,7 @@ export default function MentorAvailability() {
     <DashboardLayout>
       <div className="space-y-8 max-w-5xl mx-auto">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Availability & Programs</h1>
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Availability & Programs</h1>
           <p className="text-muted-foreground mt-2">Manage your calendar slots and long-term mentorship programs.</p>
         </div>
 

@@ -173,7 +173,7 @@ export default function MentorDashboard() {
                     <span className="h-px w-8 bg-primary/50" />
                     {greeting}
                   </motion.div>
-                  <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+                  <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
                     {user?.fullName?.split(' ')[0]}
                   </h1>
                   <p className="text-muted-foreground max-w-md">
@@ -181,11 +181,11 @@ export default function MentorDashboard() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3">
                   <Button
                     asChild
-                    size="lg"
-                    className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 shadow-lg shadow-purple-500/20 transition-all duration-300 hover:scale-105"
+                    size="default"
+                    className="text-xs md:text-sm bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 shadow-lg shadow-purple-500/20 transition-all duration-300 hover:scale-105"
                   >
                     <Link to="/mentor/availability">
                       <Calendar className="mr-2 h-4 w-4" />
@@ -195,8 +195,8 @@ export default function MentorDashboard() {
                   <Button
                     asChild
                     variant="outline"
-                    size="lg"
-                    className="border-border/50 bg-background/50 backdrop-blur-sm hover:bg-background/80 transition-all duration-300"
+                    size="default"
+                    className="text-xs md:text-sm border-border/50 bg-background/50 backdrop-blur-sm hover:bg-background/80 transition-all duration-300"
                   >
                     <Link to="/mentor/sessions">
                       <Clock className="mr-2 h-4 w-4" />
@@ -290,7 +290,7 @@ export default function MentorDashboard() {
 
             {/* Stats Grid */}
             <StaggerChildren
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4"
               staggerDelay={0.1}
             >
               {statsData.map((stat, index) => (
