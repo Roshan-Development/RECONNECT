@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Users, Calendar, Star, Shield, ArrowRight, Target, TrendingUp, CheckCircle, Clock, MessageCircle, PlayCircle, Zap, Sparkles, GraduationCap, Briefcase } from 'lucide-react';
 import { HowItWorksTutorial } from '@/components/HowItWorksTutorial';
 import { useState, useEffect, useRef, useCallback, ReactNode, useMemo } from 'react';
+import { API_BASE_URL } from '@/lib/api';
 
 
 interface Theme {
@@ -689,7 +690,7 @@ function StatsSection({ scrollX, sectionStart, isActive, theme }: SectionProps) 
       try {
         // In a real app, you might want to use a proper API client or React Query
         // For now, simple fetch is fine for this landing page
-        const response = await fetch('http://localhost:5088/api/public/stats');
+        const response = await fetch(`${API_BASE_URL}/public/stats`);
         if (response.ok) {
           const data = await response.json();
           setStats([
