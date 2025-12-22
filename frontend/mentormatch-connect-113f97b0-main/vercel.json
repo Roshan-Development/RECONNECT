@@ -1,7 +1,11 @@
 {
     "rewrites": [
         {
-            "source": "/(.*)",
+            "source": "/api/:path*",
+            "destination": "http://mentorconnect-api.eba-h8cqdwfk.ap-south-1.elasticbeanstalk.com/api/:path*"
+        },
+        {
+            "source": "/((?!api/).*)",
             "destination": "/"
         }
     ],
