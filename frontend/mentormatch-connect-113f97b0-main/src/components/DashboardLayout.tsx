@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNotifications } from '@/contexts/NotificationContext';
+import { MobileBottomNav } from '@/components/ui/MobileBottomNav';
+import { MobileBackButton } from '@/components/ui/MobileBackButton';
 import {
   LayoutDashboard,
   Users,
@@ -15,7 +17,6 @@ import {
   User,
   CheckSquare,
   Search,
-  Settings,
   Sparkles,
   Brain
 } from 'lucide-react';
@@ -37,6 +38,38 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const handleLogout = () => {
     logout();
     navigate('/login');
+  };
+
+  // Check if we're on a sub-page (not the main dashboard)
+  const isSubPage = () => {
+    const dashboardPaths = ['/mentee/dashboard', '/mentor/dashboard', '/admin/dashboard'];
+    return !dashboardPaths.includes(location.pathname);
+  };
+
+  // Get current page title for mobile header
+  const getPageTitle = () => {
+    const path = location.pathname;
+    const titles: Record<string, string> = {
+      '/mentee/dashboard': 'Dashboard',
+      '/mentee/recommendations': 'Recommended For You',
+      '/mentee/mentors': 'Find Mentors',
+      '/mentee/sessions': 'My Sessions',
+      '/mentee/ai-mentor': 'AI Mentor',
+      '/mentee/feedback-received': 'Feedback',
+      '/mentee/notifications': 'Notifications',
+      '/mentee/profile': 'Profile',
+      '/mentor/dashboard': 'Dashboard',
+      '/mentor/sessions': 'Sessions',
+      '/mentor/availability': 'Availability',
+      '/mentor/notifications': 'Notifications',
+      '/mentor/profile': 'Profile',
+      '/admin/dashboard': 'Admin Dashboard',
+      '/admin/users': 'Users',
+      '/admin/pending-mentors': 'Pending Mentors',
+      '/admin/bookings': 'Bookings',
+      '/admin/feedback': 'Feedback',
+    };
+    return titles[path] || 'Dashboard';
   };
 
   const menteeLinks = [
@@ -71,117 +104,210 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
       {/* Mobile Header */}
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border/40 bg-background/80 px-4 backdrop-blur-xl lg:hidden">
-        <div className="flex items-center gap-2 font-semibold">
-          <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
-            <span className="text-primary font-bold">R</span>
-          </div>
-          Reconnect
-        </div>
+      <header className="mobile-header lg:hidden">
         <div className="flex items-center gap-2">
+          {isSubPage() ? (
+            <MobileBackButton variant="minimal" />
+          ) : (
+            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
+              <span className="text-primary-foreground font-bold text-sm">R</span>
+            </div>
+          )}
+          <span className="font-semibold text-base truncate max-w-[180px]">
+            {isSubPage() ? getPageTitle() : 'Reconnect'}
+          </span>
+        </div>
+        <div className="flex items-center gap-1">
           <ModeToggle />
-          <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-9 w-9"
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+          >
             {isSidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
       </header>
 
-      <div className="flex h-screen overflow-hidden">
-        {/* Sidebar */}
-        <AnimatePresence mode="wait">
-          {(isSidebarOpen || window.innerWidth >= 1024) && (
+      {/* Mobile Sidebar Overlay */}
+      <AnimatePresence>
+        {isSidebarOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+              onClick={() => setIsSidebarOpen(false)}
+            />
+
+            {/* Sidebar */}
             <motion.aside
-              initial={{ x: -300, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: -300, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className={cn(
-                "fixed inset-y-0 left-0 z-30 w-72 border-r border-border/40 bg-sidebar-background/80 backdrop-blur-xl transition-transform lg:static lg:translate-x-0",
-                !isSidebarOpen && "hidden lg:block"
-              )}
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              className="fixed inset-y-0 right-0 z-50 w-72 bg-background border-l border-border lg:hidden"
             >
               <div className="flex h-full flex-col">
-                <div className="flex h-20 items-center px-8">
-                  <Link to="/" className="flex items-center gap-3 font-semibold">
-                    <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
-                      <span className="text-primary-foreground font-bold text-xl">R</span>
-                    </div>
-                    <span className="text-xl tracking-tight">Reconnect</span>
-                  </Link>
+                {/* Sidebar Header */}
+                <div className="flex items-center justify-between px-4 py-3 border-b border-border">
+                  <span className="font-semibold">Menu</span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8"
+                    onClick={() => setIsSidebarOpen(false)}
+                  >
+                    <X className="h-5 w-5" />
+                  </Button>
                 </div>
 
-                <div className="px-4 py-2">
-                  <div className="mb-4 px-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground/70">
-                    Menu
-                  </div>
-                  <nav className="space-y-1">
-                    {links.map((link) => {
-                      const Icon = link.icon;
-                      const isActive = location.pathname === link.href;
-                      return (
-                        <Link
-                          key={link.href}
-                          to={link.href}
-                          className={cn(
-                            "group flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
-                            isActive
-                              ? "bg-primary text-primary-foreground shadow-md shadow-primary/10"
-                              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-                          )}
-                          onClick={() => setIsSidebarOpen(false)}
-                        >
-                          <div className="relative">
-                            <Icon className={cn("h-5 w-5 transition-colors", isActive ? "text-primary-foreground" : "text-muted-foreground group-hover:text-foreground")} />
-                            {link.label === 'Notifications' && unreadCount > 0 && (
-                              <span className="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-sm">
-                                {unreadCount > 9 ? '9+' : unreadCount}
-                              </span>
-                            )}
-                          </div>
-                          {link.label}
-                        </Link>
-                      );
-                    })}
-                  </nav>
-                </div>
-
-                <div className="mt-auto p-4">
-                  <div className="rounded-2xl bg-secondary/50 p-4 border border-border/50">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                        <User className="h-5 w-5 text-primary" />
-                      </div>
-                      <div className="overflow-hidden">
-                        <p className="truncate text-sm font-medium">{user?.fullName}</p>
-                        <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <ModeToggle />
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="flex-1 justify-start gap-2 rounded-lg hover:bg-background hover:text-destructive"
-                        onClick={handleLogout}
+                {/* Navigation Links */}
+                <nav className="flex-1 overflow-y-auto p-4 space-y-1">
+                  {links.map((link) => {
+                    const Icon = link.icon;
+                    const isActive = location.pathname === link.href;
+                    return (
+                      <Link
+                        key={link.href}
+                        to={link.href}
+                        className={cn(
+                          "flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all active:scale-95",
+                          isActive
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                        )}
+                        onClick={() => setIsSidebarOpen(false)}
                       >
-                        <LogOut className="h-4 w-4" />
-                        Logout
-                      </Button>
+                        <div className="relative">
+                          <Icon className="h-5 w-5" />
+                          {link.label === 'Notifications' && unreadCount > 0 && (
+                            <span className="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+                              {unreadCount > 9 ? '9+' : unreadCount}
+                            </span>
+                          )}
+                        </div>
+                        {link.label}
+                      </Link>
+                    );
+                  })}
+                </nav>
+
+                {/* User Section */}
+                <div className="p-4 border-t border-border">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
+                      <User className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="truncate text-sm font-medium">{user?.fullName}</p>
+                      <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
                     </div>
                   </div>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start gap-2 text-destructive hover:text-destructive hover:bg-destructive/10"
+                    onClick={handleLogout}
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Logout
+                  </Button>
                 </div>
               </div>
             </motion.aside>
-          )}
-        </AnimatePresence>
+          </>
+        )}
+      </AnimatePresence>
+
+      <div className="flex h-screen overflow-hidden">
+        {/* Desktop Sidebar */}
+        <aside className="hidden lg:block w-72 border-r border-border/40 bg-sidebar-background/80 backdrop-blur-xl">
+          <div className="flex h-full flex-col">
+            <div className="flex h-20 items-center px-8">
+              <Link to="/" className="flex items-center gap-3 font-semibold">
+                <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+                  <span className="text-primary-foreground font-bold text-xl">R</span>
+                </div>
+                <span className="text-xl tracking-tight">Reconnect</span>
+              </Link>
+            </div>
+
+            <div className="px-4 py-2">
+              <div className="mb-4 px-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground/70">
+                Menu
+              </div>
+              <nav className="space-y-1">
+                {links.map((link) => {
+                  const Icon = link.icon;
+                  const isActive = location.pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      className={cn(
+                        "group flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
+                        isActive
+                          ? "bg-primary text-primary-foreground shadow-md shadow-primary/10"
+                          : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      )}
+                    >
+                      <div className="relative">
+                        <Icon className={cn("h-5 w-5 transition-colors", isActive ? "text-primary-foreground" : "text-muted-foreground group-hover:text-foreground")} />
+                        {link.label === 'Notifications' && unreadCount > 0 && (
+                          <span className="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-sm">
+                            {unreadCount > 9 ? '9+' : unreadCount}
+                          </span>
+                        )}
+                      </div>
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="mt-auto p-4">
+              <div className="rounded-2xl bg-secondary/50 p-4 border border-border/50">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <User className="h-5 w-5 text-primary" />
+                  </div>
+                  <div className="overflow-hidden">
+                    <p className="truncate text-sm font-medium">{user?.fullName}</p>
+                    <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <ModeToggle />
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="flex-1 justify-start gap-2 rounded-lg hover:bg-background hover:text-destructive"
+                    onClick={handleLogout}
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Logout
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
 
         {/* Main Content */}
         <main className="flex-1 overflow-y-auto bg-background/50">
-          <div className="container mx-auto max-w-7xl p-6 lg:p-10">
+          <div className="container mx-auto max-w-7xl p-4 lg:p-10 pb-mobile-nav lg:pb-10">
             {children}
           </div>
         </main>
       </div>
+
+      {/* Mobile Bottom Navigation */}
+      <MobileBottomNav />
     </div>
   );
 }

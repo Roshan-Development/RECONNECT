@@ -6,10 +6,7 @@
   :root {
     /* Light Mode - Bright, Minimal, Airy */
     --background: 210 40% 98%;
-    /* Soft Slate White */
-    /* Pure White */
     --foreground: 240 10% 3.9%;
-    /* Deep Grey/Black */
 
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
@@ -18,11 +15,9 @@
     --popover-foreground: 240 10% 3.9%;
 
     --primary: 240 5.9% 10%;
-    /* Dark Grey for primary actions */
     --primary-foreground: 0 0% 98%;
 
     --secondary: 240 4.8% 95.9%;
-    /* Very light grey for secondary backgrounds */
     --secondary-foreground: 240 5.9% 10%;
 
     --muted: 240 4.8% 95.9%;
@@ -41,7 +36,6 @@
     --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
-    /* Slightly off-white for sidebar */
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
     --sidebar-primary-foreground: 0 0% 98%;
@@ -49,28 +43,28 @@
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Mobile Navigation */
+    --mobile-nav-height: 4rem;
+    --mobile-header-height: 3.5rem;
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .dark {
     /* Dark Mode - Deep Black, Charcoal, Premium */
     --background: 0 0% 0%;
-    /* Pure Black */
     --foreground: 0 0% 98%;
-    /* Pure White */
 
     --card: 0 0% 3.9%;
-    /* Very dark grey */
     --card-foreground: 0 0% 98%;
 
     --popover: 0 0% 3.9%;
     --popover-foreground: 0 0% 98%;
 
     --primary: 0 0% 98%;
-    /* White for primary actions */
     --primary-foreground: 240 5.9% 10%;
 
     --secondary: 240 3.7% 15.9%;
-    /* Dark grey for secondary */
     --secondary-foreground: 0 0% 98%;
 
     --muted: 240 3.7% 15.9%;
@@ -87,7 +81,6 @@
     --ring: 240 4.9% 83.9%;
 
     --sidebar-background: 0 0% 0%;
-    /* Match background */
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
     --sidebar-primary-foreground: 0 0% 100%;
@@ -105,10 +98,320 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
   }
 
-  /* Smooth scrolling for the whole page */
+  /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Prevent horizontal scroll on mobile */
+  html,
+  body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+}
+
+/* ===== MOBILE-FIRST UTILITIES ===== */
+@layer utilities {
+
+  /* Touch-friendly tap targets (min 44px) */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Safe area padding for notched devices */
+  .safe-area-bottom {
+    padding-bottom: calc(var(--safe-area-bottom) + 0.5rem);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* Mobile card with better touch feedback */
+  .mobile-card {
+    @apply rounded-2xl bg-card border border-border/50 shadow-sm;
+    @apply active:scale-[0.98] transition-transform duration-150;
+  }
+
+  /* Mobile button with press effect */
+  .mobile-btn {
+    @apply active:scale-95 transition-all duration-150;
+  }
+
+  /* Bottom navigation spacing */
+  .pb-mobile-nav {
+    padding-bottom: calc(var(--mobile-nav-height) + var(--safe-area-bottom) + 1rem);
+  }
+
+  /* Mobile page container */
+  .mobile-page {
+    @apply min-h-screen pb-mobile-nav lg:pb-0;
+  }
+
+  /* Hide on mobile, show on desktop */
+  .desktop-only {
+    @apply hidden lg:block;
+  }
+
+  /* Show on mobile, hide on desktop */
+  .mobile-only {
+    @apply block lg:hidden;
+  }
+
+  /* Mobile-optimized scrollable container */
+  .mobile-scroll {
+    @apply overflow-x-auto scrollbar-hide;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  .mobile-scroll>* {
+    scroll-snap-align: start;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-background/80 backdrop-blur-xl border border-border/50;
+  }
+
+  /* Glow effects */
+  .glow-sm {
+    box-shadow: 0 0 15px rgba(var(--primary), 0.1);
+  }
+
+  .glow-md {
+    box-shadow: 0 0 25px rgba(var(--primary), 0.15);
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Skeleton loading animation */
+  .skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+}
+
+/* ===== MOBILE ANIMATIONS ===== */
+@layer utilities {
+
+  /* Slide up animation for modals/sheets */
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  /* Fade in with scale */
+  @keyframes fadeScale {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-scale {
+    animation: fadeScale 0.2s ease-out;
+  }
+
+  /* Bounce tap feedback */
+  @keyframes bounceTap {
+
+    0%,
+    100% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(0.95);
+    }
+  }
+
+  .animate-bounce-tap {
+    animation: bounceTap 0.15s ease-in-out;
+  }
+
+  /* Shimmer effect for loading */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg,
+        hsl(var(--muted)) 25%,
+        hsl(var(--muted) / 0.5) 50%,
+        hsl(var(--muted)) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* ===== MOBILE-SPECIFIC COMPONENT STYLES ===== */
+
+/* Bottom Navigation Bar */
+.mobile-bottom-nav {
+  @apply fixed bottom-0 left-0 right-0 z-50;
+  @apply bg-background/95 backdrop-blur-lg border-t border-border/50;
+  @apply flex items-center justify-around;
+  height: var(--mobile-nav-height);
+  padding-bottom: var(--safe-area-bottom);
+}
+
+.mobile-bottom-nav-item {
+  @apply flex flex-col items-center justify-center gap-1 p-2 rounded-xl;
+  @apply text-muted-foreground transition-all duration-200;
+  @apply active:scale-90;
+  min-width: 64px;
+}
+
+.mobile-bottom-nav-item.active {
+  @apply text-primary;
+}
+
+.mobile-bottom-nav-item .icon {
+  @apply h-6 w-6 transition-transform duration-200;
+}
+
+.mobile-bottom-nav-item.active .icon {
+  @apply scale-110;
+}
+
+.mobile-bottom-nav-item .label {
+  @apply text-[10px] font-medium;
+}
+
+/* Mobile Header */
+.mobile-header {
+  @apply sticky top-0 z-40;
+  @apply flex items-center justify-between px-4;
+  @apply bg-background/95 backdrop-blur-lg border-b border-border/50;
+  height: var(--mobile-header-height);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Mobile Form Inputs */
+@media (max-width: 1023px) {
+
+  input,
+  textarea,
+  select {
+    @apply text-base;
+    /* Prevents zoom on iOS */
+    font-size: 16px !important;
+  }
+
+  /* Larger touch targets for form elements */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="url"],
+  textarea,
+  select {
+    @apply min-h-[48px] px-4;
+  }
+
+  /* Larger checkboxes and radios */
+  input[type="checkbox"],
+  input[type="radio"] {
+    @apply h-5 w-5;
+  }
+}
+
+/* Mobile Cards */
+@media (max-width: 1023px) {
+  .card {
+    @apply rounded-xl;
+  }
+}
+
+/* ===== RESPONSIVE TYPOGRAPHY ===== */
+@layer base {
+  h1 {
+    @apply text-2xl lg:text-4xl font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply text-xl lg:text-3xl font-semibold tracking-tight;
+  }
+
+  h3 {
+    @apply text-lg lg:text-2xl font-semibold;
+  }
+
+  h4 {
+    @apply text-base lg:text-xl font-medium;
+  }
+
+  p {
+    @apply text-sm lg:text-base;
+  }
+}
+
+/* ===== PWA / WebView Optimizations ===== */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .mobile-bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Disable text selection for app-like feel */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Prevent pull-to-refresh on mobile */
+body {
+  overscroll-behavior-y: contain;
+}
+
+/* Fix for iOS bounce scroll */
+@supports (-webkit-touch-callout: none) {
+  .mobile-page {
+    min-height: -webkit-fill-available;
   }
 }

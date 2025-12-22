@@ -148,34 +148,35 @@ export default function MenteeDashboard() {
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
         </div>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-8 lg:py-10 relative">
-          <FadeIn className="space-y-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-4 lg:py-10 relative">
+          <FadeIn className="space-y-6 lg:space-y-8">
 
-            {/* Header Section */}
+            {/* Header Section - Mobile Optimized */}
             <header className="relative z-10">
-              <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-                <div className="space-y-2">
+              <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 lg:gap-6">
+                <div className="space-y-1 lg:space-y-2">
                   <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="flex items-center gap-2 text-muted-foreground font-medium"
+                    className="flex items-center gap-2 text-muted-foreground font-medium text-sm lg:text-base"
                   >
-                    <span className="h-px w-8 bg-primary/50" />
+                    <span className="h-px w-6 lg:w-8 bg-primary/50" />
                     {greeting}
                   </motion.div>
-                  <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+                  <h1 className="text-3xl lg:text-5xl font-bold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
                     {user?.fullName?.split(' ')[0]}
                   </h1>
-                  <p className="text-muted-foreground max-w-md">
-                    Ready to accelerate your growth? You have <span className="text-foreground font-semibold">{stats?.upcomingSessionsCount || 0} sessions</span> coming up.
+                  <p className="text-sm lg:text-base text-muted-foreground max-w-md">
+                    You have <span className="text-foreground font-semibold">{stats?.upcomingSessionsCount || 0} sessions</span> coming up.
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                {/* Mobile: Horizontal scroll buttons, Desktop: Flex */}
+                <div className="flex items-center gap-2 lg:gap-3 overflow-x-auto pb-2 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0 scrollbar-hide">
                   <Button
                     asChild
-                    size="lg"
-                    className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-105"
+                    size="default"
+                    className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 shadow-lg shadow-primary/20 transition-all active:scale-95 whitespace-nowrap flex-shrink-0 h-11 lg:h-10 touch-target"
                   >
                     <Link to="/mentee/mentors">
                       <Sparkles className="mr-2 h-4 w-4" />
@@ -185,8 +186,8 @@ export default function MenteeDashboard() {
                   <Button
                     asChild
                     variant="outline"
-                    size="lg"
-                    className="border-border/50 bg-background/50 backdrop-blur-sm hover:bg-background/80 transition-all duration-300"
+                    size="default"
+                    className="border-border/50 bg-background/50 backdrop-blur-sm hover:bg-background/80 transition-all active:scale-95 whitespace-nowrap flex-shrink-0 h-11 lg:h-10 touch-target"
                   >
                     <Link to="/mentee/sessions">
                       <Calendar className="mr-2 h-4 w-4" />
@@ -197,34 +198,35 @@ export default function MenteeDashboard() {
               </div>
             </header>
 
-            {/* Stats Grid */}
+            {/* Stats Grid - Mobile Optimized */}
             <StaggerChildren
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4"
               staggerDelay={0.1}
             >
               {statsData.map((stat, index) => (
                 <StaggerItem key={index}>
                   <motion.div
                     whileHover={{ y: -5 }}
+                    whileTap={{ scale: 0.98 }}
                     transition={{ type: "spring", stiffness: 300 }}
                   >
-                    <Card className={`border-border/50 bg-card/40 backdrop-blur-md hover:bg-card/60 transition-colors overflow-hidden relative group`}>
+                    <Card className={`border-border/50 bg-card/40 backdrop-blur-md hover:bg-card/60 transition-colors overflow-hidden relative group mobile-card`}>
                       <div className={`absolute inset-0 bg-gradient-to-br ${stat.bgColor} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-                      <CardContent className="p-6 relative">
-                        <div className="flex justify-between items-start mb-4">
-                          <div className={`p-3 rounded-2xl ${stat.bgColor} ${stat.color} ring-1 ring-inset ${stat.borderColor}`}>
-                            <stat.icon className="h-6 w-6" />
+                      <CardContent className="p-4 lg:p-6 relative">
+                        <div className="flex justify-between items-start mb-3 lg:mb-4">
+                          <div className={`p-2 lg:p-3 rounded-xl lg:rounded-2xl ${stat.bgColor} ${stat.color} ring-1 ring-inset ${stat.borderColor}`}>
+                            <stat.icon className="h-5 w-5 lg:h-6 lg:w-6" />
                           </div>
                           {index === 0 && (
-                            <div className="flex items-center text-xs font-medium text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded-full">
+                            <div className="hidden lg:flex items-center text-xs font-medium text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded-full">
                               <TrendingUp className="h-3 w-3 mr-1" />
                               +12%
                             </div>
                           )}
                         </div>
                         <div>
-                          <p className="text-3xl font-bold text-foreground tracking-tight">{stat.value}</p>
-                          <p className="text-sm text-muted-foreground font-medium mt-1">{stat.title}</p>
+                          <p className="text-2xl lg:text-3xl font-bold text-foreground tracking-tight">{stat.value}</p>
+                          <p className="text-xs lg:text-sm text-muted-foreground font-medium mt-0.5 lg:mt-1 truncate">{stat.title}</p>
                         </div>
                       </CardContent>
                     </Card>

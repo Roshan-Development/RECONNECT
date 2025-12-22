@@ -71,47 +71,46 @@ export default function AIMentorHome() {
 
     return (
         <DashboardLayout>
-            <div className="space-y-8">
-                {/* Hero Section */}
-                {/* Header Section */}
+            <div className="space-y-6 lg:space-y-8">
+                {/* Header Section - Mobile Optimized */}
                 <div className="mb-2">
-                    <h1 className="text-3xl font-bold text-foreground flex items-center gap-3 mb-2">
+                    <h1 className="text-2xl lg:text-3xl font-bold text-foreground flex items-center gap-2 lg:gap-3 mb-2">
                         AI Powered Mentor
-                        <Badge className="bg-gradient-to-r from-purple-600 to-blue-600 text-white border-0">
+                        <Badge className="bg-gradient-to-r from-purple-600 to-blue-600 text-white border-0 text-xs">
                             Beta
                         </Badge>
                     </h1>
-                    <p className="text-muted-foreground text-lg max-w-3xl">
-                        Elevate your professional journey with our elite suite of AI-driven tools. Master technical assessments,
-                        craft a world-class resume, and navigate your career path with precision-engineered roadmaps designed for top-tier success.
+                    <p className="text-muted-foreground text-sm lg:text-lg max-w-3xl">
+                        Master technical assessments, craft a world-class resume, and navigate your career with AI-driven tools.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Feature Cards - Mobile: Vertical stack, Desktop: 2x2 Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
                     {/* AI Mocktest Promo */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100 dark:from-purple-900/20 dark:to-blue-900/20 dark:border-purple-500/20 backdrop-blur-md p-8 flex items-center justify-between"
+                        whileTap={{ scale: 0.98 }}
+                        className="relative overflow-hidden rounded-2xl lg:rounded-3xl bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100 dark:from-purple-900/20 dark:to-blue-900/20 dark:border-purple-500/20 backdrop-blur-md p-5 lg:p-8"
                     >
                         <div className="relative z-10">
-                            <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-                                <Brain className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+                            <h2 className="text-xl lg:text-2xl font-bold text-foreground flex items-center gap-2">
+                                <Brain className="h-5 w-5 lg:h-6 lg:w-6 text-purple-600 dark:text-purple-400" />
                                 Mock Test
                             </h2>
-                            <p className="text-muted-foreground mt-2 max-w-xl">
-                                Challenge yourself with adaptive, AI-curated assessments. Receive granular, actionable feedback to refine your expertise and dominate technical interviews.
+                            <p className="text-muted-foreground mt-2 text-sm lg:text-base line-clamp-2 lg:line-clamp-none">
+                                Challenge yourself with adaptive, AI-curated assessments and receive actionable feedback.
                             </p>
                             <Button
                                 onClick={() => navigate('/mentee/ai-mentor/setup')}
-                                className="mt-6 bg-purple-600 hover:bg-purple-700 text-white border-0"
+                                className="mt-4 lg:mt-6 bg-purple-600 hover:bg-purple-700 text-white border-0 h-11 lg:h-10 w-full sm:w-auto touch-target active:scale-95"
                             >
                                 Start New Test
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Button>
                         </div>
-                        <div className="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-purple-500/10 to-transparent" />
-                        <Brain className="absolute right-10 top-1/2 -translate-y-1/2 h-32 w-32 text-purple-500/10 rotate-12" />
+                        <Brain className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 h-20 w-20 lg:h-32 lg:w-32 text-purple-500/10 rotate-12" />
                     </motion.div>
 
                     {/* Resume Analyzer Promo */}
@@ -119,26 +118,26 @@ export default function AIMentorHome() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-100 dark:from-emerald-900/20 dark:to-teal-900/20 dark:border-emerald-500/20 backdrop-blur-md p-8 flex items-center justify-between"
+                        whileTap={{ scale: 0.98 }}
+                        className="relative overflow-hidden rounded-2xl lg:rounded-3xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-100 dark:from-emerald-900/20 dark:to-teal-900/20 dark:border-emerald-500/20 backdrop-blur-md p-5 lg:p-8"
                     >
                         <div className="relative z-10">
-                            <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-                                <FileText className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+                            <h2 className="text-xl lg:text-2xl font-bold text-foreground flex items-center gap-2">
+                                <FileText className="h-5 w-5 lg:h-6 lg:w-6 text-emerald-600 dark:text-emerald-400" />
                                 Resume Analyzer
                             </h2>
-                            <p className="text-muted-foreground mt-2 max-w-xl">
-                                Unlock instant, high-impact insights for your resume. Our AI dissects your profile against industry standards to ensure you stand out to recruiters at leading tech firms.
+                            <p className="text-muted-foreground mt-2 text-sm lg:text-base line-clamp-2 lg:line-clamp-none">
+                                Get instant, high-impact insights for your resume against industry standards.
                             </p>
                             <Button
                                 onClick={() => navigate('/mentee/ai-mentor/resume-analyzer')}
-                                className="mt-6 bg-emerald-600 hover:bg-emerald-700 text-white border-0"
+                                className="mt-4 lg:mt-6 bg-emerald-600 hover:bg-emerald-700 text-white border-0 h-11 lg:h-10 w-full sm:w-auto touch-target active:scale-95"
                             >
                                 Analyze My Resume
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Button>
                         </div>
-                        <div className="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-emerald-500/10 to-transparent" />
-                        <FileText className="absolute right-10 top-1/2 -translate-y-1/2 h-32 w-32 text-emerald-500/10 rotate-12" />
+                        <FileText className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 h-20 w-20 lg:h-32 lg:w-32 text-emerald-500/10 rotate-12" />
                     </motion.div>
 
                     {/* AI Resume Builder Promo */}
@@ -146,26 +145,26 @@ export default function AIMentorHome() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.15 }}
-                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-pink-50 to-rose-50 border border-pink-100 dark:from-pink-900/20 dark:to-rose-900/20 dark:border-pink-500/20 backdrop-blur-md p-8 flex items-center justify-between"
+                        whileTap={{ scale: 0.98 }}
+                        className="relative overflow-hidden rounded-2xl lg:rounded-3xl bg-gradient-to-r from-pink-50 to-rose-50 border border-pink-100 dark:from-pink-900/20 dark:to-rose-900/20 dark:border-pink-500/20 backdrop-blur-md p-5 lg:p-8"
                     >
                         <div className="relative z-10">
-                            <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-                                <Sparkles className="h-6 w-6 text-pink-600 dark:text-pink-400" />
+                            <h2 className="text-xl lg:text-2xl font-bold text-foreground flex items-center gap-2">
+                                <Sparkles className="h-5 w-5 lg:h-6 lg:w-6 text-pink-600 dark:text-pink-400" />
                                 Resume Builder
                             </h2>
-                            <p className="text-muted-foreground mt-2 max-w-xl">
-                                Craft a compelling professional narrative. Leverage advanced AI to optimize content, perfect grammar, and structure your resume for maximum ATS compatibility and recruiter impact.
+                            <p className="text-muted-foreground mt-2 text-sm lg:text-base line-clamp-2 lg:line-clamp-none">
+                                Craft a compelling resume with AI-optimized content and ATS compatibility.
                             </p>
                             <Button
                                 onClick={() => navigate('/mentee/resume-builder-new')}
-                                className="mt-6 bg-pink-600 hover:bg-pink-700 text-white border-0"
+                                className="mt-4 lg:mt-6 bg-pink-600 hover:bg-pink-700 text-white border-0 h-11 lg:h-10 w-full sm:w-auto touch-target active:scale-95"
                             >
                                 Build My Resume
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Button>
                         </div>
-                        <div className="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-pink-500/10 to-transparent" />
-                        <Sparkles className="absolute right-10 top-1/2 -translate-y-1/2 h-32 w-32 text-pink-500/10 rotate-12" />
+                        <Sparkles className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 h-20 w-20 lg:h-32 lg:w-32 text-pink-500/10 rotate-12" />
                     </motion.div>
 
                     {/* Career Roadmap Promo */}
@@ -173,26 +172,26 @@ export default function AIMentorHome() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
-                        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-50 to-violet-50 border border-indigo-100 dark:from-indigo-900/20 dark:to-violet-900/20 dark:border-indigo-500/20 backdrop-blur-md p-8 flex items-center justify-between"
+                        whileTap={{ scale: 0.98 }}
+                        className="relative overflow-hidden rounded-2xl lg:rounded-3xl bg-gradient-to-r from-indigo-50 to-violet-50 border border-indigo-100 dark:from-indigo-900/20 dark:to-violet-900/20 dark:border-indigo-500/20 backdrop-blur-md p-5 lg:p-8"
                     >
                         <div className="relative z-10">
-                            <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-                                <TrendingUp className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+                            <h2 className="text-xl lg:text-2xl font-bold text-foreground flex items-center gap-2">
+                                <TrendingUp className="h-5 w-5 lg:h-6 lg:w-6 text-indigo-600 dark:text-indigo-400" />
                                 Career Roadmap
                             </h2>
-                            <p className="text-muted-foreground mt-2 max-w-xl">
-                                Visualize your path to excellence. Generate a bespoke, milestone-driven career strategy complete with curated resources and timelines tailored to your ultimate professional ambitions.
+                            <p className="text-muted-foreground mt-2 text-sm lg:text-base line-clamp-2 lg:line-clamp-none">
+                                Generate a personalized career strategy with milestones and curated resources.
                             </p>
                             <Button
                                 onClick={() => navigate('/mentee/ai-mentor/roadmap')}
-                                className="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white border-0"
+                                className="mt-4 lg:mt-6 bg-indigo-600 hover:bg-indigo-700 text-white border-0 h-11 lg:h-10 w-full sm:w-auto touch-target active:scale-95"
                             >
                                 Generate Roadmap
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Button>
                         </div>
-                        <div className="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-indigo-500/10 to-transparent" />
-                        <TrendingUp className="absolute right-10 top-1/2 -translate-y-1/2 h-32 w-32 text-indigo-500/10 rotate-12" />
+                        <TrendingUp className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 h-20 w-20 lg:h-32 lg:w-32 text-indigo-500/10 rotate-12" />
                     </motion.div>
                 </div>
 
