@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { ImageUpload } from '@/components/ImageUpload';
 import { useAuth } from '@/contexts/AuthContext';
 import { API_BASE_URL } from '@/lib/api';
+import { MobileBackButton } from '@/components/ui/MobileBackButton';
 
 export default function SignupMentee() {
   const navigate = useNavigate();
@@ -117,21 +118,26 @@ export default function SignupMentee() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 min-h-screen flex items-center justify-center p-4 py-12">
+      <div className="relative z-10 min-h-screen flex items-center justify-center p-4 py-8 md:py-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="w-full max-w-2xl"
         >
+          {/* Mobile Back Button */}
+          <div className="mb-4 md:hidden">
+            <MobileBackButton />
+          </div>
+
           <Card className="backdrop-blur-xl bg-white/[0.02] border border-white/10 shadow-2xl">
-            <CardHeader className="space-y-1 text-center">
-              <CardTitle className="text-3xl font-bold text-white tracking-tight">Join as a Mentee</CardTitle>
-              <CardDescription className="text-white/70">
+            <CardHeader className="space-y-1 text-center px-4 md:px-6">
+              <CardTitle className="text-2xl md:text-3xl font-bold text-white tracking-tight">Join as a Mentee</CardTitle>
+              <CardDescription className="text-white/70 text-sm md:text-base">
                 Create your profile and start your growth journey
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-4 md:px-6">
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Profile Image */}
                 <div className="flex justify-center">
